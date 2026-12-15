@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Screen Recorder</title>
+  <link rel="stylesheet" href="Screen Recorder.css">
+</head>
+
+<body>
+  <div class="bg"></div>
+  <div class="container">
+    <header>
+      <h1>Screen Recorder</h1>
+      <p class="subtitle">Capture your screen in high quality</p>
+    </header>
+
+    <div class="stage">
+      <div class="preview-wrap">
+        <video id="video" autoplay muted playsinline></video>
+        <div class="rec-badge" id="recBadge">● REC</div>
+        <div class="timer" id="timer">00:00:00</div>
+      </div>
+      <div class="playback-wrap" id="playbackWrap" style="display:none">
+        <h3>Playback</h3>
+        <video id="playback" controls></video>
+      </div>
+    </div>
+
+    <div class="options">
+      <label><input type="checkbox" id="audioToggle" checked> System Audio</label>
+      <label><input type="checkbox" id="webcamToggle"> Webcam Overlay</label>
+      <select id="quality">
+        <option value="high">High Quality</option>
+        <option value="medium">Medium</option>
+        <option value="low">Low</option>
+      </select>
+    </div>
+
+    <div class="controls">
+      <button id="startBtn" class="btn primary">Start Recording</button>
+      <button id="pauseBtn" disabled class="btn">Pause</button>
+      <button id="stopBtn" disabled class="btn danger">Stop</button>
+      <a id="downloadLink" style="display:none" class="btn success">Download</a>
+    </div>
+
+    <div class="status" id="status">Ready to record</div>
+  </div>
+  <script src="Screen Recorder.js"></script>
+</body>
+
+</html>

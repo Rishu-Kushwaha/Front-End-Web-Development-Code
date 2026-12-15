@@ -1,0 +1,41 @@
+body {
+    background: radial-gradient(circle at top left, #0f172a, #020617);
+}
+
+#qrcode img,
+#qrcode canvas {
+    display: block;
+    margin: 0 auto;
+    border-radius: 0.75rem;
+}
+
+input[type="color"] {
+    -webkit-appearance: none;
+    appearance: none;
+    padding: 0;
+    border: none;
+    width: 36px;
+    height: 36px;
+    border-radius: 8px;
+    cursor: pointer;
+    background: transparent;
+}
+
+input[type="color"]::-webkit-color-swatch-wrapper {
+    padding: 0;
+}
+
+input[type="color"]::-webkit-color-swatch {
+    border: 2px solid #334155;
+    border-radius: 8px;
+}
+
+input[type="color"]::-moz-color-swatch {
+    border: 2px solid #334155;
+    border-radius: 8px;
+}
+
+input[type="color"]:focus-visible {
+    outline: 2px solid #6366f1;
+    outline-offset: 2px;
+}

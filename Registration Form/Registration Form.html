@@ -1,0 +1,368 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>College Registration Form</title>
+    <link rel="stylesheet" href="Registration Form.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>College Registration Form</h1>
+            <p class="subtitle">Register for the upcoming academic year</p>
+        </header>
+        
+        <form id="registrationForm" novalidate>
+            <div class="form-section">
+                <h2>Personal Information</h2>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="firstName">First Name <span class="required">*</span></label>
+                        <input type="text" id="firstName" name="firstName" required>
+                        <span class="error-message"></span>
+                    </div>
+                    <div class="form-group">
+                        <label for="lastName">Last Name <span class="required">*</span></label>
+                        <input type="text" id="lastName" name="lastName" required>
+                        <span class="error-message"></span>
+                    </div>
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="motherName">Mother's Name <span class="required">*</span></label>
+                        <input type="text" id="motherName" name="motherName" required>
+                        <span class="error-message"></span>
+                    </div>
+                    <div class="form-group">
+                        <label for="bloodGroup">Blood Group <span class="required">*</span></label>
+                        <select id="bloodGroup" name="bloodGroup" required>
+                            <option value="">Select Blood Group</option>
+                            <option value="A+">A+</option>
+                            <option value="A-">A-</option>
+                            <option value="B+">B+</option>
+                            <option value="B-">B-</option>
+                            <option value="AB+">AB+</option>
+                            <option value="AB-">AB-</option>
+                            <option value="O+">O+</option>
+                            <option value="O-">O-</option>
+                        </select>
+                        <span class="error-message"></span>
+                    </div>
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="email">Email Address <span class="required">*</span></label>
+                        <input type="email" id="email" name="email" required>
+                        <span class="error-message"></span>
+                    </div>
+                    <div class="form-group">
+                        <label for="phone">Phone Number <span class="required">*</span></label>
+                        <input type="number" id="phone" name="phone" required>
+                        <span class="error-message"></span>
+                    </div>
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="dob">Date of Birth <span class="required">*</span></label>
+                        <input type="date" id="dob" name="dob" required>
+                        <span class="error-message"></span>
+                    </div>
+                    <div class="form-group">
+                        <label for="gender">Gender <span class="required">*</span></label>
+                        <select id="gender" name="gender" required>
+                            <option value="">Select Gender</option>
+                            <option value="male">Male</option>
+                            <option value="female">Female</option>
+                            <option value="other">Other</option>
+                            <option value="prefer-not">Prefer not to say</option>
+                        </select>
+                        <span class="error-message"></span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="form-section">
+                <h2>Emergency Contact Information</h2>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="emergencyName">Emergency Contact Name <span class="required">*</span></label>
+                        <input type="text" id="emergencyName" name="emergencyName" required>
+                        <span class="error-message"></span>
+                    </div>
+                    <div class="form-group">
+                        <label for="emergencyRelationship">Relationship to Student <span class="required">*</span></label>
+                        <select id="emergencyRelationship" name="emergencyRelationship" required>
+                            <option value="">Select Relationship</option>
+                            <option value="father">Father</option>
+                            <option value="mother">Mother</option>
+                            <option value="guardian">Guardian</option>
+                            <option value="sibling">Sibling</option>
+                            <option value="spouse">Spouse</option>
+                            <option value="relative">Relative</option>
+                            <option value="friend">Friend</option>
+                            <option value="other">Other</option>
+                        </select>
+                        <span class="error-message"></span>
+                    </div>
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="emergencyPhone">Emergency Phone Number <span class="required">*</span></label>
+                        <input type="number" id="emergencyPhone" name="emergencyPhone" required>
+                        <span class="error-message"></span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="form-section">
+                <h2>Medical Information</h2>
+                <div class="form-group">
+                    <label for="medicalConditions">Medical Conditions / Allergies</label>
+                    <textarea id="medicalConditions" name="medicalConditions" rows="3" placeholder="Enter any medical conditions, allergies, or medications (optional)"></textarea>
+                    <span class="error-message"></span>
+                </div>
+            </div>
+
+            <div class="form-section">
+                <h2>Address Information</h2>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="address">Street Address <span class="required">*</span></label>
+                        <input type="text" id="address" name="address" required>
+                        <span class="error-message"></span>
+                    </div>
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="city">City <span class="required">*</span></label>
+                        <input type="text" id="city" name="city" required>
+                        <span class="error-message"></span>
+                    </div>
+                    <div class="form-group">
+                        <label for="state">State/Province <span class="required">*</span></label>
+                        <input type="text" id="state" name="state" required>
+                        <span class="error-message"></span>
+                    </div>
+                    <div class="form-group">
+                        <label for="zip">ZIP/Postal Code <span class="required">*</span></label>
+                        <input type="number" id="zip" name="zip" required>
+                        <span class="error-message"></span>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label for="country">Country <span class="required">*</span></label>
+                    <select id="country" name="country" required>
+                        <option value="">Select Country</option>
+                        <option value="usa">United States</option>
+                        <option value="canada">Canada</option>
+                        <option value="uk">United Kingdom</option>
+                        <option value="australia">Australia</option>
+                        <option value="india">India</option>
+                        <option value="other">Other</option>
+                    </select>
+                    <span class="error-message"></span>
+                </div>
+            </div>
+
+            <div class="form-section">
+                <h2>Academic Information</h2>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="program">Program of Study <span class="required">*</span></label>
+                        <select id="program" name="program" required>
+                            <option value="">Select Program</option>
+                            <optgroup label="Engineering & Technology">
+                                <option value="cs">Computer Science</option>
+                                <option value="software-eng">Software Engineering</option>
+                                <option value="data-science">Data Science</option>
+                                <option value="ai-ml">Artificial Intelligence & Machine Learning</option>
+                                <option value="cybersecurity">Cybersecurity</option>
+                                <option value="it">Information Technology</option>
+                                <option value="computer-eng">Computer Engineering</option>
+                                <option value="electronics">Electronics & Communication</option>
+                                <option value="electrical">Electrical Engineering</option>
+                                <option value="mechanical">Mechanical Engineering</option>
+                                <option value="civil">Civil Engineering</option>
+                                <option value="chemical">Chemical Engineering</option>
+                                <option value="aerospace">Aerospace Engineering</option>
+                                <option value="biotech">Biotechnology</option>
+                                <option value="robotics">Robotics</option>
+                            </optgroup>
+                            <optgroup label="Business & Management">
+                                <option value="business">Business Administration</option>
+                                <option value="finance">Finance</option>
+                                <option value="marketing">Marketing</option>
+                                <option value="hr">Human Resources</option>
+                                <option value="entrepreneurship">Entrepreneurship</option>
+                                <option value="intl-business">International Business</option>
+                                <option value="supply-chain">Supply Chain Management</option>
+                                <option value="business-analytics">Business Analytics</option>
+                            </optgroup>
+                            <optgroup label="Sciences">
+                                <option value="physics">Physics</option>
+                                <option value="chemistry">Chemistry</option>
+                                <option value="biology">Biology</option>
+                                <option value="mathematics">Mathematics</option>
+                                <option value="statistics">Statistics</option>
+                                <option value="environmental">Environmental Science</option>
+                                <option value="neuroscience">Neuroscience</option>
+                                <option value="biochemistry">Biochemistry</option>
+                            </optgroup>
+                            <optgroup label="Health & Medicine">
+                                <option value="medicine">Medicine (MBBS/MD)</option>
+                                <option value="dentistry">Dentistry</option>
+                                <option value="pharmacy">Pharmacy</option>
+                                <option value="nursing">Nursing</option>
+                                <option value="physiotherapy">Physiotherapy</option>
+                                <option value="public-health">Public Health</option>
+                                <option value="biomedical">Biomedical Sciences</option>
+                                <option value="veterinary">Veterinary Science</option>
+                            </optgroup>
+                            <optgroup label="Law & Legal Studies">
+                                <option value="law">Law (LLB/JD)</option>
+                                <option value="corporate-law">Corporate Law</option>
+                                <option value="intl-law">International Law</option>
+                                <option value="human-rights">Human Rights Law</option>
+                            </optgroup>
+                            <optgroup label="Arts, Humanities & Social Sciences">
+                                <option value="psychology">Psychology</option>
+                                <option value="sociology">Sociology</option>
+                                <option value="political-science">Political Science</option>
+                                <option value="economics">Economics</option>
+                                <option value="history">History</option>
+                                <option value="philosophy">Philosophy</option>
+                                <option value="english">English Literature</option>
+                                <option value="languages">Modern Languages</option>
+                                <option value="journalism">Journalism & Mass Communication</option>
+                                <option value="fine-arts">Fine Arts</option>
+                                <option value="design">Design</option>
+                                <option value="architecture">Architecture</option>
+                                <option value="education">Education</option>
+                                <option value="social-work">Social Work</option>
+                            </optgroup>
+                            <optgroup label="Hospitality & Tourism">
+                                <option value="hospitality">Hospitality Management</option>
+                                <option value="tourism">Tourism Management</option>
+                                <option value="culinary">Culinary Arts</option>
+                            </optgroup>
+                            <optgroup label="Agriculture & Veterinary">
+                                <option value="agriculture">Agriculture</option>
+                                <option value="food-tech">Food Technology</option>
+                                <option value="horticulture">Horticulture</option>
+                            </optgroup>
+                            <option value="other">Other</option>
+                        </select>
+                        <span class="error-message"></span>
+                    </div>
+                    <div class="form-group">
+                        <label for="year">Academic Year <span class="required">*</span></label>
+                        <select id="year" name="year" required>
+                            <option value="">Select Year</option>
+                            <option value="freshman">Freshman (1st Year)</option>
+                            <option value="sophomore">Sophomore (2nd Year)</option>
+                            <option value="junior">Junior (3rd Year)</option>
+                            <option value="senior">Senior (4th Year)</option>
+                            <option value="graduate">Graduate</option>
+                        </select>
+                        <span class="error-message"></span>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label for="previousSchool">Previous School/Institution <span class="required">*</span></label>
+                    <input type="text" id="previousSchool" name="previousSchool" required list="schoolsList" autocomplete="off" placeholder="Start typing to search...">
+                    <datalist id="schoolsList"></datalist>
+                    <span class="error-message"></span>
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="gpa">GPA/Grade <span class="required">*</span></label>
+                        <input type="text" id="gpa" name="gpa" required placeholder="e.g., 3.5 or 85%">
+                        <span class="error-message"></span>
+                    </div>
+                    <div class="form-group">
+                        <label for="graduationYear">Graduation Year <span class="required">*</span></label>
+                        <input type="number" id="graduationYear" name="graduationYear" required min="2020" max="2030">
+                        <span class="error-message"></span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="form-section">
+                <h2>Documents Upload</h2>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="studentPhoto">Student's Passport Size Photograph <span class="required">*</span></label>
+                        <input type="file" id="studentPhoto" name="studentPhoto" accept="image/*" required>
+                        <span class="error-message"></span>
+                        <small class="file-hint">Max 2MB • JPG, PNG</small>
+                    </div>
+                    <div class="form-group">
+                        <label for="parentPhoto">Parent's Passport Size Photograph <span class="required">*</span></label>
+                        <input type="file" id="parentPhoto" name="parentPhoto" accept="image/*" required>
+                        <span class="error-message"></span>
+                        <small class="file-hint">Max 2MB • JPG, PNG</small>
+                    </div>
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="studentIdProof">Student's ID Proof / Aadhar Card <span class="required">*</span></label>
+                        <input type="file" id="studentIdProof" name="studentIdProof" accept="image/*,.pdf" required>
+                        <span class="error-message"></span>
+                        <small class="file-hint">Max 5MB • JPG, PNG, PDF</small>
+                    </div>
+                    <div class="form-group">
+                        <label for="parentIdProof">Parent's ID Proof / Aadhar Card <span class="required">*</span></label>
+                        <input type="file" id="parentIdProof" name="parentIdProof" accept="image/*,.pdf" required>
+                        <span class="error-message"></span>
+                        <small class="file-hint">Max 5MB • JPG, PNG, PDF</small>
+                    </div>
+                </div>
+            </div>
+
+            <div class="form-section">
+                <h2>Additional Information</h2>
+                <div class="form-group checkbox-group">
+                    <label class="checkbox-label">
+                        <input type="checkbox" id="financialAid" name="financialAid">
+                        <span class="checkmark"></span>
+                        I would like to apply for financial aid/scholarships
+                    </label>
+                </div>
+                <div class="form-group checkbox-group">
+                    <label class="checkbox-label">
+                        <input type="checkbox" id="housing" name="housing">
+                        <span class="checkmark"></span>
+                        I require on-campus housing
+                    </label>
+                </div>
+                <div class="form-group checkbox-group">
+                    <label class="checkbox-label">
+                        <input type="checkbox" id="terms" name="terms" required>
+                        <span class="checkmark"></span>
+                        I agree to the <a href="#" id="termsLink">Terms and Conditions</a> and <a href="#" id="privacyLink">Privacy Policy</a> <span class="required">*</span>
+                    </label>
+                    <span class="error-message"></span>
+                </div>
+            </div>
+
+            <div class="form-actions">
+                <button type="button" id="resetBtn" class="btn btn-secondary">Reset Form</button>
+                <button type="submit" id="submitBtn" class="btn btn-primary">Register</button>
+            </div>
+        </form>
+
+        <div id="successModal" class="modal hidden">
+            <div class="modal-content">
+                <div class="success-icon">✓</div>
+                <h2>Registration Successful!</h2>
+                <p>Thank you for registering. We have received your application and will review it shortly.</p>
+                <p class="reference-id">Reference ID: <span id="refId"></span></p>
+                <button class="btn btn-primary" id="closeModal">Close</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="Registration Form.js"></script>
+</body>
+</html>

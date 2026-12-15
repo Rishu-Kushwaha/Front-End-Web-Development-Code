@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Image Brightness Adjuster</title>
+    <link rel="stylesheet" href="Image Brightness Adjuster.css">
+</head>
+
+<body>
+    <div class="container">
+        <h1>Image Brightness Adjuster</h1>
+        <p class="subtitle">Adjust brightness, contrast & filters</p>
+
+        <div class="toolbar">
+            <label class="upload-btn" for="fileInput">📁 Upload Image</label>
+            <input type="file" id="fileInput" accept="image/*" hidden>
+            <button id="resetBtn" class="tool-btn" type="button">Reset</button>
+        </div>
+
+        <div class="layout">
+            <div class="edit-panel">
+                <div class="controls">
+                    <div class="control-group">
+                        <label for="brightness">☀️ Brightness <span id="brightnessValue">100%</span></label>
+                        <input type="range" id="brightness" min="0" max="200" value="100">
+                    </div>
+                    <div class="control-group">
+                        <label for="contrast">◐ Contrast <span id="contrastValue">100%</span></label>
+                        <input type="range" id="contrast" min="0" max="200" value="100">
+                    </div>
+                    <div class="control-group">
+                        <label for="saturation">🎨 Saturation <span id="saturationValue">100%</span></label>
+                        <input type="range" id="saturation" min="0" max="200" value="100">
+                    </div>
+                    <div class="control-group">
+                        <label for="hue">🌈 Hue Rotate <span id="hueValue">0°</span></label>
+                        <input type="range" id="hue" min="0" max="360" value="0">
+                    </div>
+                    <div class="control-group">
+                        <label for="blur">💧 Blur <span id="blurValue">0px</span></label>
+                        <input type="range" id="blur" min="0" max="20" value="0">
+                    </div>
+                    <div class="control-group">
+                        <label for="grayscale">⬜ Grayscale <span id="grayscaleValue">0%</span></label>
+                        <input type="range" id="grayscale" min="0" max="100" value="0">
+                    </div>
+                    <div class="control-group">
+                        <label for="sepia">🟤 Sepia <span id="sepiaValue">0%</span></label>
+                        <input type="range" id="sepia" min="0" max="100" value="0">
+                    </div>
+                </div>
+
+                <div class="presets">
+                    <p class="presets-title">Presets</p>
+                    <div class="preset-row">
+                        <button class="preset-btn" type="button" data-preset="normal">Normal</button>
+                        <button class="preset-btn" type="button" data-preset="bright">Bright</button>
+                        <button class="preset-btn" type="button" data-preset="dark">Dark</button>
+                        <button class="preset-btn" type="button" data-preset="vivid">Vivid</button>
+                        <button class="preset-btn" type="button" data-preset="warm">Warm</button>
+                        <button class="preset-btn" type="button" data-preset="cool">Cool</button>
+                        <button class="preset-btn" type="button" data-preset="mono">B&amp;W</button>
+                        <button class="preset-btn" type="button" data-preset="vintage">Vintage</button>
+                    </div>
+                </div>
+
+                <div class="actions">
+                    <button id="downloadBtn" class="download-btn" type="button" disabled>⬇ Download Image</button>
+                    <button id="compareBtn" class="secondary-btn" type="button">Hold to See Original</button>
+                </div>
+
+            </div>
+
+            <div class="preview-panel">
+                <div class="preview-area" id="dropZone">
+                    <div class="empty-state" id="emptyState">
+                        <span class="empty-icon">📷</span>
+                        <p>Upload or drop an image</p>
+                        <small>Click here to choose a file</small>
+                    </div>
+                    <img id="previewImg" class="is-hidden" alt="Image preview" crossorigin="anonymous">
+                    <div class="drop-overlay" id="dropOverlay">Drop image here</div>
+                    <span class="original-badge" id="originalBadge">Original</span>
+                </div>
+
+                <p class="image-info" id="imageInfo">No image loaded</p>
+            </div>
+        </div>
+    </div>
+
+    <script src="Image Brightness Adjuster.js"></script>
+</body>
+
+</html>

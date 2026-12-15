@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Calendar</title>
+    <link rel="stylesheet" href="Calendar.css" />
+</head>
+
+<body>
+    <header class="app-header">
+        <div class="container">
+            <h1 class="app-title">Calendar</h1>
+        </div>
+    </header>
+
+    <nav class="nav-bar container">
+        <button type="button" class="nav-btn prev" id="btnPrev">&#9664;</button>
+        <div class="nav-center">
+            <h2 id="viewTitle">2026</h2>
+        </div>
+        <button type="button" class="nav-btn next" id="btnNext">&#9654;</button>
+    </nav>
+
+    <main class="container">
+        <section id="yearView" class="view year-view" aria-label="Yearly calendar">
+            <div class="year-grid" id="yearGrid"></div>
+        </section>
+    </main>
+
+    <script src="Calendar.js"></script>
+</body>
+
+</html>

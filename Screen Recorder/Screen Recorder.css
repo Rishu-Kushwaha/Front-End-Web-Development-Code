@@ -1,0 +1,256 @@
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+:root {
+    --bg1: #4030cc;
+    --bg2: #000000;
+    --bg3: #6666ce;
+    --accent: #ff0000;
+    --accent2: #283be6;
+    --glass: rgba(255, 255, 255, 0.06);
+    --border: rgba(255, 255, 255, 0.12);
+}
+
+body {
+    font-family: 'Segoe UI', system-ui, sans-serif;
+    color: #eee;
+    height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 12px;
+    overflow: hidden;
+}
+
+.bg {
+    position: fixed;
+    inset: 0;
+    background: linear-gradient(135deg, var(--bg1), var(--bg2), var(--bg3));
+    background-size: 400% 400%;
+    animation: grad 12s ease infinite;
+    z-index: -1;
+}
+
+@keyframes grad {
+    0% {
+        background-position: 0% 50%;
+    }
+
+    50% {
+        background-position: 100% 50%;
+    }
+
+    100% {
+        background-position: 0% 50%;
+    }
+}
+
+.container {
+    width: 100%;
+    height: 100%;
+    max-width: 100%;
+    background: var(--glass);
+    backdrop-filter: blur(14px);
+    border: 1px solid var(--border);
+    border-radius: 20px;
+    padding: 16px;
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.5);
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+}
+
+header {
+    text-align: center;
+    margin-bottom: 18px;
+}
+
+h1 {
+    font-size: 2rem;
+    background: linear-gradient(90deg, #e94560, #ff8a65);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+}
+
+.subtitle {
+    color: #aaa;
+    font-size: 0.9rem;
+    margin-top: 4px;
+}
+
+.preview-wrap {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    background: #000;
+    border-radius: 14px;
+    overflow: hidden;
+    box-shadow: 0 8px 30px rgba(0, 0, 0, 0.4);
+}
+
+video {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    display: block;
+}
+
+.rec-badge {
+    position: absolute;
+    top: 12px;
+    left: 12px;
+    background: rgba(233, 69, 96, 0.9);
+    color: #fff;
+    padding: 4px 10px;
+    border-radius: 6px;
+    font-size: 0.8rem;
+    font-weight: 700;
+    display: none;
+    animation: pulse 1.2s infinite;
+}
+
+.rec-badge.show {
+    display: block;
+}
+
+@keyframes pulse {
+
+    0%,
+    100% {
+        opacity: 1;
+    }
+
+    50% {
+        opacity: 0.4;
+    }
+}
+
+.timer {
+    position: absolute;
+    top: 12px;
+    right: 12px;
+    background: rgba(0, 0, 0, 0.6);
+    color: #d17878;
+    padding: 4px 10px;
+    border-radius: 6px;
+    font-family: monospace;
+    font-size: 0.9rem;
+}
+
+.options {
+    display: flex;
+    gap: 16px;
+    align-items: center;
+    flex-wrap: wrap;
+    margin-bottom: 16px;
+    justify-content: center;
+}
+
+.options label {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    cursor: pointer;
+    font-size: 0.9rem;
+}
+
+.options select {
+    padding: 6px 10px;
+    border-radius: 6px;
+    border: 1px solid var(--border);
+    background: var(--glass);
+    color: #eee;
+}
+
+.controls {
+    display: flex;
+    gap: 12px;
+    justify-content: center;
+    flex-wrap: wrap;
+    align-items: center;
+}
+
+.btn {
+    padding: 12px 24px;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    font-size: 15px;
+    cursor: pointer;
+    background: var(--glass);
+    color: #fff;
+    transition: all 0.2s;
+    text-decoration: none;
+    display: inline-block;
+}
+
+.btn:hover:not(:disabled) {
+    transform: translateY(-2px);
+    background: rgba(255, 255, 255, 0.12);
+}
+
+.btn:disabled {
+    opacity: 0.4;
+    cursor: not-allowed;
+    transform: none;
+}
+
+.btn.primary {
+    background: var(--accent);
+    border-color: var(--accent);
+}
+
+.btn.primary:hover:not(:disabled) {
+    background: #ff5a7a;
+}
+
+.btn.danger {
+    background: #c0392b;
+    border-color: #c0392b;
+}
+
+.btn.success {
+    background: #27ae60;
+    border-color: #27ae60;
+}
+
+.stage {
+    display: flex;
+    gap: 14px;
+    margin-bottom: 12px;
+    flex: 1;
+    min-height: 0;
+    flex-wrap: wrap;
+}
+
+.stage .preview-wrap,
+.stage .playback-wrap {
+    flex: 1 1 0;
+    min-width: 280px;
+    min-height: 0;
+}
+
+.playback-wrap h3 {
+    margin-bottom: 8px;
+    color: #ff8a65;
+}
+
+.playback-wrap {
+    background: var(--glass);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 14px;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+}
+
+.playback-wrap video {
+    flex: 1;
+    width: 100%;
+    border-radius: 10px;
+    background: #000;
+}

@@ -1,0 +1,44 @@
+<div align="center">
+
+<!-- Animated Typing Header -->
+<img src="https://readme-typing-svg.demolab.com?font=Fira+Code&weight=700&size=28&duration=3000&pause=1000&color=38BDF8&center=true&vCenter=true&width=750&lines=%F0%9F%9A%80+Front-End+Web+Development+Collection;Interactive+HTML5%2C+CSS3+%26+JS+Projects" alt="Typing SVG" />
+
+<p>A curated collection of <b>Front-End Web projects, utilities, UI components, and mini-games</b> built using <b>HTML5, CSS3, and JavaScript</b>.</p>
+
+<!-- Animated / Dynamic Badges -->
+<p>
+  <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/html5/html5-original.svg" width="45" height="45" alt="HTML5" />
+  &nbsp;&nbsp;&nbsp;
+  <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/css3/css3-original.svg" width="45" height="45" alt="CSS3" />
+  &nbsp;&nbsp;&nbsp;
+  <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/javascript/javascript-original.svg" width="45" height="45" alt="JavaScript" />
+</p>
+<!-- Animated Wave Divider -->
+<img src="https://user-images.githubusercontent.com/73097560/115834477-dbab4500-a447-11eb-908a-139a6edaec5c.gif" width="100%" />
+
+</div>
+
+## 📂 Projects Included
+
+### 🛠️ Productivity & Everyday Utilities
+* **BMI Calculator**
+* **Calendar**
+* **Modern and Advanced Stopwatch**
+* **Screen Recorder**
+* **To Do List**
+* **Password Generator**
+* **Password Tester**
+* **QR Code Tester and Generator**
+* **Image Brightness Adjuster**
+* **Text to Emoji / Emoji to Text**
+* **Text to Speech Converter**
+* **Games**
+* **Hacking Simulator**
+* **Drag and Drop**
+* **Online Gift Store / Gift Bloom**
+* **Registration Form**
+* **Student Registration Form**
+
+<div align="center">
+  <img src="https://user-images.githubusercontent.com/73097560/115834477-dbab4500-a447-11eb-908a-139a6edaec5c.gif" width="100%" />
+</div>

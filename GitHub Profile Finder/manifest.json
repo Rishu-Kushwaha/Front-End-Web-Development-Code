@@ -1,0 +1,9 @@
+{
+  "name": "GitHub Profile Finder",
+  "short_name": "GH Profile Finder",
+  "start_url": "GitHub Profile Finder.html",
+  "display": "standalone",
+  "background_color": "#0d1117",
+  "theme_color": "#0d1117",
+  "icons": []
+}

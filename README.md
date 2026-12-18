@@ -25,22 +25,24 @@
 
 ### 🛠️ Productivity & Everyday Utilities
 * **BMI Calculator**
-* **Calendar**
+* **Calender**
+* **Drag and Drop**
+* **Games**
+* **Github Profile Finder**
+* **Hacking Simulator**
+* **Image Brightness Adjuster**
 * **Modern and Advanced Stopwatch**
-* **Screen Recorder**
-* **To Do List**
+* **Online Gift Store**
 * **Password Generator**
 * **Password Tester**
 * **QR Code Tester and Generator**
-* **Image Brightness Adjuster**
-* **Text to Emoji / Emoji to Text**
-* **Text to Speech Converter**
-* **Games**
-* **Hacking Simulator**
-* **Drag and Drop**
-* **Online Gift Store / Gift Bloom**
 * **Registration Form**
+* **Reminder**
+* **Screen Recorder**
 * **Student Registration Form**
+* **Text to Emoji Emoji to Text**
+* **Text to Speech Converter**
+* **To Do List**
 
 <div align="center">
   <img src="https://user-images.githubusercontent.com/73097560/115834477-dbab4500-a447-11eb-908a-139a6edaec5c.gif" width="100%" />

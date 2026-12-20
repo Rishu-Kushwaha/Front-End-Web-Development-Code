@@ -59,7 +59,7 @@ pp.root.onclick = e => {
     const a = e.target.dataset.a; if (!a) return;
     if (a === 'rl') P.rot = (P.rot + 270) % 360; if (a === 'rr') P.rot = (P.rot + 90) % 360; if (a === 'fh') P.fx *= -1; if (a === 'fv') P.fy *= -1;
     if (a === 'rs') { Object.assign(P, { rot: 0, fx: 1, fy: 1, text: '', ...base() }); pp.sync(); pp.root.querySelector('#ptx').value = '' }
-    if ((a === 'dl' || a === 'jpg') && P.img) { pc.toBlob(b => dl(b, 'lumen-edit.' + (a === 'dl' ? 'png' : 'jpg')), a === 'dl' ? 'image/png' : 'image/jpeg', .92); return }
+    if ((a === 'dl' || a === 'jpg') && P.img) { pc.toBlob(b => dl(b, 'edited-photo.' + (a === 'dl' ? 'png' : 'jpg')), a === 'dl' ? 'image/png' : 'image/jpeg', .92); return }
     renderP()
 };
 
@@ -89,13 +89,13 @@ vp.root.onclick = e => {
     const a = e.target.dataset.v; if (!a || !vv.videoWidth) return; const n = vr('#vn');
     if (a === 'si') { V.t0 = +vv.currentTime.toFixed(1); vr('#vt0').value = V.t0 }
     if (a === 'ei') { V.t1 = +vv.currentTime.toFixed(1); vr('#vt1').value = V.t1 }
-    if (a === 'snap') { const c = document.createElement('canvas'); frameTo(c); c.toBlob(b => dl(b, 'lumen-still.png')) }
+    if (a === 'snap') { const c = document.createElement('canvas'); frameTo(c); c.toBlob(b => dl(b, 'frames.png')) }
     if (a === 'exp') {
         if (!window.MediaRecorder) { n.textContent = 'Your browser cannot record video. Try Chrome or Edge.'; return }
         const c = document.createElement('canvas'); c.width = vv.videoWidth; c.height = vv.videoHeight; const x = c.getContext('2d');
         const st = c.captureStream(30); try { const ct = (vv.captureStream || vv.mozCaptureStream).call(vv); ct.getAudioTracks().forEach(t => st.addTrack(t)) } catch (_) { }
         const ch = [], r = new MediaRecorder(st); r.ondataavailable = d => d.data.size && ch.push(d.data);
-        r.onstop = () => { V.rec = false; vv.pause(); n.textContent = 'Done. Your download should start now.'; dl(new Blob(ch, { type: 'video/webm' }), 'lumen-clip.webm') };
+        r.onstop = () => { V.rec = false; vv.pause(); n.textContent = 'Done. Your download should start now.'; dl(new Blob(ch, { type: 'video/webm' }), 'edited-video.webm') };
         V.rec = true; vv.currentTime = V.t0;
         vv.onseeked = () => {
             vv.onseeked = null; r.start(); vv.play(); n.textContent = 'Recording…';

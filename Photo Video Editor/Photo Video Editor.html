@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8">
+    <title>Photo & Video Editor</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+    <link rel="stylesheet"
+        href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@500;700;800&family=IBM+Plex+Sans:wght@400;500&display=swap">
+    <link rel="stylesheet" href="Photo Video Editor.css">
+</head>
+
+<body>
+    <nav><b>Photo & Video Editor</b>
+        <div><a href="#work">Work</a><a href="#photo">Photo editor</a><a href="#video">Video editor</a><a
+                href="#about">Services</a><a href="#contact">Contact</a></div>
+    </nav>
+
+    <div class="wrap">
+        <header class="hero">
+            <div>
+                <h1>Shoot it. Edit it. Share it.</h1>
+                <p>A photography studio with its own darkroom in the browser. Browse the portfolio, then adjust your own
+                    photos and videos with the same tools we use.</p>
+                <a class="btn" href="#photo">Edit a photo</a><a class="btn alt" href="#video">Edit a video</a>
+            </div>
+            <div class="strip" id="heroStrip" aria-hidden="true"></div>
+        </header>
+
+        <section id="work">
+            <h2>Contact sheet</h2>
+            <p class="sub">Recent frames. Choose a category, or add your own photos to the sheet and send them to the
+                editor.</p>
+            <div class="tabs" id="tabs"></div>
+            <div class="sheet" id="sheet"></div>
+            <p class="row" style="margin-top:16px"><label class="btn sm" style="cursor:pointer">Add photos<input
+                        id="addPh" type="file" accept="image/*" multiple hidden></label></p>
+        </section>
+
+        <section id="photo">
+            <h2>Photo editor</h2>
+            <p class="sub">Open an image, adjust it, then download. Everything runs on your device. Nothing is uploaded.
+            </p>
+            <div class="ed">
+                <div class="stage"><canvas id="pc" hidden></canvas>
+                    <div class="empty" id="pe">Choose a photo to start editing.<br><br><label class="btn am"
+                            style="cursor:pointer">Open photo<input id="pf" type="file" accept="image/*" hidden></label>
+                    </div>
+                </div>
+                <div class="side" id="pside"></div>
+            </div>
+        </section>
+
+        <section id="video">
+            <h2>Video editor</h2>
+            <p class="sub">Trim, change speed, adjust volume, apply colour looks, capture a still or export the edited
+                clip as WebM.</p>
+            <div class="ed">
+                <div class="stage"><video id="vv" controls playsinline hidden></video>
+                    <div class="empty" id="ve">Choose a video to start editing.<br><br><label class="btn am"
+                            style="cursor:pointer">Open video<input id="vf" type="file" accept="video/*" hidden></label>
+                    </div>
+                </div>
+                <div class="side" id="vside"></div>
+            </div>
+        </section>
+
+        <section id="about">
+            <h2>Services</h2>
+            <p class="sub"></p>
+            <div class="about">
+                <div>
+                    <h3>Portraits</h3>
+                    <p>Studio and natural light sessions, edited and delivered within a week.</p>
+                </div>
+                <div>
+                    <h3>Events</h3>
+                    <p>Weddings, launches and festivals, covered with photo and short video.</p>
+                </div>
+                <div>
+                    <h3>Products</h3>
+                    <p>Clean, colour-accurate shots for shops and catalogues.</p>
+                </div>
+            </div>
+        </section>
+
+        <section id="contact">
+            <h2>Book a shoot</h2>
+            <p class="sub">Tell us what you need and the date. We reply within one working day.</p>
+            <form id="cf"><input required placeholder="Your name" aria-label="Your name"><input required type="email"
+                    placeholder="Email" aria-label="Email"><textarea rows="4" required
+                    placeholder="What would you like to shoot?" aria-label="Message"></textarea><button class="btn"
+                    type="submit">Send request</button>
+                <p class="note" id="cm" role="status"></p>
+            </form>
+        </section>
+    </div>
+    <footer>© 2026 Lumen Studio. All photographs and edits stay on your device.</footer>
+
+    <script src="Photo Video Editor.js"></script>
+</body>
+
+</html>

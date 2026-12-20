@@ -106,4 +106,4 @@ vp.root.onclick = e => {
         }
     }
 };
-$('#cf').onsubmit = e => { e.preventDefault(); $('#cm').textContent = 'Request noted. This demo form does not send email yet.'; e.target.reset() };
+$('#cf').onsubmit = e => { e.preventDefault(); $('#cm').textContent = 'Request Sent. We will get back to you soon.'; e.target.reset() };

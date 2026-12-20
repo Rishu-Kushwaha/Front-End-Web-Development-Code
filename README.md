@@ -28,7 +28,6 @@
 * **Calender**
 * **Drag and Drop**
 * **Games**
-* **Github Profile Finder**
 * **Hacking Simulator**
 * **Image Brightness Adjuster**
 * **Modern and Advanced Stopwatch**

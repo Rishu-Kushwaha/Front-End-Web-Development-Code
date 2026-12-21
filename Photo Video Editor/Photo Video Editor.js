@@ -16,7 +16,6 @@ function drawSheet() { const s = $('#sheet'); s.innerHTML = '';[...own, ...frame
 $('#tabs').append(...cats.map(c => { const b = document.createElement('button'); b.textContent = c; b.setAttribute('aria-pressed', c === cur); b.onclick = () => { cur = c;[...$('#tabs').children].forEach(x => x.setAttribute('aria-pressed', x === b)); drawSheet() }; return b }));
 $('#addPh').onchange = e => { [...e.target.files].forEach(f => own.unshift({ c: 'Portrait', src: URL.createObjectURL(f), n: '+', alt: f.name, up: true })); cur = 'All'; drawSheet() };
 drawSheet();
-frames.slice(0, 6).forEach(f => $('#heroStrip').append(frameEl(f)));
 
 /* ---------- shared filter controls ---------- */
 const FX = [['b', 'Brightness', 100, 0, 200, '%'], ['c', 'Contrast', 100, 0, 200, '%'], ['s', 'Saturation', 100, 0, 200, '%'], ['h', 'Hue', 0, 0, 360, '°'], ['bl', 'Blur', 0, 0, 10, 'px'], ['g', 'Grayscale', 0, 0, 100, '%'], ['se', 'Sepia', 0, 0, 100, '%'], ['inv', 'Invert', 0, 0, 100, '%']];

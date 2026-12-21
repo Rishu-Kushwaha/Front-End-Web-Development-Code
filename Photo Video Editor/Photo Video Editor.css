@@ -103,10 +103,6 @@ nav a:hover {
 }
 
 .hero {
-    display: grid;
-    grid-template-columns: 1.1fr 1fr;
-    gap: 5vw;
-    align-items: center;
     padding: 7vh 0 9vh
 }
 
@@ -150,15 +146,6 @@ nav a:hover {
 .btn.am {
     background: var(--amber);
     color: #1d2125
-}
-
-.strip {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 8px;
-    background: var(--panel);
-    padding: 14px;
-    border-radius: 4px
 }
 
 .fr {

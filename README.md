@@ -34,6 +34,7 @@
 * **Online Gift Store**
 * **Password Generator**
 * **Password Tester**
+* **Photo Video Editor**
 * **QR Code Tester and Generator**
 * **Registration Form**
 * **Reminder**

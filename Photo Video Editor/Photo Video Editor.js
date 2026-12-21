@@ -1,5 +1,4 @@
 const $ = s => document.querySelector(s);
-/* ---------- gallery (generated frames) ---------- */
 const cats = ['All', 'Portrait', 'Landscape', 'Street', 'Product'];
 const pal = [['#f6d365', '#fda085'], ['#2b5876', '#4e4376'], ['#134e5e', '#71b280'], ['#614385', '#516395'], ['#c33764', '#1d2671'], ['#e65c00', '#f9d423'], ['#0f2027', '#2c5364'], ['#b24592', '#f15f79'], ['#56ab2f', '#a8e063'], ['#3a7bd5', '#00d2ff'], ['#cb356b', '#bd3f32'], ['#232526', '#6b7b83']];
 const online = { Portrait: 'https://picsum.photos/seed/csheet-portrait/640/480', Landscape: 'https://picsum.photos/seed/csheet-landscape/640/480', Street: 'https://picsum.photos/seed/csheet-street/640/480', Product: 'https://picsum.photos/seed/csheet-product/640/480' };
@@ -17,7 +16,6 @@ $('#tabs').append(...cats.map(c => { const b = document.createElement('button');
 $('#addPh').onchange = e => { [...e.target.files].forEach(f => own.unshift({ c: 'Portrait', src: URL.createObjectURL(f), n: '+', alt: f.name, up: true })); cur = 'All'; drawSheet() };
 drawSheet();
 
-/* ---------- shared filter controls ---------- */
 const FX = [['b', 'Brightness', 100, 0, 200, '%'], ['c', 'Contrast', 100, 0, 200, '%'], ['s', 'Saturation', 100, 0, 200, '%'], ['h', 'Hue', 0, 0, 360, '°'], ['bl', 'Blur', 0, 0, 10, 'px'], ['g', 'Grayscale', 0, 0, 100, '%'], ['se', 'Sepia', 0, 0, 100, '%'], ['inv', 'Invert', 0, 0, 100, '%']];
 const LOOKS = { Original: {}, Vivid: { c: 115, s: 150 }, Noir: { g: 100, c: 130, b: 95 }, Vintage: { se: 70, c: 90, s: 90, b: 105 }, Warm: { se: 30, s: 120, h: 350 }, Cool: { h: 190, s: 90, b: 105 }, Fade: { c: 80, b: 115, s: 80 }, Dramatic: { c: 150, s: 110, b: 85 } };
 const base = () => Object.fromEntries(FX.map(f => [f[0], f[2]]));
@@ -37,7 +35,6 @@ function panel(host, st, onchange, extra) {
 }
 function dl(blob, name) { const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = name; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 4000) }
 
-/* ---------- photo editor ---------- */
 const P = { img: null, rot: 0, fx: 1, fy: 1, text: '', size: 48, ...base() };
 const pc = $('#pc'), px = pc.getContext('2d');
 const pp = panel($('#pside'), P, renderP, `
@@ -64,7 +61,6 @@ pp.root.onclick = e => {
     renderP()
 };
 
-/* ---------- video editor ---------- */
 const V = { speed: 1, vol: 1, t0: 0, t1: 0, ...base() };
 const vv = $('#vv');
 const vp = panel($('#vside'), V, () => vv.style.filter = fstr(V), `

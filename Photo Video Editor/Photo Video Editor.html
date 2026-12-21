@@ -4,7 +4,7 @@
 <head>
     <meta charset="utf-8">
     <title>Photo & Video Editor</title>
-    <link rel="icon" type="image/png" href="favicon.png">
+    <link rel="icon" type="image/png" href="images/Favicon.png">
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
     <link rel="stylesheet"
         href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@500;700;800&family=IBM+Plex+Sans:wght@400;500&display=swap">
@@ -44,7 +44,8 @@
             <div class="ed">
                 <div class="stage"><canvas id="pc" hidden></canvas>
                     <div class="empty" id="pe">Choose a photo to start editing.<br><br><label class="btn am"
-                            style="cursor:pointer">Open photo<input id="pf" type="file" accept="image/*" hidden></label>
+                            style="cursor:pointer">Open Gallery<input id="pf" type="file" accept="image/*"
+                                hidden></label>
                     </div>
                 </div>
                 <div class="side" id="pside"></div>
@@ -58,7 +59,8 @@
             <div class="ed">
                 <div class="stage"><video id="vv" controls playsinline hidden></video>
                     <div class="empty" id="ve">Choose a video to start editing.<br><br><label class="btn am"
-                            style="cursor:pointer">Open video<input id="vf" type="file" accept="video/*" hidden></label>
+                            style="cursor:pointer">Open Gallery<input id="vf" type="file" accept="video/*"
+                                hidden></label>
                     </div>
                 </div>
                 <div class="side" id="vside"></div>
@@ -66,7 +68,7 @@
         </section>
 
         <section id="about">
-            <h2>Services</h2>
+            <h2>Our Services</h2>
             <p class="sub"></p>
             <div class="about">
                 <div>
@@ -87,10 +89,10 @@
         <section id="contact">
             <h2>Book a shoot</h2>
             <p class="sub">Tell us what you need and the date. We reply within one working day.</p>
-            <form id="cf"><input required placeholder="Your name" aria-label="Your name"><input required type="email"
-                    placeholder="Email" aria-label="Email"><textarea rows="4" required
-                    placeholder="What would you like to shoot?" aria-label="Message"></textarea><button class="btn"
-                    type="submit">Send request</button>
+            <form id="cf"><input required placeholder="Enter your name" aria-label="name">
+                <input required type="email" placeholder="Enter your email" aria-label="email">
+                <textarea rows="4" required placeholder="What would you like to shoot?"
+                    aria-label="Message"></textarea><button class="btn" type="submit">Send request</button>
                 <p class="note" id="cm" role="status"></p>
             </form>
         </section>

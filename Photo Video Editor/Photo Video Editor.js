@@ -2,17 +2,19 @@ const $ = s => document.querySelector(s);
 /* ---------- gallery (generated frames) ---------- */
 const cats = ['All', 'Portrait', 'Landscape', 'Street', 'Product'];
 const pal = [['#f6d365', '#fda085'], ['#2b5876', '#4e4376'], ['#134e5e', '#71b280'], ['#614385', '#516395'], ['#c33764', '#1d2671'], ['#e65c00', '#f9d423'], ['#0f2027', '#2c5364'], ['#b24592', '#f15f79'], ['#56ab2f', '#a8e063'], ['#3a7bd5', '#00d2ff'], ['#cb356b', '#bd3f32'], ['#232526', '#6b7b83']];
-const frames = pal.map((p, i) => ({ c: cats[1 + i % 4], g: `linear-gradient(${30 + i * 25}deg,${p[0]},${p[1]})`, n: i + 1 }));
+const online = { Portrait: 'https://picsum.photos/seed/csheet-portrait/640/480', Landscape: 'https://picsum.photos/seed/csheet-landscape/640/480', Street: 'https://picsum.photos/seed/csheet-street/640/480', Product: 'https://picsum.photos/seed/csheet-product/640/480' };
+const frames = pal.map((p, i) => { const c = cats[1 + i % 4]; return { c, g: `linear-gradient(${30 + i * 25}deg,${p[0]},${p[1]})`, n: i + 1, src: online[c], up: false, alt: c + ' frame ' + (i + 1) } });
 let cur = 'All', own = [];
 function frameEl(f) {
     const d = document.createElement('div'); d.className = 'fr'; d.tabIndex = 0;
-    if (f.src) { d.innerHTML = `<img alt="${f.alt || 'Uploaded photo'}" src="${f.src}"><i>${f.n}</i>`; d.title = 'Open in editor'; const go = () => { loadPhoto(f.src); $('#photo').scrollIntoView() }; d.onclick = go; d.onkeydown = e => e.key === 'Enter' && go() }
+    if (f.src && f.up) { d.innerHTML = `<img alt="${f.alt || 'Uploaded photo'}" src="${f.src}"><i>${f.n}</i>`; d.title = 'Open in editor'; const go = () => { loadPhoto(f.src); $('#photo').scrollIntoView() }; d.onclick = go; d.onkeydown = e => e.key === 'Enter' && go() }
+    else if (f.src) { d.innerHTML = `<img alt="${f.alt || f.c + ' frame ' + f.n}" src="${f.src}"><i>${f.n}</i>`; const im = d.querySelector('img'); im.addEventListener('error', () => { d.innerHTML = ''; d.style.background = f.g; d.setAttribute('role', 'img'); d.setAttribute('aria-label', f.c + ' frame ' + f.n); d.innerHTML = `<i>${f.n} ${f.c}</i>` }) }
     else { d.style.background = f.g; d.setAttribute('role', 'img'); d.setAttribute('aria-label', f.c + ' frame ' + f.n); d.innerHTML = `<i>${f.n} ${f.c}</i>` }
     return d
 }
 function drawSheet() { const s = $('#sheet'); s.innerHTML = '';[...own, ...frames].filter(f => cur === 'All' || f.c === cur).forEach(f => s.append(frameEl(f))) }
 $('#tabs').append(...cats.map(c => { const b = document.createElement('button'); b.textContent = c; b.setAttribute('aria-pressed', c === cur); b.onclick = () => { cur = c;[...$('#tabs').children].forEach(x => x.setAttribute('aria-pressed', x === b)); drawSheet() }; return b }));
-$('#addPh').onchange = e => { [...e.target.files].forEach(f => own.unshift({ c: 'Portrait', src: URL.createObjectURL(f), n: '+', alt: f.name })); cur = 'All'; drawSheet() };
+$('#addPh').onchange = e => { [...e.target.files].forEach(f => own.unshift({ c: 'Portrait', src: URL.createObjectURL(f), n: '+', alt: f.name, up: true })); cur = 'All'; drawSheet() };
 drawSheet();
 frames.slice(0, 6).forEach(f => $('#heroStrip').append(frameEl(f)));
 

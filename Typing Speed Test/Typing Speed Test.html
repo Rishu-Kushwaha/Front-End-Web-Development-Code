@@ -61,10 +61,36 @@
                     <div id="startScreen" class="overlay">
                         <div class="overlay-content">
                             <div class="big-icon">⌨</div>
-                            <h2>READY TO PLAY?</h2>
-                            <p>Destroy the falling words with your keyboard.</p>
-                            <button id="startBtn" class="main-btn">START GAME <span>→</span></button>
-                            <small>Use your keyboard to type the falling words</small>
+                            <h2>NEON ARENA</h2>
+
+                            <div class="settings-group">
+                                <label>SELECT MODE</label>
+                                <div class="pills-container" id="modePills">
+                                    <button class="pill active" data-mode="arcade">ARCADE</button>
+                                    <button class="pill" data-mode="chill">CHILL</button>
+                                    <button class="pill" data-mode="sudden">SUDDEN DEATH</button>
+                                </div>
+                            </div>
+
+                            <div class="settings-group">
+                                <label>WORD PACK</label>
+                                <div class="pills-container" id="packPills">
+                                    <button class="pill active" data-pack="common">COMMON</button>
+                                    <button class="pill" data-pack="code">CODE/DEV</button>
+                                    <button class="pill" data-pack="hinglish">HINGLISH</button>
+                                </div>
+                            </div>
+
+                            <div class="settings-group toggle-group">
+                                <span>AUTO-DESTROY (No Enter)</span>
+                                <label class="switch">
+                                    <input type="checkbox" id="autoDestroyToggle" checked>
+                                    <span class="slider"></span>
+                                </label>
+                            </div>
+
+                            <button id="startBtn" class="main-btn">ENTER ARENA <span>→</span></button>
+                            <small>Type falling words to stay alive</small>
                         </div>
                     </div>
 

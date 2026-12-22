@@ -22,18 +22,37 @@ const soundBtn = document.getElementById("soundBtn");
 
 const arenaStatus = document.getElementById("arenaStatus");
 
-const words = [
-    "CODE", "HTML", "CSS", "JAVA", "SCRIPT",
-    "PYTHON", "REACT", "DESIGN", "GAMING",
-    "COMPUTER", "KEYBOARD", "MOUSE", "PIXEL",
-    "BROWSER", "WEBSITE", "DEVELOPER",
-    "FUNCTION", "VARIABLE", "PROGRAM",
-    "DIGITAL", "NETWORK", "DATABASE",
-    "FRONTEND", "BACKEND", "SERVER",
-    "CYBER", "SYSTEM", "LOGIC", "CREATE"
+const wordPacks = {
+    common: [
+        "CODE", "HTML", "CSS", "JAVA", "SCRIPT", "PYTHON", "REACT", "DESIGN", "GAMING",
+        "COMPUTER", "KEYBOARD", "MOUSE", "PIXEL", "BROWSER", "WEBSITE", "DEVELOPER",
+        "FUNCTION", "VARIABLE", "PROGRAM", "DIGITAL", "NETWORK", "DATABASE",
+        "FRONTEND", "BACKEND", "SERVER", "CYBER", "SYSTEM", "LOGIC", "CREATE"
+    ],
+    code: [
+        "CONST", "ARRAY", "OBJECT", "RETURN", "EXPORT", "IMPORT", "PROMISE", "AWAIT", "ASYNC",
+        "FETCH", "WINDOW", "DOCUMENT", "RENDER", "COMPONENT", "EFFECT", "CONTEXT",
+        "PROPS", "STATE", "DEBUG", "DEPLOY", "COMMIT", "BRANCH", "MERGE", "REBASE",
+        "DOCKER", "KUBE", "CLOUD", "BINARY", "STRING", "BOOLEAN", "NUMBER"
+    ],
+    hinglish: [
+        "NAMASTE", "DUNIYA", "BHAIYA", "BASKAR", "CHALTE", "MAUKA", "PYAAR", "SAPNA", "KABHI",
+        "DILSE", "ZINDAGI", "KHUSHI", "MUSHIKIL", "BAAT", "KAAM", "SUBAH", "SHAAM",
+        "RAAT", "KHEL", "JEET", "HAAR", "MAZA", "SHAKTI", "GURU", "SABSE", "PAGAL"
+    ]
+};
+
+const powerUps = [
+    { type: "freeze", label: "❄️ FREEZE", chance: 0.05 },
+    { type: "nuke", label: "☢️ NUKE", chance: 0.03 },
+    { type: "shield", label: "🛡️ SHIELD", chance: 0.04 }
 ];
 
 let activeWords = [];
+let gameMode = "arcade";
+let currentPack = "common";
+let autoDestroy = true;
+let isFrozen = false;
 
 let score = 0;
 let lives = 3;
@@ -52,8 +71,44 @@ let lastFrameTime = 0;
 
 let bestScore = Number(localStorage.getItem("neonBestScore")) || 0;
 
+// UI Pill Handling
+document.querySelectorAll("#modePills .pill").forEach(pill => {
+    pill.addEventListener("click", () => {
+        document.querySelectorAll("#modePills .pill").forEach(p => p.classList.remove("active"));
+        pill.classList.add("active");
+        gameMode = pill.dataset.mode;
+    });
+});
+
+document.querySelectorAll("#packPills .pill").forEach(pill => {
+    pill.addEventListener("click", () => {
+        document.querySelectorAll("#packPills .pill").forEach(p => p.classList.remove("active"));
+        pill.classList.add("active");
+        currentPack = pill.dataset.pack;
+    });
+});
+
+const autoDestroyToggle = document.getElementById("autoDestroyToggle");
+if (autoDestroyToggle) {
+    autoDestroyToggle.addEventListener("change", () => {
+        autoDestroy = autoDestroyToggle.checked;
+    });
+}
+
 function randomWord() {
-    return words[Math.floor(Math.random() * words.length)];
+    const pack = wordPacks[currentPack];
+
+    // Chance for power-up
+    const rand = Math.random();
+    let cumulative = 0;
+    for (const pu of powerUps) {
+        cumulative += pu.chance;
+        if (rand < cumulative) {
+            return { text: pu.label, type: pu.type };
+        }
+    }
+
+    return { text: pack[Math.floor(Math.random() * pack.length)], type: "normal" };
 }
 
 function updateDashboard() {
@@ -62,8 +117,12 @@ function updateDashboard() {
     comboEl.textContent = "x" + combo;
     timeEl.textContent = timeLeft;
 
-    livesEl.textContent =
-        "♥ ".repeat(lives) + "♡ ".repeat(3 - lives);
+    if (gameMode === "sudden") {
+        livesEl.textContent = lives > 0 ? "♥" : "♡";
+    } else {
+        livesEl.textContent =
+            "♥ ".repeat(lives) + "♡ ".repeat(3 - lives);
+    }
 }
 
 function playTone(frequency, duration = 100) {
@@ -101,11 +160,11 @@ function playTone(frequency, duration = 100) {
 function createWord() {
     if (!isRunning || isPaused) return;
 
-    const word = randomWord();
+    const { text, type } = randomWord();
     const element = document.createElement("div");
 
-    element.className = "falling-word";
-    element.textContent = word;
+    element.className = `falling-word ${type !== 'normal' ? type : ''}`;
+    element.textContent = text;
 
     const maxX = Math.max(10, arena.clientWidth - 150);
     const x = Math.random() * maxX;
@@ -115,15 +174,44 @@ function createWord() {
 
     wordsLayer.appendChild(element);
 
-    const speed = 35 + (level - 1) * 9 + Math.random() * 15;
+    let speed = 35 + (level - 1) * 9 + Math.random() * 15;
+    if (gameMode === "chill") speed = 40;
 
     activeWords.push({
-        word,
+        word: text.replace(/[^\w]/g, ""),
         element,
         x,
         y: -35,
-        speed
+        speed,
+        type
     });
+}
+
+function applyFreeze() {
+    isFrozen = true;
+    arena.classList.add("frozen");
+    playTone(1000, 300);
+    setTimeout(() => {
+        isFrozen = false;
+        arena.classList.remove("frozen");
+    }, 3000);
+}
+
+function applyNuke() {
+    playTone(200, 500);
+    const toDestroy = [...activeWords];
+    toDestroy.forEach(word => {
+        if (word.type === "normal") destroyWord(word);
+        else removeWord(word);
+    });
+}
+
+function applyShield() {
+    if (lives < (gameMode === "sudden" ? 1 : 3)) {
+        lives++;
+        playTone(800, 200);
+        updateDashboard();
+    }
 }
 
 function removeWord(wordObject) {
@@ -137,6 +225,10 @@ function removeWord(wordObject) {
 function destroyWord(wordObject) {
     wordObject.element.classList.add("destroyed");
 
+    if (wordObject.type === "freeze") applyFreeze();
+    else if (wordObject.type === "nuke") applyNuke();
+    else if (wordObject.type === "shield") applyShield();
+
     score += 10 + (combo * 2);
     combo++;
 
@@ -146,7 +238,7 @@ function destroyWord(wordObject) {
 
     const newLevel = Math.floor(score / 150) + 1;
 
-    if (newLevel > level) {
+    if (gameMode !== "chill" && newLevel > level) {
         level = newLevel;
         playTone(900, 180);
     } else {
@@ -176,11 +268,12 @@ function missWord(wordObject) {
 
 function updateWords(deltaTime) {
     const arenaHeight = arena.clientHeight;
+    const currentDelta = isFrozen ? deltaTime * 0.3 : deltaTime;
 
     activeWords.forEach(wordObject => {
         if (!isRunning || isPaused) return;
 
-        wordObject.y += wordObject.speed * deltaTime / 1000;
+        wordObject.y += wordObject.speed * currentDelta / 1000;
 
         wordObject.element.style.top = wordObject.y + "px";
 
@@ -235,10 +328,12 @@ function startGame() {
     activeWords = [];
 
     score = 0;
-    lives = 3;
+    lives = gameMode === "sudden" ? 1 : 3;
     combo = 0;
     level = 1;
     timeLeft = 60;
+    isFrozen = false;
+    arena.classList.remove("frozen");
 
     isRunning = true;
     isPaused = false;
@@ -286,12 +381,12 @@ function endGame() {
 
     document.getElementById("finalScore").textContent = score;
 
-    let message = "Great effort, player!";
+    let message = "YOUR SCORE!";
 
     if (score > bestScore) {
         bestScore = score;
         localStorage.setItem("neonBestScore", bestScore);
-        message = "🏆 NEW PERSONAL BEST!";
+        message = "🏆 YOUR SCORE!";
     } else if (score >= 300) {
         message = "Amazing performance!";
     } else if (score >= 100) {
@@ -333,7 +428,7 @@ function togglePause() {
     }
 }
 
-function handleTyping() {
+function handleTyping(isSubmit = false) {
     const typed = typingInput.value.trim().toUpperCase();
 
     const target = activeWords.find(
@@ -349,8 +444,10 @@ function handleTyping() {
     });
 
     if (target) {
-        destroyWord(target);
-        typingInput.value = "";
+        if (autoDestroy || isSubmit) {
+            destroyWord(target);
+            typingInput.value = "";
+        }
     }
 }
 
@@ -371,10 +468,14 @@ clearBtn.addEventListener("click", () => {
 
 typingInput.addEventListener("input", () => {
     if (!isRunning || isPaused) return;
-    handleTyping();
+    handleTyping(false);
 });
 
 typingInput.addEventListener("keydown", event => {
+    if (event.key === "Enter") {
+        handleTyping(true);
+    }
+    
     if (event.key === "Escape") {
         typingInput.value = "";
 

@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Typing Speed Test</title>
+    <link rel="stylesheet" href="Typing Speed Test.css">
+</head>
+
+<body>
+
+    <div class="game-container">
+
+        <header class="topbar">
+            <div class="logo">NEON<span>TYPE</span></div>
+            <div class="game-label">⚡ TYPING ARENA</div>
+            <button id="soundBtn" class="sound-btn">🔊 SOUND ON</button>
+        </header>
+
+        <main>
+            <section class="heading">
+                <p class="eyebrow">WELCOME TO THE ARENA</p>
+                <h1>TYPE TO <span>DESTROY</span></h1>
+                <p class="subtitle">Type the falling words before they reach the bottom!</p>
+            </section>
+
+            <section class="dashboard">
+                <div class="stat">
+                    <span>SCORE</span>
+                    <strong id="score">000000</strong>
+                </div>
+                <div class="stat">
+                    <span>LEVEL</span>
+                    <strong id="level">01</strong>
+                </div>
+                <div class="stat">
+                    <span>COMBO</span>
+                    <strong id="combo">x0</strong>
+                </div>
+                <div class="stat">
+                    <span>TIME</span>
+                    <strong id="time">60</strong>
+                </div>
+                <div class="stat lives-stat">
+                    <span>LIVES</span>
+                    <strong id="lives">♥ ♥ ♥</strong>
+                </div>
+            </section>
+
+            <section class="arena-wrapper">
+                <div class="arena-top">
+                    <span><i class="online-dot"></i> SYSTEM ONLINE</span>
+                    <span id="arenaStatus">WAITING FOR PLAYER</span>
+                </div>
+
+                <div id="arena" class="arena">
+                    <div class="grid-bg"></div>
+                    <div class="scanline"></div>
+
+                    <div id="startScreen" class="overlay">
+                        <div class="overlay-content">
+                            <div class="big-icon">⌨</div>
+                            <h2>READY TO PLAY?</h2>
+                            <p>Destroy the falling words with your keyboard.</p>
+                            <button id="startBtn" class="main-btn">START GAME <span>→</span></button>
+                            <small>Use your keyboard to type the falling words</small>
+                        </div>
+                    </div>
+
+                    <div id="gameOverScreen" class="overlay hidden">
+                        <div class="overlay-content">
+                            <div class="big-icon">🏆</div>
+                            <h2>GAME OVER</h2>
+                            <p>Your final score</p>
+                            <div id="finalScore" class="final-score">0</div>
+                            <p id="finalMessage">Great effort, player!</p>
+                            <button id="restartBtn" class="main-btn">PLAY AGAIN ↻</button>
+                        </div>
+                    </div>
+
+                    <div id="pauseScreen" class="overlay hidden">
+                        <div class="overlay-content">
+                            <div class="big-icon">Ⅱ</div>
+                            <h2>GAME PAUSED</h2>
+                            <p>Take a breath. The arena is waiting.</p>
+                            <button id="resumeBtn" class="main-btn">RESUME GAME</button>
+                        </div>
+                    </div>
+
+                    <div id="wordsLayer"></div>
+
+                    <div class="danger-line">
+                        <span>⚠ DANGER ZONE</span>
+                    </div>
+                </div>
+
+                <div class="arena-controls">
+                    <div class="typing-box">
+                        <span class="input-icon">⌨</span>
+                        <input type="text" id="typingInput" placeholder="Type a falling word..." autocomplete="off"
+                            spellcheck="false" disabled>
+                        <span class="enter-hint">ENTER ↵</span>
+                    </div>
+
+                    <div class="control-buttons">
+                        <button id="pauseBtn" disabled>Ⅱ PAUSE</button>
+                        <button id="clearBtn">CLEAR</button>
+                    </div>
+                </div>
+            </section>
+
+            <section class="bottom-info">
+                <div class="info-card">
+                    <span class="info-icon">🎯</span>
+                    <div>
+                        <h3>HOW TO PLAY</h3>
+                        <p>Type a falling word and press Enter to destroy it.</p>
+                    </div>
+                </div>
+                <div class="info-card">
+                    <span class="info-icon">🔥</span>
+                    <div>
+                        <h3>BUILD COMBOS</h3>
+                        <p>Destroy words continuously to earn bonus points.</p>
+                    </div>
+                </div>
+                <div class="info-card">
+                    <span class="info-icon">❤️</span>
+                    <div>
+                        <h3>STAY ALIVE</h3>
+                        <p>Don't let words reach the danger zone.</p>
+                    </div>
+                </div>
+            </section>
+
+            <footer>
+                <p>NEONTYPE ARENA <span>•</span> BUILT FOR SPEED</p>
+            </footer>
+        </main>
+    </div>
+
+    <script src="Typing Speed Test.js"></script>
+</body>
+
+</html>

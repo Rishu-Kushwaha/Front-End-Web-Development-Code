@@ -1,0 +1,509 @@
+@import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@400;500;600;700;800;900&family=Inter:wght@400;500;600;700;800&display=swap');
+
+:root {
+    --bg: #070914;
+    --panel: #101326;
+    --cyan: #00f5ff;
+    --purple: #a855f7;
+    --pink: #ff3cac;
+    --text: #f4f6ff;
+    --muted: #8790aa;
+    --border: rgba(0, 245, 255, .16);
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    min-height: 100vh;
+    background:
+        radial-gradient(ellipse at 50% 0%, #17133a 0%, transparent 45%),
+        var(--bg);
+    color: var(--text);
+    font-family: 'Inter', sans-serif;
+}
+
+button,
+input {
+    font: inherit;
+}
+
+button {
+    cursor: pointer;
+}
+
+.game-container {
+    width: min(1150px, 94%);
+    margin: auto;
+}
+
+.topbar {
+    height: 75px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    border-bottom: 1px solid var(--border);
+}
+
+.logo {
+    font-family: 'Orbitron', sans-serif;
+    font-size: 21px;
+    font-weight: 900;
+    letter-spacing: 1px;
+}
+
+.logo span {
+    color: var(--cyan);
+}
+
+.game-label {
+    color: var(--cyan);
+    font-size: 11px;
+    letter-spacing: 2px;
+    font-weight: 800;
+}
+
+.sound-btn {
+    background: #151a30;
+    border: 1px solid var(--border);
+    color: var(--text);
+    border-radius: 8px;
+    padding: 10px 13px;
+    font-size: 10px;
+    font-weight: 700;
+}
+
+.heading {
+    text-align: center;
+    padding: 38px 0 28px;
+}
+
+.eyebrow {
+    color: var(--cyan);
+    font-family: 'Orbitron', sans-serif;
+    font-size: 10px;
+    letter-spacing: 4px;
+    margin-bottom: 13px;
+}
+
+.heading h1 {
+    font-family: 'Orbitron', sans-serif;
+    font-size: clamp(29px, 5vw, 47px);
+    font-weight: 900;
+    letter-spacing: 2px;
+}
+
+.heading h1 span {
+    color: var(--cyan);
+    text-shadow: 0 0 20px rgba(0, 245, 255, .45);
+}
+
+.subtitle {
+    color: var(--muted);
+    font-size: 13px;
+    margin-top: 12px;
+}
+
+.dashboard {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 12px;
+    margin-bottom: 17px;
+}
+
+.stat {
+    background: linear-gradient(145deg, #14182e, #0d1020);
+    border: 1px solid var(--border);
+    border-radius: 11px;
+    padding: 15px;
+    text-align: center;
+}
+
+.stat span {
+    display: block;
+    color: var(--muted);
+    font-size: 9px;
+    font-weight: 800;
+    letter-spacing: 1.5px;
+    margin-bottom: 9px;
+}
+
+.stat strong {
+    font-family: 'Orbitron', sans-serif;
+    font-size: 21px;
+    color: var(--cyan);
+}
+
+.lives-stat strong {
+    color: #ff4d8d;
+    font-size: 15px;
+    letter-spacing: 2px;
+}
+
+.arena-wrapper {
+    background: #0b0e1d;
+    border: 1px solid rgba(0, 245, 255, .28);
+    border-radius: 15px;
+    padding: 12px;
+    box-shadow: 0 0 35px rgba(0, 245, 255, .06);
+}
+
+.arena-top {
+    display: flex;
+    justify-content: space-between;
+    padding: 5px 7px 13px;
+    color: var(--muted);
+    font-size: 9px;
+    font-weight: 800;
+    letter-spacing: 1px;
+}
+
+.online-dot {
+    display: inline-block;
+    width: 7px;
+    height: 7px;
+    background: #00ff9d;
+    border-radius: 50%;
+    margin-right: 5px;
+    box-shadow: 0 0 9px #00ff9d;
+}
+
+.arena {
+    height: 440px;
+    position: relative;
+    overflow: hidden;
+    border-radius: 9px;
+    background: #080b18;
+    border: 1px solid rgba(168, 85, 247, .22);
+}
+
+.grid-bg {
+    position: absolute;
+    inset: 0;
+    opacity: .28;
+    background-image:
+        linear-gradient(rgba(0, 245, 255, .08) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(0, 245, 255, .08) 1px, transparent 1px);
+    background-size: 35px 35px;
+    transform: perspective(400px) rotateX(8deg) scale(1.2);
+}
+
+.scanline {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    background: linear-gradient(transparent 50%,
+            rgba(0, 0, 0, .12) 50%);
+    background-size: 100% 4px;
+    z-index: 3;
+}
+
+#wordsLayer {
+    position: absolute;
+    inset: 0;
+    z-index: 2;
+}
+
+.falling-word {
+    position: absolute;
+    top: 0;
+    padding: 8px 12px;
+    color: var(--cyan);
+    background: rgba(0, 245, 255, .09);
+    border: 1px solid rgba(0, 245, 255, .5);
+    border-radius: 7px;
+    font-family: 'Orbitron', sans-serif;
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 1px;
+    text-shadow: 0 0 9px var(--cyan);
+    box-shadow: 0 0 14px rgba(0, 245, 255, .12);
+    white-space: nowrap;
+    transition: opacity .15s, transform .15s;
+}
+
+.falling-word.target {
+    color: #fff;
+    border-color: var(--pink);
+    background: rgba(255, 60, 172, .2);
+    box-shadow: 0 0 18px rgba(255, 60, 172, .3);
+}
+
+.falling-word.destroyed {
+    opacity: 0;
+    transform: scale(1.7);
+}
+
+.danger-line {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    height: 34px;
+    border-top: 2px dashed rgba(255, 60, 90, .65);
+    background: rgba(255, 30, 70, .08);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 4;
+}
+
+.danger-line span {
+    font-size: 9px;
+    color: #ff5979;
+    font-weight: 900;
+    letter-spacing: 2px;
+}
+
+.overlay {
+    position: absolute;
+    inset: 0;
+    z-index: 10;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    background: rgba(5, 8, 22, .88);
+    backdrop-filter: blur(5px);
+}
+
+.hidden {
+    display: none !important;
+}
+
+.overlay-content {
+    padding: 20px;
+    max-width: 400px;
+}
+
+.big-icon {
+    font-size: 44px;
+    color: var(--cyan);
+    text-shadow: 0 0 22px var(--cyan);
+    margin-bottom: 15px;
+}
+
+.overlay h2 {
+    font-family: 'Orbitron', sans-serif;
+    font-size: 24px;
+    margin-bottom: 12px;
+}
+
+.overlay p {
+    color: var(--muted);
+    font-size: 12px;
+    line-height: 1.7;
+    margin-bottom: 22px;
+}
+
+.main-btn {
+    padding: 14px 28px;
+    border: 0;
+    border-radius: 7px;
+    background: var(--cyan);
+    color: #050914;
+    font-family: 'Orbitron', sans-serif;
+    font-weight: 900;
+    font-size: 12px;
+    letter-spacing: 1px;
+    box-shadow: 0 0 22px rgba(0, 245, 255, .35);
+    transition: .2s;
+}
+
+.main-btn:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 0 30px rgba(0, 245, 255, .6);
+}
+
+.overlay small {
+    display: block;
+    color: var(--muted);
+    font-size: 10px;
+    margin-top: 17px;
+}
+
+.final-score {
+    font-family: 'Orbitron', sans-serif;
+    font-size: 42px;
+    color: var(--cyan);
+    margin: 10px 0 15px;
+    text-shadow: 0 0 20px var(--cyan);
+}
+
+.arena-controls {
+    display: flex;
+    gap: 12px;
+    margin-top: 13px;
+}
+
+.typing-box {
+    flex: 1;
+    min-width: 0;
+    display: flex;
+    align-items: center;
+    background: #14192c;
+    border: 1px solid rgba(0, 245, 255, .3);
+    border-radius: 9px;
+    padding: 0 14px;
+    gap: 10px;
+}
+
+.input-icon {
+    color: var(--cyan);
+    font-size: 19px;
+}
+
+.typing-box input {
+    min-width: 0;
+    flex: 1;
+    height: 48px;
+    border: 0;
+    outline: none;
+    background: transparent;
+    color: white;
+    font-size: 14px;
+}
+
+.typing-box input::placeholder {
+    color: #6c7692;
+}
+
+.enter-hint {
+    color: var(--muted);
+    font-size: 9px;
+    white-space: nowrap;
+}
+
+.control-buttons {
+    display: flex;
+    gap: 8px;
+}
+
+.control-buttons button {
+    padding: 0 14px;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    color: var(--text);
+    background: #14192c;
+    font-size: 10px;
+    font-weight: 800;
+}
+
+.control-buttons button:disabled {
+    opacity: .4;
+    cursor: not-allowed;
+}
+
+.bottom-info {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 13px;
+    margin-top: 20px;
+}
+
+.info-card {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    padding: 17px;
+    border-radius: 10px;
+    background: var(--panel);
+    border: 1px solid var(--border);
+}
+
+.info-icon {
+    font-size: 22px;
+}
+
+.info-card h3 {
+    font-family: 'Orbitron', sans-serif;
+    font-size: 10px;
+    margin-bottom: 7px;
+    color: var(--cyan);
+}
+
+.info-card p {
+    color: var(--muted);
+    font-size: 10px;
+    line-height: 1.6;
+}
+
+footer {
+    padding: 25px 0;
+    text-align: center;
+    color: var(--muted);
+    font-size: 9px;
+    letter-spacing: 2px;
+}
+
+footer span {
+    color: var(--cyan);
+}
+
+@media (max-width: 700px) {
+    .dashboard {
+        grid-template-columns: repeat(3, 1fr);
+    }
+
+    .bottom-info {
+        grid-template-columns: 1fr;
+    }
+
+    .arena {
+        height: 400px;
+    }
+
+    .game-label {
+        display: none;
+    }
+
+    .arena-controls {
+        flex-direction: column;
+    }
+
+    .typing-box {
+        width: 100%;
+    }
+
+    .control-buttons {
+        height: 40px;
+    }
+
+    .control-buttons button {
+        flex: 1;
+    }
+}
+
+@media (max-width: 420px) {
+    .logo {
+        font-size: 17px;
+    }
+
+    .sound-btn {
+        font-size: 8px;
+        padding: 9px;
+    }
+
+    .stat {
+        padding: 12px 5px;
+    }
+
+    .stat strong {
+        font-size: 17px;
+    }
+
+    .arena {
+        height: 370px;
+    }
+
+    .heading h1 {
+        letter-spacing: 0;
+    }
+
+    .enter-hint {
+        display: none;
+    }
+}

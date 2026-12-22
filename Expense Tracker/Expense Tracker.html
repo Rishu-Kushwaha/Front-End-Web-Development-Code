@@ -2,108 +2,79 @@
 <html lang="en">
 
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Expense Tracker</title>
-    <link rel="icon" type="image/png" href="favicon.png">
-    <link rel="stylesheet" href="Expense Tracker.css">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Expense Tracker</title>
+  <link rel="icon" href="favicon.svg" type="image/x-icon">
+  <link
+    href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@500;800&family=Figtree:wght@400;600&display=swap"
+    rel="stylesheet">
+  <link rel="stylesheet" href="Expense Tracker.css">
 </head>
 
 <body>
-
-    <div class="container">
-        <header>
-            <h1>Expense Tracker</h1>
-            <div class="header-actions">
-                <button class="btn btn-outline" onclick="exportCSV()">Export CSV</button>
-                <button class="btn btn-danger" onclick="clearAll()">Clear All</button>
-            </div>
-        </header>
-
-        <div class="summary-grid">
-            <div class="card">
-                <h3>Total Balance</h3>
-                <div class="amount" id="balance">₹0.00</div>
-            </div>
-            <div class="card">
-                <h3>Total Income</h3>
-                <div class="amount income-text" id="income">+₹0.00</div>
-            </div>
-            <div class="card">
-                <h3>Total Expenses</h3>
-                <div class="amount expense-text" id="expense">-₹0.00</div>
-            </div>
-        </div>
-
-        <div class="main-grid">
-            <div class="left-column">
-                <div class="card">
-                    <h2 class="section-title">Add Transaction</h2>
-                    <form id="txForm">
-                        <div class="form-group">
-                            <label for="type">Type</label>
-                            <select id="type" required>
-                                <option value="expense">Expense (-)</option>
-                                <option value="income">Income (+)</option>
-                            </select>
-                        </div>
-                        <div class="form-group">
-                            <label for="title">Title / Description</label>
-                            <input type="text" id="title" placeholder="e.g., Groceries, Salary" required>
-                        </div>
-                        <div class="form-group">
-                            <label for="amount">Amount (₹)</label>
-                            <input type="number" id="amount" step="0.01" min="0.01" placeholder="0.00" required>
-                        </div>
-                        <div class="form-group">
-                            <label for="category">Category</label>
-                            <select id="category">
-                                <option value="Food & Dining">Food & Dining</option>
-                                <option value="Bills & Utilities">Bills & Utilities</option>
-                                <option value="Transport">Transport</option>
-                                <option value="Shopping">Shopping</option>
-                                <option value="Entertainment">Entertainment</option>
-                                <option value="Health">Health</option>
-                                <option value="Salary / Business">Salary / Business</option>
-                                <option value="Other">Other</option>
-                            </select>
-                        </div>
-                        <div class="form-group">
-                            <label for="date">Date</label>
-                            <input type="date" id="date" required>
-                        </div>
-                        <button type="submit" class="btn btn-primary btn-full">Add Transaction</button>
-                    </form>
-                </div>
-
-                <div class="card">
-                    <h2 class="section-title">Expense Breakdown</h2>
-                    <div id="categoryBreakdown"></div>
-                </div>
-            </div>
-
-            <div class="card">
-                <h2 class="section-title">Transaction History</h2>
-                <div class="filters">
-                    <input type="text" id="searchInput" placeholder="Search transactions..." oninput="render()">
-                    <select id="filterCategory" onchange="render()">
-                        <option value="ALL">All Categories</option>
-                        <option value="Food & Dining">Food & Dining</option>
-                        <option value="Bills & Utilities">Bills & Utilities</option>
-                        <option value="Transport">Transport</option>
-                        <option value="Shopping">Shopping</option>
-                        <option value="Entertainment">Entertainment</option>
-                        <option value="Health">Health</option>
-                        <option value="Salary / Business">Salary / Business</option>
-                        <option value="Other">Other</option>
-                    </select>
-                </div>
-                <ul class="tx-list" id="txList"></ul>
-            </div>
-        </div>
+  <header>
+    <h1>Expense Tracker</h1>
+    <div class="row">
+      <label>Month <input type="month" id="month"></label>
     </div>
+  </header>
 
-    <script src="Expense Tracker.js"></script>
+  <section class="summary">
+    <div class="balance"><span>Balance this month</span><strong id="balance">₹0</strong></div>
+    <div><span>Income</span><strong id="income" class="in">₹0</strong></div>
+    <div><span>Expense</span><strong id="expense" class="out">₹0</strong></div>
+  </section>
+
+  <main>
+    <aside>
+      <form id="form">
+        <h2 id="formTitle">Add transaction</h2>
+        <label>Type
+          <select id="type">
+            <option value="expense">Expense</option>
+            <option value="income">Income</option>
+          </select>
+        </label>
+        <label>Description <input id="desc" required maxlength="60" placeholder="e.g. Groceries"></label>
+        <label>Amount (₹) <input id="amount" type="number" min="0.01" step="0.01" required></label>
+        <label>Category <select id="category"></select></label>
+        <label>Date <input id="date" type="date" required></label>
+        <div class="row">
+          <button class="primary" id="save">Add transaction</button>
+          <button type="button" id="cancel" hidden>Cancel</button>
+        </div>
+      </form>
+
+      <div class="panel">
+        <h2>Monthly budget</h2>
+        <input id="budget" type="number" min="0" placeholder="Set budget in ₹" aria-label="Monthly budget">
+        <progress id="progress" max="100" value="0"></progress>
+        <p id="budgetText"></p>
+      </div>
+    </aside>
+
+    <div>
+      <div class="panel">
+        <h2>Spending by category</h2>
+        <div id="chart"></div>
+      </div>
+      <div class="panel">
+        <h2>Transactions</h2>
+        <div class="row">
+          <input id="search" type="search" placeholder="Search" aria-label="Search">
+          <select id="filter" aria-label="Filter by type">
+            <option value="all">All</option>
+            <option value="income">Income</option>
+            <option value="expense">Expense</option>
+          </select>
+          <button id="export" type="button">Export CSV</button>
+        </div>
+        <ul id="list"></ul>
+      </div>
+    </div>
+  </main>
+  <script src="Expense Tracker.js"></script>
 </body>
 
 </html>

@@ -1,138 +1,139 @@
-let transactions = JSON.parse(localStorage.getItem('expenses_data')) || [];
+const $ = id => document.getElementById(id);
 
-document.getElementById('date').valueAsDate = new Date();
-
-const formatCurrency = (num) => {
-    return '₹' + Number(num).toLocaleString('en-IN', {
-        minimumFractionDigits: 2,
-        maximumFractionDigits: 2
-    });
+const categories = {
+  expense: ["Food", "Transport", "Rent", "Bills", "Shopping", "Health", "Education", "Entertainment", "Other"],
+  income: ["Salary", "Freelance", "Pocket money", "Gift", "Other"]
 };
 
-document.getElementById('txForm').addEventListener('submit', function (e) {
-    e.preventDefault();
+const load = (key, fallback) => {
+  try { return JSON.parse(localStorage.getItem(key)) ?? fallback; } catch { return fallback; }
+};
+const store = (key, value) => {
+  try { localStorage.setItem(key, JSON.stringify(value)); } catch { alert("Data could not be saved in this browser."); }
+};
 
-    const tx = {
-        id: Date.now(),
-        type: document.getElementById('type').value,
-        title: document.getElementById('title').value.trim(),
-        amount: parseFloat(document.getElementById('amount').value),
-        category: document.getElementById('category').value,
-        date: document.getElementById('date').value
-    };
+let items = load("transactions", []);
+let budget = load("budget", 0);
+let editId = null;
 
-    transactions.unshift(tx);
-    saveAndRender();
-    this.reset();
-    document.getElementById('date').valueAsDate = new Date();
-});
+const money = n => "₹" + n.toLocaleString("en-IN", { maximumFractionDigits: 2 });
+const today = () => new Date(Date.now() - new Date().getTimezoneOffset() * 60000).toISOString().slice(0, 10);
+const safe = s => String(s).replace(/[&<>"']/g, c => `&#${c.charCodeAt(0)};`);
+const sum = (list, type) => list.filter(t => t.type === type).reduce((a, t) => a + Math.round(t.amount * 100), 0) / 100;
 
-function deleteTx(id) {
-    transactions = transactions.filter(t => t.id !== id);
-    saveAndRender();
+function fillCategories() {
+  $("category").innerHTML = categories[$("type").value].map(c => `<option>${c}</option>`).join("");
 }
 
-function clearAll() {
-    if (confirm('Delete all transactions permanently?')) {
-        transactions = [];
-        saveAndRender();
-    }
+function resetForm() {
+  editId = null;
+  $("form").reset();
+  fillCategories();
+  $("date").value = today();
+  $("formTitle").textContent = $("save").textContent = "Add transaction";
+  $("cancel").hidden = true;
 }
 
-function saveAndRender() {
-    localStorage.setItem('expenses_data', JSON.stringify(transactions));
-    render();
+function monthItems() {
+  return items.filter(t => t.date.startsWith($("month").value));
 }
 
 function render() {
-    const search = document.getElementById('searchInput').value.toLowerCase();
-    const filterCat = document.getElementById('filterCategory').value;
+  const month = monthItems();
+  const income = sum(month, "income");
+  const expense = sum(month, "expense");
+  $("income").textContent = money(income);
+  $("expense").textContent = money(expense);
+  $("balance").textContent = money(Math.round((income - expense) * 100) / 100);
 
-    let income = 0;
-    let expense = 0;
-    const catTotals = {};
+  $("budget").value = budget || "";
+  $("progress").value = budget ? Math.min(100, expense / budget * 100) : 0;
+  $("budgetText").textContent = !budget ? "No budget set."
+    : expense > budget ? `Over budget by ${money(expense - budget)}`
+      : `${money(budget - expense)} left to spend`;
+  $("budgetText").className = budget && expense > budget ? "out" : "";
 
-    transactions.forEach(t => {
-        if (t.type === 'income') {
-            income += t.amount;
-        } else {
-            expense += t.amount;
-            catTotals[t.category] = (catTotals[t.category] || 0) + t.amount;
-        }
-    });
+  const totals = {};
+  month.filter(t => t.type === "expense").forEach(t => totals[t.category] = (totals[t.category] || 0) + t.amount);
+  $("chart").innerHTML = Object.entries(totals).sort((a, b) => b[1] - a[1]).map(([name, value]) => `
+    <div class="bar"><div><span>${safe(name)}</span><span>${money(value)}</span></div>
+    <i style="width:${value / expense * 100}%"></i></div>`).join("") || "<p>No expenses this month.</p>";
 
-    document.getElementById('balance').textContent = formatCurrency(income - expense);
-    document.getElementById('income').textContent = '+' + formatCurrency(income);
-    document.getElementById('expense').textContent = '-' + formatCurrency(expense);
+  const query = $("search").value.toLowerCase();
+  const filter = $("filter").value;
+  const shown = month
+    .filter(t => (filter === "all" || t.type === filter) && `${t.desc} ${t.category}`.toLowerCase().includes(query))
+    .sort((a, b) => b.date.localeCompare(a.date));
 
-    const breakdownEl = document.getElementById('categoryBreakdown');
-    if (expense === 0) {
-        breakdownEl.innerHTML = '<p style="color: var(--muted); font-size: 0.9rem;">No expenses recorded yet.</p>';
-    } else {
-        breakdownEl.innerHTML = Object.entries(catTotals)
-            .sort((a, b) => b[1] - a[1])
-            .map(([cat, amt]) => {
-                const pct = ((amt / expense) * 100).toFixed(1);
-                return `
-          <div class="cat-item">
-            <div class="cat-header">
-              <span>${cat}</span>
-              <span>${formatCurrency(amt)} (${pct}%)</span>
-            </div>
-            <div class="bar-bg">
-              <div class="bar-fill" style="width: ${pct}%"></div>
-            </div>
-          </div>
-        `;
-            }).join('');
-    }
-
-    const filtered = transactions.filter(t => {
-        const matchesSearch = t.title.toLowerCase().includes(search);
-        const matchesCat = filterCat === 'ALL' || t.category === filterCat;
-        return matchesSearch && matchesCat;
-    });
-
-    const listEl = document.getElementById('txList');
-    if (filtered.length === 0) {
-        listEl.innerHTML = '<li class="empty-state">No transactions found.</li>';
-        return;
-    }
-
-    listEl.innerHTML = filtered.map(t => `
-    <li class="tx-item">
-      <div class="tx-info">
-        <div class="tx-title">${t.title}</div>
-        <div class="tx-meta">${t.category} • ${t.date}</div>
-      </div>
-      <div class="tx-right">
-        <span class="tx-amount ${t.type === 'income' ? 'income-text' : 'expense-text'}">
-          ${t.type === 'income' ? '+' : '-'}${formatCurrency(t.amount)}
-        </span>
-        <button class="delete-btn" onclick="deleteTx(${t.id})" title="Delete">&times;</button>
-      </div>
-    </li>
-  `).join('');
+  $("list").innerHTML = shown.map(t => `
+    <li>
+      <span class="info">${safe(t.desc)}<small>${safe(t.category)}, ${safe(t.date)}</small></span>
+      <strong class="${t.type === "income" ? "in" : "out"}">${t.type === "income" ? "+" : "−"}${money(t.amount)}</strong>
+      <button data-edit="${t.id}">Edit</button>
+      <button data-delete="${t.id}">Delete</button>
+    </li>`).join("") || "<li>No transactions found. Add one using the form.</li>";
 }
 
-function exportCSV() {
-    if (transactions.length === 0) return alert('No data to export.');
+$("form").addEventListener("submit", e => {
+  e.preventDefault();
+  const item = {
+    id: editId || Date.now(),
+    type: $("type").value,
+    desc: $("desc").value.trim(),
+    amount: Number($("amount").value),
+    category: $("category").value,
+    date: $("date").value
+  };
+  if (!item.desc) return $("desc").focus();
+  items = editId ? items.map(t => t.id === editId ? item : t) : [...items, item];
+  store("transactions", items);
+  $("month").value = item.date.slice(0, 7);
+  resetForm();
+  render();
+});
 
-    const headers = ['Date', 'Title', 'Category', 'Type', 'Amount'];
-    const rows = transactions.map(t => [
-        t.date,
-        `"${t.title.replace(/"/g, '""')}"`,
-        `"${t.category}"`,
-        t.type,
-        t.amount
-    ]);
+$("list").addEventListener("click", e => {
+  const { edit, delete: del } = e.target.dataset;
+  if (del && confirm("Delete this transaction?")) {
+    items = items.filter(t => t.id !== Number(del));
+    store("transactions", items);
+    if (editId === Number(del)) resetForm();
+    render();
+  }
+  if (edit) {
+    const t = items.find(x => x.id === Number(edit));
+    editId = t.id;
+    $("type").value = t.type;
+    fillCategories();
+    ["desc", "amount", "category", "date"].forEach(k => $(k).value = t[k]);
+    $("formTitle").textContent = "Edit transaction";
+    $("save").textContent = "Save changes";
+    $("cancel").hidden = false;
+    $("desc").focus();
+  }
+});
 
-    const csvContent = [headers, ...rows].map(e => e.join(',')).join('\n');
-    const blob = new Blob([csvContent], { type: 'text/csv;charset=utf-8;' });
-    const link = document.createElement('a');
-    link.href = URL.createObjectURL(blob);
-    link.download = `expenses_${new Date().toISOString().slice(0, 10)}.csv`;
-    link.click();
-}
+$("export").addEventListener("click", () => {
+  const cell = v => `"${String(v).replace(/^[=+\-@]/, "'$&").replace(/"/g, '""')}"`;
+  const rows = [["Date", "Type", "Category", "Description", "Amount"],
+  ...monthItems().map(t => [t.date, t.type, t.category, t.desc, t.amount])];
+  const blob = new Blob(["\ufeff" + rows.map(r => r.map(cell).join(",")).join("\n")], { type: "text/csv" });
+  const link = document.createElement("a");
+  link.href = URL.createObjectURL(blob);
+  link.download = `expenses-${$("month").value || "all"}.csv`;
+  link.click();
+  URL.revokeObjectURL(link.href);
+});
 
+$("budget").addEventListener("change", e => {
+  budget = Math.max(0, Number(e.target.value));
+  store("budget", budget);
+  render();
+});
+$("type").addEventListener("change", fillCategories);
+$("cancel").addEventListener("click", resetForm);
+["month", "search", "filter"].forEach(id => $(id).addEventListener("input", render));
+
+$("month").value = today().slice(0, 7);
+resetForm();
 render();

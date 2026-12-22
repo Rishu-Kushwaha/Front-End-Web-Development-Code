@@ -18,12 +18,15 @@
 }
 
 body {
-    min-height: 100vh;
+    height: 100vh;
+    overflow: hidden;
     background:
         radial-gradient(ellipse at 50% 0%, #17133a 0%, transparent 45%),
         var(--bg);
     color: var(--text);
     font-family: 'Inter', sans-serif;
+    display: flex;
+    flex-direction: column;
 }
 
 button,
@@ -37,15 +40,26 @@ button {
 
 .game-container {
     width: min(1150px, 94%);
-    margin: auto;
+    margin: 0 auto;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+}
+
+main {
+    flex-grow: 1;
+    display: flex;
+    flex-direction: column;
+    min-height: 0;
 }
 
 .topbar {
-    height: 75px;
+    height: 60px;
     display: flex;
     align-items: center;
     justify-content: space-between;
     border-bottom: 1px solid var(--border);
+    flex-shrink: 0;
 }
 
 .logo {
@@ -78,22 +92,22 @@ button {
 
 .heading {
     text-align: center;
-    padding: 38px 0 28px;
+    padding: 15px 0 10px;
 }
 
 .eyebrow {
     color: var(--cyan);
     font-family: 'Orbitron', sans-serif;
-    font-size: 10px;
-    letter-spacing: 4px;
-    margin-bottom: 13px;
+    font-size: 9px;
+    letter-spacing: 3px;
+    margin-bottom: 5px;
 }
 
 .heading h1 {
     font-family: 'Orbitron', sans-serif;
-    font-size: clamp(29px, 5vw, 47px);
+    font-size: clamp(24px, 4vw, 36px);
     font-weight: 900;
-    letter-spacing: 2px;
+    letter-spacing: 1px;
 }
 
 .heading h1 span {
@@ -103,68 +117,72 @@ button {
 
 .subtitle {
     color: var(--muted);
-    font-size: 13px;
-    margin-top: 12px;
+    font-size: 11px;
+    margin-top: 5px;
 }
 
 .dashboard {
     display: grid;
     grid-template-columns: repeat(5, 1fr);
-    gap: 12px;
-    margin-bottom: 17px;
+    gap: 10px;
+    margin-bottom: 12px;
 }
 
 .stat {
     background: linear-gradient(145deg, #14182e, #0d1020);
     border: 1px solid var(--border);
     border-radius: 11px;
-    padding: 15px;
+    padding: 10px;
     text-align: center;
 }
 
 .stat span {
     display: block;
     color: var(--muted);
-    font-size: 9px;
+    font-size: 8px;
     font-weight: 800;
-    letter-spacing: 1.5px;
-    margin-bottom: 9px;
+    letter-spacing: 1px;
+    margin-bottom: 5px;
 }
 
 .stat strong {
     font-family: 'Orbitron', sans-serif;
-    font-size: 21px;
+    font-size: 18px;
     color: var(--cyan);
 }
 
 .lives-stat strong {
     color: #ff4d8d;
-    font-size: 15px;
-    letter-spacing: 2px;
+    font-size: 13px;
+    letter-spacing: 1px;
 }
 
 .arena-wrapper {
     background: #0b0e1d;
     border: 1px solid rgba(0, 245, 255, .28);
     border-radius: 15px;
-    padding: 12px;
+    padding: 10px;
     box-shadow: 0 0 35px rgba(0, 245, 255, .06);
+    flex-grow: 1;
+    display: flex;
+    flex-direction: column;
+    min-height: 0;
 }
 
 .arena-top {
     display: flex;
     justify-content: space-between;
-    padding: 5px 7px 13px;
+    padding: 2px 7px 8px;
     color: var(--muted);
-    font-size: 9px;
+    font-size: 8px;
     font-weight: 800;
     letter-spacing: 1px;
 }
 
 .online-dot {
     display: inline-block;
-    width: 7px;
-    height: 7px;
+    width: 6px;
+    height: 6px;
     background: #00ff9d;
     border-radius: 50%;
     margin-right: 5px;
@@ -172,7 +190,8 @@ button {
 }
 
 .arena {
-    height: 440px;
+    flex-grow: 1;
+    min-height: 250px;
     position: relative;
     overflow: hidden;
     border-radius: 9px;
@@ -280,34 +299,34 @@ button {
 }
 
 .big-icon {
-    font-size: 44px;
+    font-size: 36px;
     color: var(--cyan);
     text-shadow: 0 0 22px var(--cyan);
-    margin-bottom: 15px;
+    margin-bottom: 10px;
 }
 
 .overlay h2 {
     font-family: 'Orbitron', sans-serif;
-    font-size: 24px;
-    margin-bottom: 12px;
+    font-size: 20px;
+    margin-bottom: 8px;
 }
 
 .overlay p {
     color: var(--muted);
-    font-size: 12px;
-    line-height: 1.7;
-    margin-bottom: 22px;
+    font-size: 11px;
+    line-height: 1.5;
+    margin-bottom: 15px;
 }
 
 .main-btn {
-    padding: 14px 28px;
+    padding: 12px 24px;
     border: 0;
     border-radius: 7px;
     background: var(--cyan);
     color: #050914;
     font-family: 'Orbitron', sans-serif;
     font-weight: 900;
-    font-size: 12px;
+    font-size: 11px;
     letter-spacing: 1px;
     box-shadow: 0 0 22px rgba(0, 245, 255, .35);
     transition: .2s;
@@ -335,8 +354,8 @@ button {
 
 .arena-controls {
     display: flex;
-    gap: 12px;
-    margin-top: 13px;
+    gap: 10px;
+    margin-top: 10px;
 }
 
 .typing-box {
@@ -347,24 +366,24 @@ button {
     background: #14192c;
     border: 1px solid rgba(0, 245, 255, .3);
     border-radius: 9px;
-    padding: 0 14px;
-    gap: 10px;
+    padding: 0 12px;
+    gap: 8px;
 }
 
 .input-icon {
     color: var(--cyan);
-    font-size: 19px;
+    font-size: 17px;
 }
 
 .typing-box input {
     min-width: 0;
     flex: 1;
-    height: 48px;
+    height: 42px;
     border: 0;
     outline: none;
     background: transparent;
     color: white;
-    font-size: 14px;
+    font-size: 13px;
 }
 
 .typing-box input::placeholder {
@@ -373,7 +392,7 @@ button {
 
 .enter-hint {
     color: var(--muted);
-    font-size: 9px;
+    font-size: 8px;
     white-space: nowrap;
 }
 
@@ -383,12 +402,12 @@ button {
 }
 
 .control-buttons button {
-    padding: 0 14px;
+    padding: 0 12px;
     border: 1px solid var(--border);
     border-radius: 8px;
     color: var(--text);
     background: #14192c;
-    font-size: 10px;
+    font-size: 9px;
     font-weight: 800;
 }
 
@@ -400,42 +419,42 @@ button {
 .bottom-info {
     display: grid;
     grid-template-columns: repeat(3, 1fr);
-    gap: 13px;
-    margin-top: 20px;
+    gap: 10px;
+    margin-top: 15px;
 }
 
 .info-card {
     display: flex;
     align-items: flex-start;
-    gap: 12px;
-    padding: 17px;
+    gap: 10px;
+    padding: 12px;
     border-radius: 10px;
     background: var(--panel);
     border: 1px solid var(--border);
 }
 
 .info-icon {
-    font-size: 22px;
+    font-size: 18px;
 }
 
 .info-card h3 {
     font-family: 'Orbitron', sans-serif;
-    font-size: 10px;
-    margin-bottom: 7px;
+    font-size: 9px;
+    margin-bottom: 4px;
     color: var(--cyan);
 }
 
 .info-card p {
     color: var(--muted);
-    font-size: 10px;
-    line-height: 1.6;
+    font-size: 9px;
+    line-height: 1.5;
 }
 
 footer {
-    padding: 25px 0;
+    padding: 15px 0;
     text-align: center;
     color: var(--muted);
-    font-size: 9px;
+    font-size: 8px;
     letter-spacing: 2px;
 }
 
@@ -450,10 +469,11 @@ footer span {
 
     .bottom-info {
         grid-template-columns: 1fr;
+        display: none; /* Hide info on very small screens to save space */
     }
 
     .arena {
-        height: 400px;
+        min-height: 200px;
     }
 
     .game-label {
@@ -469,7 +489,7 @@ footer span {
     }
 
     .control-buttons {
-        height: 40px;
+        height: 36px;
     }
 
     .control-buttons button {

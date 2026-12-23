@@ -1,7 +1,7 @@
 {
     "name": "DRUM KIT PRO",
     "short_name": "DrumKitPro",
-    "description": "Online drum kit with 14 professional auto-play patterns, 9 pads, MIDI, recorder and WAV export.",
+    "description": "Online drum kit with professional auto-play patterns, full keyboard play, MIDI, recorder and WAV export.",
     "start_url": "./index.html",
     "display": "standalone",
     "background_color": "#0a0a0f",

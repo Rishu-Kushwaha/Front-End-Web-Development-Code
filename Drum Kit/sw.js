@@ -1,37 +1,65 @@
-const CACHE = 'drumkit-pro-v1';
+const CACHE_NAME = 'drumkit-pro-v1';
+
+// Aapki saari files jo offline cache honi chahiye
 const ASSETS = [
     './',
     './index.html',
-    './style.css',
-    './script.js',
-    './manifest.json',
+    './Drum Kit.css',
+    './Drum Kit.js',
+    './manifest.json'
 ];
 
-self.addEventListener('install', e => {
-    e.waitUntil(
-        caches.open(CACHE).then(cache => cache.addAll(ASSETS)).then(() => self.skipWaiting())
+// 1. INSTALL — jab pehli baar load ho, saari files cache me save kar lo
+self.addEventListener('install', (event) => {
+    event.waitUntil(
+        caches.open(CACHE_NAME)
+            .then((cache) => cache.addAll(ASSETS))
+            .then(() => self.skipWaiting())
     );
 });
 
-self.addEventListener('activate', e => {
-    e.waitUntil(
-        caches.keys().then(keys =>
-            Promise.all(keys.filter(k => k !== CACHE).map(k => caches.delete(k)))
-        ).then(() => self.clients.claim())
+// 2. ACTIVATE — purane cache (agar koi version change ho) delete kar do
+self.addEventListener('activate', (event) => {
+    event.waitUntil(
+        caches.keys().then((keys) => {
+            return Promise.all(
+                keys.filter((key) => key !== CACHE_NAME)
+                    .map((key) => caches.delete(key))
+            );
+        }).then(() => self.clients.claim())
     );
 });
 
-self.addEventListener('fetch', e => {
-    e.respondWith(
-        caches.match(e.request).then(cached => {
-            if (cached) return cached;
-            return fetch(e.request).then(res => {
-                if (e.request.method === 'GET' && new URL(e.request.url).origin === location.origin) {
-                    const clone = res.clone();
-                    caches.open(CACHE).then(cache => cache.put(e.request, clone));
+// 3. FETCH — pehle cache se serve karo, agar na mile to internet se lao
+self.addEventListener('fetch', (event) => {
+    // Sirf GET requests handle karo
+    if (event.request.method !== 'GET') return;
+
+    event.respondWith(
+        caches.match(event.request).then((cachedResponse) => {
+            if (cachedResponse) {
+                return cachedResponse;
+            }
+
+            return fetch(event.request).then((networkResponse) => {
+                // Agar same-origin request hai to cache me bhi save kar lo
+                if (
+                    networkResponse &&
+                    networkResponse.status === 200 &&
+                    new URL(event.request.url).origin === self.location.origin
+                ) {
+                    const responseClone = networkResponse.clone();
+                    caches.open(CACHE_NAME).then((cache) => {
+                        cache.put(event.request, responseClone);
+                    });
                 }
-                return res;
-            }).catch(() => caches.match('./index.html'));
+                return networkResponse;
+            }).catch(() => {
+                // Agar offline ho aur file cache me na mile, to index.html dikhao
+                if (event.request.mode === 'navigate') {
+                    return caches.match('./index.html');
+                }
+            });
         })
     );
 });

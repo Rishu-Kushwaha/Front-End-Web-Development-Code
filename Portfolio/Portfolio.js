@@ -6,10 +6,9 @@ const CONFIG = {
 
     education: [
         {
-            title: "Add Your Course / Qualification",
-            institution: "Add Your Institution Name",
-            date: "Add Year or Duration",
-            description: "Add your genuine education details here."
+            title: "12th Grade Pass",
+            institution: "Central Academy School, Jhunsi, Prayagraj",
+            date: "2020 - 2024",
         }
     ],
 
@@ -23,7 +22,6 @@ const projects = [
     {
         name: "BMI Calculator",
         category: "utility",
-        icon: "⚖️",
         art: "art-blue",
         description: "A browser-based BMI calculator.",
         details: "A front-end BMI calculator project built using web technologies.",
@@ -32,7 +30,6 @@ const projects = [
     {
         name: "Calendar",
         category: "utility",
-        icon: "📅",
         art: "art-purple",
         description: "An interactive calendar interface.",
         details: "A calendar project with a front-end user interface.",
@@ -41,7 +38,6 @@ const projects = [
     {
         name: "Drag and Drop",
         category: "creative",
-        icon: "🖱️",
         art: "art-cyan",
         description: "An interactive drag-and-drop experience.",
         details: "A project demonstrating browser drag-and-drop functionality.",
@@ -50,7 +46,6 @@ const projects = [
     {
         name: "Expense Tracker",
         category: "productivity",
-        icon: "💰",
         art: "art-green",
         description: "An expense tracking interface.",
         details: "A project for managing and tracking expenses.",
@@ -59,7 +54,6 @@ const projects = [
     {
         name: "Games Collection",
         category: "games",
-        icon: "🎮",
         art: "art-purple",
         description: "A collection of browser mini-games.",
         details: "A collection of interactive browser-based games.",
@@ -68,7 +62,6 @@ const projects = [
     {
         name: "Image Brightness Adjuster",
         category: "creative",
-        icon: "🌅",
         art: "art-orange",
         description: "An image brightness adjustment project.",
         details: "A browser-based interface for image brightness adjustment.",
@@ -77,7 +70,6 @@ const projects = [
     {
         name: "Advanced Stopwatch",
         category: "utility",
-        icon: "⏱️",
         art: "art-blue",
         description: "An interactive stopwatch.",
         details: "A stopwatch application built using JavaScript.",
@@ -86,7 +78,6 @@ const projects = [
     {
         name: "Online Gift Store",
         category: "creative",
-        icon: "🎁",
         art: "art-pink",
         description: "An online gift store interface.",
         details: "A front-end shopping website concept.",
@@ -95,7 +86,6 @@ const projects = [
     {
         name: "Password Generator",
         category: "utility",
-        icon: "🔐",
         art: "art-dark",
         description: "A password generator application.",
         details: "A JavaScript-based password generation interface.",
@@ -104,7 +94,6 @@ const projects = [
     {
         name: "Password Strength Tester",
         category: "utility",
-        icon: "🛡️",
         art: "art-green",
         description: "A password strength checking interface.",
         details: "A front-end password strength testing project.",
@@ -113,7 +102,6 @@ const projects = [
     {
         name: "Photo Video Editor",
         category: "creative",
-        icon: "📸",
         art: "art-purple",
         description: "A photo and video editing interface.",
         details: "A browser-based media editing project.",
@@ -122,7 +110,6 @@ const projects = [
     {
         name: "QR Code Generator",
         category: "utility",
-        icon: "▦",
         art: "art-cyan",
         description: "A QR code generator.",
         details: "A QR code generation interface.",
@@ -131,7 +118,6 @@ const projects = [
     {
         name: "Registration Form",
         category: "productivity",
-        icon: "📝",
         art: "art-blue",
         description: "A registration form interface.",
         details: "A form project demonstrating front-end form design.",
@@ -140,7 +126,6 @@ const projects = [
     {
         name: "Reminder",
         category: "productivity",
-        icon: "🔔",
         art: "art-orange",
         description: "A reminder application.",
         details: "A browser-based reminder project.",
@@ -149,7 +134,6 @@ const projects = [
     {
         name: "Screen Recorder",
         category: "utility",
-        icon: "🎥",
         art: "art-red",
         description: "A screen recording interface.",
         details: "A project exploring browser screen recording.",
@@ -158,7 +142,6 @@ const projects = [
     {
         name: "Text to Emoji Converter",
         category: "creative",
-        icon: "😀",
         art: "art-orange",
         description: "A text-to-emoji converter.",
         details: "A text conversion project.",
@@ -167,7 +150,6 @@ const projects = [
     {
         name: "Text to Speech Converter",
         category: "utility",
-        icon: "🔊",
         art: "art-cyan",
         description: "A text-to-speech interface.",
         details: "A project using browser speech capabilities.",
@@ -176,7 +158,6 @@ const projects = [
     {
         name: "To-Do List",
         category: "productivity",
-        icon: "✅",
         art: "art-green",
         description: "A task management application.",
         details: "A browser-based task management project.",

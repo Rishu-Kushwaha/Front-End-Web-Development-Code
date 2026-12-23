@@ -1,6 +1,3 @@
-/* =========================================================
-   1. SETUP MAP
-   ========================================================= */
 const map = L.map("map", { zoomControl: true }).setView([0, 0], 2);
 
 L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png", {
@@ -11,9 +8,6 @@ L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png", {
 
 let marker = null;
 
-/* =========================================================
-   2. DOM REFERENCES
-   ========================================================= */
 const form = document.getElementById("searchForm");
 const input = document.getElementById("ipInput");
 const btn = document.getElementById("searchBtn");
@@ -24,9 +18,6 @@ const timezoneValue = document.getElementById("timezoneValue");
 const ispValue = document.getElementById("ispValue");
 const statusEl = document.getElementById("status");
 
-/* =========================================================
-   3. VALIDATION
-   ========================================================= */
 const IPV4_RE =
     /^(25[0-5]|2[0-4]\d|1\d\d|[1-9]?\d)(\.(25[0-5]|2[0-4]\d|1\d\d|[1-9]?\d)){3}$/;
 const DOMAIN_RE =
@@ -36,9 +27,6 @@ function isValidQuery(value) {
     return IPV4_RE.test(value) || DOMAIN_RE.test(value);
 }
 
-/* =========================================================
-   4. STATUS HELPERS
-   ========================================================= */
 function setStatus(message, isError = false) {
     statusEl.textContent = message;
     statusEl.classList.toggle("loading", !isError && message !== "");
@@ -49,9 +37,6 @@ function setLoading(loading) {
     if (loading) setStatus("Loading…");
 }
 
-/* =========================================================
-   5. FETCH GEOLOCATION
-   ========================================================= */
 async function fetchLocation(query = "") {
     const url = query
         ? `http://ip-api.com/json/${encodeURIComponent(
@@ -71,9 +56,6 @@ async function fetchLocation(query = "") {
     return data;
 }
 
-/* =========================================================
-   6. RENDER
-   ========================================================= */
 function render(data) {
     ipValue.textContent = data.query || "—";
 
@@ -103,9 +85,6 @@ function render(data) {
     }
 }
 
-/* =========================================================
-   7. MAIN HANDLER
-   ========================================================= */
 async function handleSearch(query) {
     setLoading(true);
     setStatus("");
@@ -121,9 +100,6 @@ async function handleSearch(query) {
     }
 }
 
-/* =========================================================
-   8. EVENTS
-   ========================================================= */
 form.addEventListener("submit", (e) => {
     e.preventDefault();
 
@@ -137,7 +113,4 @@ form.addEventListener("submit", (e) => {
     handleSearch(query);
 });
 
-/* =========================================================
-   9. INITIAL LOAD
-   ========================================================= */
 handleSearch("");

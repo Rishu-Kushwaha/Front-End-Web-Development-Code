@@ -16,7 +16,6 @@ body {
   flex-direction: column;
 }
 
-/* ---------- Header / Hero ---------- */
 .hero {
   position: relative;
   background: url("https://images.unsplash.com/photo-1524661135-423995f22d0b?auto=format&fit=crop&w=1600&q=80")
@@ -79,7 +78,6 @@ body {
   cursor: not-allowed;
 }
 
-/* ---------- Info Card ---------- */
 .info-card {
   position: relative;
   max-width: 1100px;
@@ -121,7 +119,6 @@ body {
   word-break: break-word;
 }
 
-/* ---------- Error / Loading states ---------- */
 .status {
   max-width: 1100px;
   margin: 1rem auto 0;
@@ -135,7 +132,6 @@ body {
   color: var(--dark);
 }
 
-/* ---------- Map ---------- */
 #map {
   flex: 1;
   min-height: 420px;
@@ -143,7 +139,6 @@ body {
   z-index: 0;
 }
 
-/* ---------- Responsive ---------- */
 @media (max-width: 820px) {
   .info-card {
     grid-template-columns: 1fr;

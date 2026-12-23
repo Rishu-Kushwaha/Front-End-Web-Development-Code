@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>IP Address Tracker</title>
+
+    <!-- Leaflet CSS -->
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+
+    <!-- Apni CSS file -->
+    <link rel="stylesheet" href="IP address tracker.css" />
+</head>
+
+<body>
+
+    <!-- Hero + search -->
+    <header class="hero">
+        <h1>IP Address Tracker</h1>
+
+        <form class="search-form" id="searchForm" novalidate>
+            <input type="text" id="ipInput" placeholder="Search for any IP address or domain"
+                aria-label="IP address or domain" autocomplete="off" />
+            <button type="submit" id="searchBtn" aria-label="Search">
+                &#10148;
+            </button>
+        </form>
+    </header>
+
+    <!-- Info card -->
+    <section class="info-card" aria-live="polite">
+        <div class="info-item">
+            <p class="label">IP Address</p>
+            <p class="value" id="ipValue">—</p>
+        </div>
+        <div class="info-item">
+            <p class="label">Location</p>
+            <p class="value" id="locationValue">—</p>
+        </div>
+        <div class="info-item">
+            <p class="label">Timezone</p>
+            <p class="value" id="timezoneValue">—</p>
+        </div>
+        <div class="info-item">
+            <p class="label">ISP</p>
+            <p class="value" id="ispValue">—</p>
+        </div>
+    </section>
+
+    <!-- Status message -->
+    <p class="status" id="status" role="status" aria-live="polite"></p>
+
+    <!-- Map -->
+    <div id="map" aria-label="Map showing IP location"></div>
+
+    <!-- Leaflet JS -->
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+
+    <!-- Apni JS file -->
+    <script src="IP address tracker.js"></script>
+</body>
+
+</html>

@@ -2,6 +2,7 @@
 /* =========================================
    RISHU KUSHWAHA - PORTFOLIO JAVASCRIPT
    HTML + CSS + VANILLA JAVASCRIPT
+   PERMANENT DARK THEME
 ========================================= */
 
 
@@ -14,8 +15,6 @@ const CONFIG = {
 
     githubRepository:
         "https://github.com/Rishu-Kushwaha/Front-End-Web-Development-Code",
-
-    contactEmail: "rishukushwaha542@gmail.com",
 
     education: [
         {
@@ -330,53 +329,7 @@ document.addEventListener("click", event => {
 
 
 /* =========================================
-   7. DARK / LIGHT THEME
-========================================= */
-
-const themeToggle = $("#themeToggle");
-
-function updateThemeIcon() {
-    if (!themeToggle) return;
-
-    const isLight = document.body.classList.contains("light-theme");
-
-    themeToggle.textContent = isLight ? "☾" : "☀";
-
-    themeToggle.setAttribute(
-        "aria-label",
-        isLight ? "Switch to dark theme" : "Switch to light theme"
-    );
-}
-
-try {
-    if (localStorage.getItem("rishu-theme") === "light") {
-        document.body.classList.add("light-theme");
-    }
-} catch (error) {
-    console.warn("Theme storage unavailable.");
-}
-
-updateThemeIcon();
-
-addListener(themeToggle, "click", () => {
-    document.body.classList.toggle("light-theme");
-
-    const theme = document.body.classList.contains("light-theme")
-        ? "light"
-        : "dark";
-
-    try {
-        localStorage.setItem("rishu-theme", theme);
-    } catch (error) {
-        console.warn("Could not save theme.");
-    }
-
-    updateThemeIcon();
-});
-
-
-/* =========================================
-   8. TYPING ANIMATION
+   7. TYPING ANIMATION
 ========================================= */
 
 const typingText = $("#typingText");
@@ -419,7 +372,7 @@ typeAnimation();
 
 
 /* =========================================
-   9. PROJECT RENDERING
+   8. PROJECT RENDERING
 ========================================= */
 
 const projectsGrid = $("#projectsGrid");
@@ -440,7 +393,6 @@ function renderProjects(list) {
         const originalIndex = projects.indexOf(project);
 
         const card = document.createElement("article");
-
         card.className = "project-card reveal";
 
         const art = document.createElement("div");
@@ -500,7 +452,6 @@ function renderProjects(list) {
         );
 
         card.append(art, content);
-
         projectsGrid.appendChild(card);
 
         requestAnimationFrame(() => {
@@ -513,7 +464,7 @@ renderProjects(projects);
 
 
 /* =========================================
-   10. PROJECT FILTER AND SEARCH
+   9. PROJECT FILTER AND SEARCH
 ========================================= */
 
 let currentFilter = "all";
@@ -561,7 +512,7 @@ addListener($("#projectSearch"), "input", filterProjects);
 
 
 /* =========================================
-   11. PROJECT DETAILS MODAL
+   10. PROJECT DETAILS MODAL
 ========================================= */
 
 const projectModal = $("#projectModal");
@@ -634,7 +585,7 @@ document.addEventListener("keydown", event => {
 
 
 /* =========================================
-   12. GITHUB LIVE STATISTICS
+   11. GITHUB LIVE STATISTICS
 ========================================= */
 
 async function loadGitHubStats() {
@@ -686,7 +637,7 @@ loadGitHubStats();
 
 
 /* =========================================
-   13. EDUCATION TIMELINE
+   12. EDUCATION TIMELINE
 ========================================= */
 
 function renderEducation() {
@@ -725,7 +676,6 @@ function renderEducation() {
         article.append(dot, card);
 
         timeline.appendChild(article);
-
         article.classList.add("show");
     });
 }
@@ -734,7 +684,7 @@ renderEducation();
 
 
 /* =========================================
-   14. ANIMATED SKILL BARS
+   13. ANIMATED SKILL BARS
 ========================================= */
 
 if ("IntersectionObserver" in window) {
@@ -772,7 +722,7 @@ if ("IntersectionObserver" in window) {
 
 
 /* =========================================
-   15. TESTIMONIALS
+   14. TESTIMONIALS
 ========================================= */
 
 function renderTestimonials() {
@@ -819,7 +769,7 @@ renderTestimonials();
 
 
 /* =========================================
-   16. RESUME DOWNLOAD
+   15. RESUME DOWNLOAD
 ========================================= */
 
 addListener($("#downloadResume"), "click", () => {
@@ -828,6 +778,7 @@ addListener($("#downloadResume"), "click", () => {
 <html lang="en">
 <head>
 <meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Rishu Kushwaha - Resume</title>
 <style>
 body {
@@ -884,9 +835,6 @@ ${CONFIG.education.map(item => `
 <p>${item.description}</p>
 `).join("")}
 
-<h2>Contact</h2>
-<p>${CONFIG.contactEmail}</p>
-
 </body>
 </html>`;
 
@@ -910,58 +858,7 @@ ${CONFIG.education.map(item => `
 
 
 /* =========================================
-   17. CONTACT FORM
-========================================= */
-
-const contactForm = $("#contactForm");
-const formStatus = $("#formStatus");
-
-addListener(contactForm, "submit", event => {
-    event.preventDefault();
-
-    if (!contactForm.reportValidity()) return;
-
-    if (
-        !CONFIG.contactEmail ||
-        CONFIG.contactEmail === "rishukushwaha542@gmail.com"
-    ) {
-        if (formStatus) {
-            formStatus.textContent =
-                "Please configure your email address in Portfolio.js first.";
-        }
-        return;
-    }
-
-    const formData = new FormData(contactForm);
-
-    const name = String(formData.get("name") || "").trim();
-    const email = String(formData.get("email") || "").trim();
-    const subject = String(formData.get("subject") || "").trim();
-    const message = String(formData.get("message") || "").trim();
-
-    const emailSubject = encodeURIComponent(
-        `Portfolio enquiry: ${subject}`
-    );
-
-    const emailBody = encodeURIComponent(
-        `Name: ${name}\nEmail: ${email}\n\nMessage:\n${message}`
-    );
-
-    const mailtoURL =
-        `mailto:${CONFIG.contactEmail}` +
-        `?subject=${emailSubject}&body=${emailBody}`;
-
-    if (formStatus) {
-        formStatus.textContent =
-            "Opening your email application...";
-    }
-
-    window.location.href = mailtoURL;
-});
-
-
-/* =========================================
-   18. ACTIVE NAVIGATION
+   16. ACTIVE NAVIGATION
 ========================================= */
 
 if ("IntersectionObserver" in window) {
@@ -993,14 +890,13 @@ if ("IntersectionObserver" in window) {
 
 
 /* =========================================
-   19. SCROLL REVEAL
+   17. SCROLL REVEAL
 ========================================= */
 
 const revealElements = $$(
     ".section-heading, .about-main, .info-card, " +
     ".skill-card, .timeline-item, .tools-card, " +
-    ".github-profile, .stat-card, .contact-card, " +
-    ".contact-info, .contact-form"
+    ".github-profile, .stat-card"
 );
 
 revealElements.forEach(element => {
@@ -1031,7 +927,7 @@ if ("IntersectionObserver" in window) {
 
 
 /* =========================================
-   20. BACK TO TOP
+   18. BACK TO TOP
 ========================================= */
 
 const backToTop = $("#backToTop");
@@ -1062,16 +958,16 @@ addListener(backToTop, "click", () => {
 
 
 /* =========================================
-   21. CURRENT YEAR
+   19. CURRENT YEAR
 ========================================= */
 
 setText("#currentYear", new Date().getFullYear());
 
 
 /* =========================================
-   22. INITIALIZATION
+   20. INITIALIZATION
 ========================================= */
 
-console.log("Rishu Kushwaha Portfolio loaded successfully.");
+console.log("Portfolio loaded successfully.");
 console.log("Total projects:", projects.length);
 console.log("GitHub:", CONFIG.githubUsername);

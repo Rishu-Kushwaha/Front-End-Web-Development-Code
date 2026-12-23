@@ -4,56 +4,80 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
     <meta name="description" content="Explore Rishu Kushwaha's front-end development portfolio, projects and skills.">
     <meta name="keywords" content="Rishu Kushwaha, Front-End Developer, HTML, CSS, JavaScript, Portfolio">
     <meta name="author" content="Rishu Kushwaha">
     <meta name="robots" content="index, follow">
     <meta name="theme-color" content="#080d18">
+
     <meta property="og:type" content="website">
     <meta property="og:title" content="Rishu Kushwaha | Front-End Developer">
     <meta property="og:description" content="Explore my web development projects, skills and GitHub profile.">
     <meta property="og:image" content="https://avatars.githubusercontent.com/u/363396702?v=4">
     <meta property="og:url" content="https://github.com/Rishu-Kushwaha">
+
     <meta name="twitter:card" content="summary">
     <meta name="twitter:title" content="Rishu Kushwaha | Developer Portfolio">
     <meta name="twitter:description" content="Front-end web development portfolio.">
+
     <title>Rishu Kushwaha | Front-End Web Developer</title>
+
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
     <link
         href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap"
         rel="stylesheet">
+
     <link rel="stylesheet" href="Portfolio.css">
+
     <script type="application/ld+json">
-  {
-    "@context":"https://schema.org",
-    "@type":"Person",
-    "name":"Rishu Kushwaha",
-    "url":"https://github.com/Rishu-Kushwaha",
-    "image":"https://avatars.githubusercontent.com/u/363396702?v=4",
-    "sameAs":["https://github.com/Rishu-Kushwaha"],
-    "jobTitle":"Aspiring Front-End Web Developer",
-    "knowsAbout":["HTML5","CSS3","JavaScript","Front-End Web Development"]
-  }
-  </script>
+    {
+        "@context": "https://schema.org",
+        "@type": "Person",
+        "name": "Rishu Kushwaha",
+        "url": "https://github.com/Rishu-Kushwaha",
+        "image": "https://avatars.githubusercontent.com/u/363396702?v=4",
+        "sameAs": [
+            "https://github.com/Rishu-Kushwaha"
+        ],
+        "jobTitle": "Aspiring Front-End Web Developer",
+        "knowsAbout": [
+            "HTML5",
+            "CSS3",
+            "JavaScript",
+            "Front-End Web Development"
+        ]
+    }
+    </script>
+
     <script src="Portfolio.js" defer></script>
 </head>
 
 <body>
+
+    <!-- PRELOADER -->
     <div class="preloader" id="preloader" aria-label="Loading portfolio">
         <div class="loader-logo">R<span>.</span></div>
         <div class="loader-line"><span></span></div>
         <p>Loading portfolio...</p>
     </div>
 
+    <!-- CUSTOM CURSOR -->
     <div class="cursor-dot" id="cursorDot" aria-hidden="true"></div>
     <div class="cursor-outline" id="cursorOutline" aria-hidden="true"></div>
+
+    <!-- BACKGROUND EFFECTS -->
     <div class="background-glow glow-one" aria-hidden="true"></div>
     <div class="background-glow glow-two" aria-hidden="true"></div>
 
+    <!-- HEADER -->
     <header class="header" id="header">
         <nav class="navbar container" aria-label="Main navigation">
+
             <a href="#home" class="logo">Rishu<span>.</span></a>
+
             <ul class="nav-links" id="navLinks">
                 <li><a href="#home" class="nav-link active">Home</a></li>
                 <li><a href="#about" class="nav-link">About</a></li>
@@ -61,146 +85,255 @@
                 <li><a href="#skills" class="nav-link">Skills</a></li>
                 <li><a href="#projects" class="nav-link">Projects</a></li>
                 <li><a href="#github" class="nav-link">GitHub</a></li>
-                <li><a href="#contact" class="nav-link">Contact</a></li>
             </ul>
+
             <div class="nav-actions">
-                <button class="theme-toggle" id="themeToggle" type="button" aria-label="Switch theme">☀</button>
                 <button class="menu-toggle" id="menuToggle" type="button" aria-label="Open navigation menu"
                     aria-expanded="false">
-                    <span></span><span></span><span></span>
+                    <span></span>
+                    <span></span>
+                    <span></span>
                 </button>
             </div>
+
         </nav>
     </header>
 
     <main>
+
+        <!-- HERO SECTION -->
         <section class="hero section" id="home">
             <div class="container hero-grid">
+
                 <div class="hero-content">
-                    <div class="availability"><span class="status-dot"></span> ASPIRING FRONT-END WEB DEVELOPER</div>
+
+                    <div class="availability">
+                        <span class="status-dot"></span>
+                        ASPIRING FRONT-END WEB DEVELOPER
+                    </div>
+
                     <p class="eyebrow">HELLO, WORLD! I'M</p>
+
                     <h1>Rishu <span>Kushwaha</span></h1>
-                    <h2>I build <span class="typing-text" id="typingText"></span></h2>
-                    <p class="hero-description">I enjoy building responsive websites, interactive user interfaces and
-                        browser-based projects using HTML, CSS and JavaScript.</p>
+
+                    <h2>
+                        I build
+                        <span class="typing-text" id="typingText"></span>
+                    </h2>
+
+                    <p class="hero-description">
+                        I enjoy building responsive websites, interactive user interfaces
+                        and browser-based projects using HTML, CSS and JavaScript.
+                    </p>
+
                     <div class="hero-buttons">
-                        <a href="#projects" class="btn btn-primary">Explore My Work ↗</a>
-                        <button class="btn btn-secondary" id="downloadResume" type="button">Print / Save Resume
-                            ↓</button>
+                        <a href="#projects" class="btn btn-primary">
+                            Explore My Work ↗
+                        </a>
+
+                        <button class="btn btn-secondary" id="downloadResume" type="button">
+                            Print / Save Resume ↓
+                        </button>
                     </div>
+
                     <div class="hero-socials">
-                        <a href="https://github.com/Rishu-Kushwaha" target="_blank" rel="noopener noreferrer">GitHub
-                            ↗</a>
-                        <span></span><a href="#contact">Contact Me</a>
+                        <a href="https://github.com/Rishu-Kushwaha" target="_blank" rel="noopener noreferrer">
+                            GitHub ↗
+                        </a>
                     </div>
+
                 </div>
+
                 <div class="hero-visual">
+
                     <div class="orbit orbit-one"></div>
                     <div class="orbit orbit-two"></div>
+
                     <div class="profile-card">
+
                         <div class="profile-image-wrapper">
                             <img src="https://avatars.githubusercontent.com/u/363396702?v=4"
                                 alt="Rishu Kushwaha profile picture" class="profile-image">
                         </div>
+
                         <h3>Rishu Kushwaha</h3>
                         <p>Aspiring Front-End Developer</p>
+
                         <div class="profile-divider"></div>
-                        <div class="profile-tags"><span>HTML5</span><span>CSS3</span><span>JavaScript</span></div>
+
+                        <div class="profile-tags">
+                            <span>HTML5</span>
+                            <span>CSS3</span>
+                            <span>JavaScript</span>
+                        </div>
+
                     </div>
+
                     <div class="floating-label label-top">✦ Creative UI</div>
                     <div class="floating-label label-bottom">⌘ Web Projects</div>
+
                 </div>
+
             </div>
-            <a href="#about" class="scroll-indicator"><span></span> Scroll to explore</a>
+
+            <a href="#about" class="scroll-indicator">
+                <span></span>
+                Scroll to explore
+            </a>
         </section>
 
+        <!-- ABOUT SECTION -->
         <section class="section about-section" id="about">
             <div class="container">
+
                 <div class="section-heading">
                     <p class="eyebrow">GET TO KNOW ME</p>
                     <h2>About <span>Me</span></h2>
                     <p>A little about my interests and development journey.</p>
                 </div>
+
                 <div class="about-grid">
+
                     <article class="about-main glass-card">
                         <div class="about-icon">⌘</div>
+
                         <h3>Building ideas into Reality.</h3>
-                        <p>I'm Rishu Kushwaha, an aspiring Front-End Web Developer. I enjoy creating clean, responsive
-                            and interactive user interfaces.</p>
-                        <p>My main technologies are HTML, CSS and JavaScript. I also enjoy experimenting with
-                            mini-games, animations and UI design.</p>
+
+                        <p>
+                            I'm Rishu Kushwaha, an aspiring Front-End Web Developer.
+                            I enjoy creating clean, responsive and interactive user interfaces.
+                        </p>
+
+                        <p>
+                            My main technologies are HTML, CSS and JavaScript.
+                            I also enjoy experimenting with mini-games, animations and UI design.
+                        </p>
+
                         <a href="https://github.com/Rishu-Kushwaha" target="_blank" rel="noopener noreferrer"
-                            class="text-link">Explore my GitHub ↗</a>
+                            class="text-link">
+                            Explore my GitHub ↗
+                        </a>
                     </article>
+
                     <div class="about-side">
-                        <article class="info-card glass-card"><span class="info-number">01</span>
+
+                        <article class="info-card glass-card">
+                            <span class="info-number">01</span>
                             <h3>My Focus</h3>
                             <p>Responsive layouts and interactive interfaces.</p>
                         </article>
-                        <article class="info-card glass-card"><span class="info-number">02</span>
+
+                        <article class="info-card glass-card">
+                            <span class="info-number">02</span>
                             <h3>My Interests</h3>
                             <p>Building websites and browser mini-games.</p>
                         </article>
+
                     </div>
+
                 </div>
             </div>
         </section>
 
+        <!-- EDUCATION SECTION -->
         <section class="section education-section" id="education">
             <div class="container">
+
                 <div class="section-heading">
                     <p class="eyebrow">MY JOURNEY</p>
                     <h2>Education & <span>Learning</span></h2>
                     <p>My academic background and learning milestones.</p>
                 </div>
+
                 <div class="timeline" id="educationTimeline"></div>
+
             </div>
         </section>
 
+        <!-- SKILLS SECTION -->
         <section class="section skills-section" id="skills">
             <div class="container">
+
                 <div class="section-heading">
                     <p class="eyebrow">MY TOOLKIT</p>
                     <h2>Technical <span>Skills</span></h2>
                     <p>Technologies and tools used in my projects.</p>
                 </div>
+
                 <div class="skills-layout">
+
                     <div class="skills-grid">
+
                         <article class="skill-card glass-card">
-                            <div class="skill-heading"><span>HTML5</span><span class="skill-value">0%</span></div>
-                            <div class="skill-track"><span class="skill-fill" data-level="80"></span></div>
-                        </article>
-                        <article class="skill-card glass-card">
-                            <div class="skill-heading"><span>CSS3</span><span class="skill-value">0%</span></div>
-                            <div class="skill-track"><span class="skill-fill" data-level="75"></span></div>
-                        </article>
-                        <article class="skill-card glass-card">
-                            <div class="skill-heading"><span>JavaScript</span><span class="skill-value">0%</span></div>
-                            <div class="skill-track"><span class="skill-fill" data-level="65"></span></div>
-                        </article>
-                        <article class="skill-card glass-card">
-                            <div class="skill-heading"><span>Git & GitHub</span><span class="skill-value">0%</span>
+                            <div class="skill-heading">
+                                <span>HTML5</span>
+                                <span class="skill-value">0%</span>
                             </div>
-                            <div class="skill-track"><span class="skill-fill" data-level="60"></span></div>
+                            <div class="skill-track">
+                                <span class="skill-fill" data-level="80"></span>
+                            </div>
                         </article>
+
+                        <article class="skill-card glass-card">
+                            <div class="skill-heading">
+                                <span>CSS3</span>
+                                <span class="skill-value">0%</span>
+                            </div>
+                            <div class="skill-track">
+                                <span class="skill-fill" data-level="75"></span>
+                            </div>
+                        </article>
+
+                        <article class="skill-card glass-card">
+                            <div class="skill-heading">
+                                <span>JavaScript</span>
+                                <span class="skill-value">0%</span>
+                            </div>
+                            <div class="skill-track">
+                                <span class="skill-fill" data-level="65"></span>
+                            </div>
+                        </article>
+
+                        <article class="skill-card glass-card">
+                            <div class="skill-heading">
+                                <span>Git & GitHub</span>
+                                <span class="skill-value">0%</span>
+                            </div>
+                            <div class="skill-track">
+                                <span class="skill-fill" data-level="60"></span>
+                            </div>
+                        </article>
+
                     </div>
+
                     <div class="tools-card glass-card">
                         <h3>Tools I Use</h3>
-                        <div class="tool-tags"><span>VS Code</span><span>Git</span><span>GitHub</span><span>Chrome
-                                DevTools</span><span>Responsive Design</span></div>
+
+                        <div class="tool-tags">
+                            <span>VS Code</span>
+                            <span>Git</span>
+                            <span>GitHub</span>
+                            <span>Chrome DevTools</span>
+                            <span>Responsive Design</span>
+                        </div>
                     </div>
+
                 </div>
             </div>
         </section>
 
+        <!-- PROJECTS SECTION -->
         <section class="section projects-section" id="projects">
             <div class="container">
+
                 <div class="section-heading">
                     <p class="eyebrow">MY WORK</p>
                     <h2>Featured <span>Projects</span></h2>
                     <p>Explore my front-end development projects.</p>
                 </div>
+
                 <div class="project-toolbar">
+
                     <div class="filter-buttons" id="filterButtons">
                         <button class="filter-btn active" type="button" data-filter="all">All</button>
                         <button class="filter-btn" type="button" data-filter="utility">Utilities</button>
@@ -208,123 +341,161 @@
                         <button class="filter-btn" type="button" data-filter="creative">Creative</button>
                         <button class="filter-btn" type="button" data-filter="games">Games</button>
                     </div>
+
                     <input type="search" id="projectSearch" class="project-search" placeholder="Search projects..."
                         aria-label="Search projects">
+
                 </div>
+
                 <div class="projects-grid" id="projectsGrid"></div>
-                <p class="no-results" id="noResults" hidden>No projects found.</p>
-                <div class="all-projects"><a href="https://github.com/Rishu-Kushwaha/Front-End-Web-Development-Code"
-                        target="_blank" rel="noopener noreferrer" class="btn btn-secondary">View All Projects on GitHub
-                        ↗</a></div>
+
+                <p class="no-results" id="noResults" hidden>
+                    No projects found.
+                </p>
+
+                <div class="all-projects">
+                    <a href="https://github.com/Rishu-Kushwaha/Front-End-Web-Development-Code" target="_blank"
+                        rel="noopener noreferrer" class="btn btn-secondary">
+                        View All Projects on GitHub ↗
+                    </a>
+                </div>
+
             </div>
         </section>
 
+        <!-- PROJECT DETAILS MODAL -->
         <div class="modal" id="projectModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle"
             aria-hidden="true">
+
             <div class="modal-backdrop" id="modalBackdrop"></div>
+
             <div class="modal-content" role="document">
-                <button class="modal-close" id="modalClose" type="button" aria-label="Close project details">×</button>
+
+                <button class="modal-close" id="modalClose" type="button" aria-label="Close project details">
+                    ×
+                </button>
+
                 <p class="eyebrow">PROJECT DETAILS</p>
+
                 <h2 id="modalTitle">Project title</h2>
+
                 <p id="modalDescription"></p>
+
                 <h3>Technologies</h3>
+
                 <div class="project-tags" id="modalTags"></div>
+
                 <a href="https://github.com/Rishu-Kushwaha/Front-End-Web-Development-Code" target="_blank"
-                    rel="noopener noreferrer" class="btn btn-primary" id="modalGithub">View GitHub Repository ↗</a>
+                    rel="noopener noreferrer" class="btn btn-primary" id="modalGithub">
+                    View GitHub Repository ↗
+                </a>
+
             </div>
         </div>
 
+        <!-- GITHUB SECTION -->
         <section class="section github-section" id="github">
             <div class="container">
+
                 <div class="section-heading">
                     <p class="eyebrow">OPEN SOURCE</p>
                     <h2>GitHub <span>Statistics</span></h2>
                     <p>Public profile information fetched from GitHub.</p>
                 </div>
+
                 <div class="github-profile glass-card">
+
                     <img src="https://avatars.githubusercontent.com/u/363396702?v=4" alt="GitHub avatar"
                         class="github-avatar">
+
                     <div>
                         <h3 id="githubName">Rishu Kushwaha</h3>
                         <p id="githubUsername">@Rishu-Kushwaha</p>
                         <p id="githubBio">Loading GitHub profile...</p>
                     </div>
+
                     <a href="https://github.com/Rishu-Kushwaha" target="_blank" rel="noopener noreferrer"
-                        class="btn btn-secondary">View Profile ↗</a>
+                        class="btn btn-secondary">
+                        View Profile ↗
+                    </a>
+
                 </div>
+
                 <div class="stats-grid">
-                    <article class="stat-card glass-card"><span>Repositories</span><strong id="repoCount">--</strong>
+
+                    <article class="stat-card glass-card">
+                        <span>Repositories</span>
+                        <strong id="repoCount">--</strong>
                     </article>
-                    <article class="stat-card glass-card"><span>Followers</span><strong id="followerCount">--</strong>
+
+                    <article class="stat-card glass-card">
+                        <span>Followers</span>
+                        <strong id="followerCount">--</strong>
                     </article>
-                    <article class="stat-card glass-card"><span>Following</span><strong id="followingCount">--</strong>
+
+                    <article class="stat-card glass-card">
+                        <span>Following</span>
+                        <strong id="followingCount">--</strong>
                     </article>
-                    <article class="stat-card glass-card"><span>Public Gists</span><strong id="gistCount">--</strong>
+
+                    <article class="stat-card glass-card">
+                        <span>Public Gists</span>
+                        <strong id="gistCount">--</strong>
                     </article>
-                    <article class="stat-card glass-card"><span>Total Stars</span><strong id="starCount">--</strong>
+
+                    <article class="stat-card glass-card">
+                        <span>Total Stars</span>
+                        <strong id="starCount">--</strong>
                     </article>
+
                 </div>
-                <p class="github-status" id="githubStatus" aria-live="polite">Fetching public GitHub data...</p>
+
+                <p class="github-status" id="githubStatus" aria-live="polite">
+                    Fetching public GitHub data...
+                </p>
+
             </div>
         </section>
 
+        <!-- TESTIMONIALS SECTION -->
         <section class="section testimonials-section" id="testimonials" hidden>
             <div class="container">
+
                 <div class="section-heading">
                     <p class="eyebrow">FEEDBACK</p>
                     <h2>What People <span>Say</span></h2>
                     <p>Feedback from people who have worked with me.</p>
                 </div>
+
                 <div class="testimonials-grid" id="testimonialsGrid"></div>
+
             </div>
         </section>
 
-        <section class="section contact-section" id="contact">
-            <div class="container">
-                <div class="section-heading">
-                    <p class="eyebrow">GET IN TOUCH</p>
-                    <h2>Let's <span>Connect</span></h2>
-                    <p>Have a question or project idea? Send me a message.</p>
-                </div>
-                <div class="contact-layout">
-                    <div class="contact-info glass-card">
-                        <h3>Let's talk about your idea.</h3>
-                        <p>You can reach out about web development, collaboration or project discussions.</p>
-                        <a href="https://github.com/Rishu-Kushwaha" target="_blank" rel="noopener noreferrer"
-                            class="text-link">GitHub Profile ↗</a>
-                    </div>
-                    <form class="contact-form glass-card" id="contactForm">
-                        <div class="form-row">
-                            <div class="form-group"><label for="contactName">Your Name</label><input id="contactName"
-                                    name="name" type="text" required maxlength="80" autocomplete="name"
-                                    placeholder="Enter your name"></div>
-                            <div class="form-group"><label for="contactEmail">Your Email</label><input id="contactEmail"
-                                    name="email" type="email" required maxlength="120" autocomplete="email"
-                                    placeholder="you@example.com"></div>
-                        </div>
-                        <div class="form-group"><label for="contactSubject">Subject</label><input id="contactSubject"
-                                name="subject" type="text" required maxlength="120" placeholder="What is this about?">
-                        </div>
-                        <div class="form-group"><label for="contactMessage">Message</label><textarea id="contactMessage"
-                                name="message" rows="5" required maxlength="3000"
-                                placeholder="Write your message..."></textarea></div>
-                        <button type="submit" class="btn btn-primary">Send Message ↗</button>
-                        <p id="formStatus" class="form-status" aria-live="polite"></p>
-                    </form>
-                </div>
-            </div>
-        </section>
     </main>
 
+    <!-- FOOTER -->
     <footer class="footer">
         <div class="container footer-content">
+
             <a href="#home" class="logo">Rishu<span>.</span></a>
+
             <p>Designed & built by Rishu Kushwaha.</p>
-            <a href="https://github.com/Rishu-Kushwaha" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+
+            <a href="https://github.com/Rishu-Kushwaha" target="_blank" rel="noopener noreferrer">
+                GitHub ↗
+            </a>
+
             <p>© <span id="currentYear"></span> Rishu Kushwaha</p>
+
         </div>
     </footer>
-    <button class="back-to-top" id="backToTop" type="button" aria-label="Back to top">↑</button>
+
+    <!-- BACK TO TOP -->
+    <button class="back-to-top" id="backToTop" type="button" aria-label="Back to top">
+        ↑
+    </button>
+
 </body>
 
 </html>

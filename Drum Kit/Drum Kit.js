@@ -195,7 +195,7 @@
     };
 
     /* ============================================================
-       SAMPLE STORAGE
+       STORAGE
        ============================================================ */
     const sampleBuffers = {};
 
@@ -328,7 +328,7 @@
        EXPORT WAV
        ============================================================ */
     exportWavBtn.addEventListener('click', async () => {
-        if (!rec.events.length) { toast('⚠️ Pehle record karo'); return; }
+        if (!rec.events.length) { toast('⚠️ Record something first'); return; }
         toast('⏳ Rendering WAV…');
         try {
             const duration = Math.max(2, audioCtx.currentTime - rec.startTime);
@@ -720,7 +720,7 @@
     };
 
     /* ============================================================
-       AUTO-PLAY ENGINE
+       AUTO-PLAY
        ============================================================ */
     const autoPlayBtn = document.getElementById('autoPlayBtn');
     const autoStopBtn = document.getElementById('autoStopBtn');
@@ -937,7 +937,7 @@
     });
 
     /* ============================================================
-       🎹 KEYBOARD — HAR KEY (A–Z + 0–9) SE PLAY
+       🎹 KEYBOARD
        ============================================================ */
     const SOUND_LIST = ['kick', 'snare', 'hat', 'ohat', 'crash', 'ride', 'tom1', 'tom2', 'floor'];
 
@@ -1064,5 +1064,5 @@
         });
     }
 
-    console.log('🥁 DRUM KIT PRO ready — Har key (A–Z + 0–9) se play!');
+    console.log('🥁 DRUM KIT (A–Z) + (0–9)');
 })();

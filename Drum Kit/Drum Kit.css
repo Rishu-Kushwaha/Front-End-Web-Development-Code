@@ -21,58 +21,69 @@
     --danger: #ff2d2d;
     --success: #3ddc97;
     --radius: 14px;
+    --gap: clamp(6px, 1vh, 12px);
     --safe-bottom: env(safe-area-inset-bottom, 0px);
+    --safe-top: env(safe-area-inset-top, 0px);
 }
 
 html,
 body {
     height: 100%;
+    overflow: hidden;
+    /* ✅ NO SCROLL */
     overscroll-behavior: none;
     -webkit-tap-highlight-color: transparent;
+    touch-action: manipulation;
 }
 
 body {
-    min-height: 100vh;
-    min-height: 100dvh;
+    height: 100dvh;
+    /* ✅ fills exact viewport */
     background:
         radial-gradient(circle at 15% 10%, #2a1500, transparent 50%),
         radial-gradient(circle at 85% 90%, #0a0020, transparent 50%),
         var(--bg);
     color: var(--text);
     font-family: "Inter", system-ui, -apple-system, sans-serif;
-    padding: 16px;
-    padding-bottom: calc(16px + var(--safe-bottom));
+    padding: clamp(6px, 1vh, 12px);
+    padding-top: calc(clamp(6px, 1vh, 12px) + var(--safe-top));
+    padding-bottom: calc(clamp(6px, 1vh, 12px) + var(--safe-bottom));
     display: flex;
     flex-direction: column;
-    gap: 14px;
+    gap: var(--gap);
     user-select: none;
+    overflow: hidden;
+    /* ✅ NO SCROLL */
 }
 
 /* ============================================================
-   TOP BAR
+   TOP BAR — compact single row
    ============================================================ */
 .topbar {
     display: flex;
     justify-content: space-between;
     align-items: center;
-    flex-wrap: wrap;
-    gap: 10px;
+    flex-wrap: nowrap;
+    gap: 8px;
+    flex-shrink: 0;
+    height: clamp(32px, 5vh, 44px);
 }
 
 .topbar h1 {
-    font-size: 1.2rem;
+    font-size: clamp(.85rem, 1.8vh, 1.1rem);
     letter-spacing: 2px;
     font-weight: 800;
     display: flex;
     align-items: center;
-    gap: 6px;
+    gap: 5px;
+    white-space: nowrap;
 }
 
 .topbar h1 small {
-    font-size: .55rem;
+    font-size: clamp(.45rem, .9vh, .55rem);
     color: var(--accent-3);
     border: 1px solid var(--accent-3);
-    padding: 1px 5px;
+    padding: 1px 4px;
     border-radius: 4px;
     letter-spacing: 1px;
 }
@@ -85,70 +96,75 @@ body {
 .master {
     display: flex;
     align-items: center;
-    gap: 10px;
-    flex-wrap: wrap;
-    font-size: .72rem;
+    gap: clamp(4px, 1vh, 10px);
+    font-size: clamp(.6rem, 1.2vh, .72rem);
     color: var(--muted);
+    white-space: nowrap;
 }
 
 .master label {
     display: flex;
     align-items: center;
-    gap: 5px;
+    gap: 4px;
 }
 
 #bpm {
-    width: 52px;
-    padding: 4px 5px;
+    width: 46px;
+    padding: 3px 4px;
     background: #1a1a2e;
     border: 1px solid rgba(255, 255, 255, .1);
-    border-radius: 6px;
+    border-radius: 5px;
     color: var(--text);
-    font-size: .78rem;
+    font-size: clamp(.6rem, 1.2vh, .75rem);
     text-align: center;
 }
 
 /* ============================================================
-   AUTO-PLAY BAR
+   AUTO-PLAY BAR — single compact row
    ============================================================ */
 .autoplay-bar {
     background: linear-gradient(160deg, var(--panel), #0a0a12);
     border: 1px solid rgba(255, 255, 255, .08);
     border-radius: var(--radius);
-    padding: 12px 14px;
+    padding: clamp(6px, 1vh, 10px) clamp(8px, 1.5vw, 14px);
     display: flex;
-    flex-wrap: wrap;
-    gap: 14px;
+    flex-wrap: nowrap;
+    gap: 8px;
     align-items: center;
     justify-content: space-between;
-    box-shadow: 0 10px 30px -20px #000;
+    flex-shrink: 0;
+    height: clamp(40px, 6vh, 52px);
+    overflow: hidden;
 }
 
 .ap-left {
     display: flex;
     align-items: center;
-    gap: 10px;
-    flex-wrap: wrap;
+    gap: clamp(4px, 1vw, 8px);
+    flex-shrink: 1;
+    min-width: 0;
 }
 
 .ap-label {
-    font-size: .74rem;
+    font-size: clamp(.6rem, 1.2vh, .72rem);
     font-weight: 800;
     color: var(--accent);
     letter-spacing: 1px;
+    white-space: nowrap;
 }
 
 .pattern-select {
     background: #1a1a2e;
     border: 1px solid rgba(255, 255, 255, .12);
     color: var(--text);
-    padding: 7px 10px;
-    border-radius: 8px;
-    font-size: .74rem;
+    padding: clamp(3px, .6vh, 6px) 8px;
+    border-radius: 7px;
+    font-size: clamp(.62rem, 1.2vh, .72rem);
     font-weight: 600;
     outline: none;
     cursor: pointer;
-    min-width: 190px;
+    min-width: 0;
+    width: clamp(110px, 22vw, 170px);
 }
 
 .pattern-select:focus {
@@ -158,19 +174,18 @@ body {
 .ap-right {
     display: flex;
     align-items: center;
-    gap: 10px;
-    flex-wrap: wrap;
+    gap: clamp(4px, 1vw, 10px);
+    flex-shrink: 0;
 }
 
-/* Step display — 16 LEDs */
 .step-display {
     display: flex;
-    gap: 4px;
+    gap: clamp(2px, .4vw, 4px);
 }
 
 .step-dot {
-    width: 10px;
-    height: 10px;
+    width: clamp(5px, 1vh, 9px);
+    height: clamp(5px, 1vh, 9px);
     border-radius: 50%;
     background: #22223a;
     transition: background .05s, box-shadow .05s, transform .05s;
@@ -179,7 +194,7 @@ body {
 .step-dot.active {
     background: var(--accent);
     box-shadow: 0 0 10px var(--accent);
-    transform: scale(1.2);
+    transform: scale(1.3);
 }
 
 .step-dot.active.beat {
@@ -188,9 +203,13 @@ body {
 }
 
 .ap-status {
-    font-size: .68rem;
+    font-size: clamp(.55rem, 1.1vh, .68rem);
     color: var(--muted);
     font-weight: 600;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    max-width: 120px;
 }
 
 /* ============================================================
@@ -199,17 +218,17 @@ body {
 input[type="range"] {
     -webkit-appearance: none;
     appearance: none;
-    height: 5px;
+    height: 4px;
     border-radius: 99px;
     background: #22223a;
     outline: none;
-    width: 90px;
+    width: clamp(50px, 10vw, 90px);
 }
 
 input[type="range"]::-webkit-slider-thumb {
     -webkit-appearance: none;
-    width: 14px;
-    height: 14px;
+    width: 13px;
+    height: 13px;
     border-radius: 50%;
     background: var(--accent);
     box-shadow: 0 0 10px var(--accent);
@@ -217,8 +236,8 @@ input[type="range"]::-webkit-slider-thumb {
 }
 
 input[type="range"]::-moz-range-thumb {
-    width: 14px;
-    height: 14px;
+    width: 13px;
+    height: 13px;
     border: none;
     border-radius: 50%;
     background: var(--accent);
@@ -226,13 +245,17 @@ input[type="range"]::-moz-range-thumb {
 }
 
 /* ============================================================
-   LAYOUT
+   LAYOUT — fills remaining height
    ============================================================ */
 .layout {
     display: grid;
     grid-template-columns: 1.5fr 1fr;
-    gap: 14px;
+    gap: var(--gap);
     flex: 1;
+    /* ✅ takes remaining space */
+    min-height: 0;
+    /* ✅ allows children to shrink */
+    overflow: hidden;
 }
 
 @media (max-width: 900px) {
@@ -242,30 +265,34 @@ input[type="range"]::-moz-range-thumb {
 }
 
 /* ============================================================
-   PADS
+   PADS — 3×3, fills its container
    ============================================================ */
 .pads {
     display: grid;
     grid-template-columns: repeat(3, 1fr);
-    gap: 12px;
-    align-content: start;
+    grid-template-rows: repeat(3, 1fr);
+    /* ✅ 3 rows fill height */
+    gap: var(--gap);
+    min-height: 0;
+    overflow: hidden;
 }
 
-@media (max-width: 520px) {
+@media (max-width: 900px) {
+
+    /* On mobile: pads take 60%, side takes 40% */
     .pads {
-        grid-template-columns: repeat(2, 1fr);
-        gap: 10px;
+        grid-template-columns: repeat(3, 1fr);
+        grid-template-rows: repeat(3, 1fr);
     }
 }
 
 .pad {
-    aspect-ratio: 1;
     border-radius: var(--radius);
     border: 1px solid rgba(255, 255, 255, .08);
     background: linear-gradient(160deg, var(--pad), #0c0c16);
     color: var(--text);
     font-weight: 800;
-    font-size: .78rem;
+    font-size: clamp(.5rem, 1.3vh, .78rem);
     letter-spacing: 1px;
     cursor: pointer;
     position: relative;
@@ -276,27 +303,29 @@ input[type="range"]::-moz-range-thumb {
     justify-content: center;
     text-align: center;
     touch-action: none;
-    padding: 6px;
+    padding: 4px;
+    min-height: 0;
+    min-width: 0;
 }
 
 .pad .key {
     position: absolute;
-    top: 8px;
-    left: 10px;
-    font-size: .62rem;
+    top: clamp(4px, .8vh, 8px);
+    left: clamp(4px, .8vw, 10px);
+    font-size: clamp(.5rem, 1vh, .62rem);
     font-weight: 600;
     color: var(--muted);
     background: rgba(0, 0, 0, .4);
-    padding: 2px 6px;
-    border-radius: 5px;
+    padding: 1px 5px;
+    border-radius: 4px;
 }
 
 .pad .name {
     position: absolute;
-    bottom: 8px;
+    bottom: clamp(4px, .8vh, 8px);
     left: 0;
     right: 0;
-    font-size: .6rem;
+    font-size: clamp(.45rem, .9vh, .6rem);
     color: var(--muted);
     font-weight: 500;
     letter-spacing: .5px;
@@ -360,9 +389,9 @@ input[type="range"]::-moz-range-thumb {
 .pad.loaded::after {
     content: "🎵";
     position: absolute;
-    top: 8px;
-    right: 10px;
-    font-size: .7rem;
+    top: clamp(4px, .8vh, 8px);
+    right: clamp(4px, .8vw, 10px);
+    font-size: clamp(.55rem, 1vh, .7rem);
 }
 
 .pad .ripple {
@@ -382,23 +411,27 @@ input[type="range"]::-moz-range-thumb {
 }
 
 /* ============================================================
-   SIDE PANEL
+   SIDE PANEL — compact
    ============================================================ */
 .side {
     background: linear-gradient(160deg, var(--panel), #0a0a12);
     border: 1px solid rgba(255, 255, 255, .06);
     border-radius: var(--radius);
-    padding: 14px;
+    padding: clamp(6px, 1vh, 12px);
     display: flex;
     flex-direction: column;
-    gap: 12px;
+    gap: clamp(5px, .9vh, 10px);
     box-shadow: 0 20px 40px -20px #000;
     min-height: 0;
+    overflow: hidden;
 }
 
 #visualizer {
     width: 100%;
-    height: 110px;
+    flex: 1;
+    /* ✅ takes available space */
+    min-height: 40px;
+    max-height: 140px;
     border-radius: 10px;
     background: #06060c;
     border: 1px solid rgba(255, 255, 255, .05);
@@ -407,16 +440,17 @@ input[type="range"]::-moz-range-thumb {
 .controls-row {
     display: grid;
     grid-template-columns: 1fr 1fr auto;
-    gap: 10px;
+    gap: clamp(4px, .8vw, 10px);
     align-items: center;
-    font-size: .68rem;
+    font-size: clamp(.55rem, 1.1vh, .68rem);
     color: var(--muted);
+    flex-shrink: 0;
 }
 
 .controls-row label {
     display: flex;
     flex-direction: column;
-    gap: 3px;
+    gap: 2px;
 }
 
 .controls-row input {
@@ -429,16 +463,17 @@ input[type="range"]::-moz-range-thumb {
 .recorder {
     display: flex;
     flex-direction: column;
-    gap: 8px;
-    padding-top: 6px;
+    gap: clamp(3px, .6vh, 6px);
+    padding-top: clamp(3px, .6vh, 6px);
     border-top: 1px dashed rgba(255, 255, 255, .1);
+    flex-shrink: 0;
 }
 
 .rec-head {
     display: flex;
     align-items: center;
-    gap: 8px;
-    font-size: .74rem;
+    gap: clamp(4px, .8vw, 8px);
+    font-size: clamp(.6rem, 1.2vh, .74rem);
     font-weight: 600;
     color: var(--muted);
 }
@@ -448,7 +483,7 @@ input[type="range"]::-moz-range-thumb {
 }
 
 .rec-info {
-    font-size: .64rem;
+    font-size: clamp(.5rem, 1vh, .64rem);
     color: var(--muted);
 }
 
@@ -456,16 +491,17 @@ input[type="range"]::-moz-range-thumb {
    BUTTONS
    ============================================================ */
 .btn {
-    padding: 8px 13px;
-    border-radius: 9px;
+    padding: clamp(4px, .7vh, 8px) clamp(8px, 1.2vw, 13px);
+    border-radius: 8px;
     border: 1px solid rgba(255, 255, 255, .1);
     background: #1a1830;
     color: var(--text);
     font-weight: 600;
-    font-size: .72rem;
+    font-size: clamp(.6rem, 1.2vh, .72rem);
     cursor: pointer;
     transition: transform .12s, box-shadow .2s, background .2s;
     white-space: nowrap;
+    flex-shrink: 0;
 }
 
 .btn:hover {
@@ -506,12 +542,12 @@ input[type="range"]::-moz-range-thumb {
     border-color: var(--success);
 }
 
-/* Auto-play buttons */
 .btn.ap-play {
     background: linear-gradient(135deg, var(--accent), var(--accent-2));
     color: #000;
     border: none;
     font-weight: 800;
+    padding: clamp(4px, .7vh, 8px) clamp(10px, 1.5vw, 16px);
 }
 
 .btn.ap-play:hover {
@@ -529,15 +565,20 @@ input[type="range"]::-moz-range-thumb {
 }
 
 /* ============================================================
-   EXPORT BAR
+   EXPORT BAR (now inside side panel)
    ============================================================ */
 .export-bar {
     display: flex;
-    flex-wrap: wrap;
-    gap: 8px;
-    justify-content: center;
-    padding-top: 4px;
+    flex-wrap: nowrap;
+    gap: clamp(4px, .8vw, 8px);
+    flex-shrink: 0;
+    padding-top: clamp(3px, .6vh, 6px);
     border-top: 1px dashed rgba(255, 255, 255, .1);
+}
+
+.export-bar .btn {
+    flex: 1;
+    text-align: center;
 }
 
 /* ============================================================
@@ -545,15 +586,15 @@ input[type="range"]::-moz-range-thumb {
    ============================================================ */
 #toast {
     position: fixed;
-    bottom: 20px;
+    bottom: 16px;
     left: 50%;
     transform: translateX(-50%) translateY(80px);
     background: #1a1830;
     border: 1px solid var(--accent);
     color: var(--text);
-    padding: 10px 18px;
-    border-radius: 10px;
-    font-size: .78rem;
+    padding: 8px 16px;
+    border-radius: 9px;
+    font-size: .76rem;
     box-shadow: 0 10px 30px -10px #000;
     opacity: 0;
     transition: transform .3s, opacity .3s;
@@ -568,13 +609,69 @@ input[type="range"]::-moz-range-thumb {
 
 kbd {
     background: #22223a;
-    padding: 2px 6px;
+    padding: 1px 5px;
     margin: 0 1px;
-    border-radius: 4px;
+    border-radius: 3px;
     border: 1px solid rgba(255, 255, 255, .1);
     font-family: monospace;
     color: var(--text);
-    font-size: .65rem;
+    font-size: clamp(.45rem, .9vh, .62rem);
+}
+
+/* ============================================================
+   MOBILE LAYOUT — pads bigger, side compact
+   ============================================================ */
+@media (max-width: 900px) {
+    .layout {
+        grid-template-columns: 1fr;
+        grid-template-rows: 1.4fr 1fr;
+        /* pads get more space */
+    }
+
+    .pads {
+        grid-template-columns: repeat(3, 1fr);
+        grid-template-rows: repeat(3, 1fr);
+    }
+
+    .side {
+        flex-direction: row;
+        /* horizontal on mobile */
+        gap: 8px;
+    }
+
+    #visualizer {
+        display: none;
+    }
+
+    /* hide visualizer on mobile */
+    .controls-row {
+        flex: 1;
+    }
+
+    .recorder {
+        flex: 1;
+    }
+
+    .export-bar {
+        flex: 1;
+    }
+}
+
+/* ============================================================
+   SHORT SCREENS (landscape phones) — hide hint, compact
+   ============================================================ */
+@media (max-height: 500px) {
+    .hint {
+        display: none;
+    }
+
+    .autoplay-bar {
+        height: 36px;
+    }
+
+    .topbar {
+        height: 30px;
+    }
 }
 
 /* ============================================================

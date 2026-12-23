@@ -24,6 +24,7 @@
 ## 📂 Projects Included
 
 ### 🛠️ Productivity & Everyday Utilities
+* **Age Calculator**
 * **BMI Calculator**
 * **Calender**
 * **Drag and Drop**
@@ -35,6 +36,7 @@
 * **Password Generator**
 * **Password Tester**
 * **Photo Video Editor**
+* **Portfolio**
 * **QR Code Tester and Generator**
 * **Registration Form**
 * **Reminder**
@@ -43,6 +45,7 @@
 * **Text to Emoji Emoji to Text**
 * **Text to Speech Converter**
 * **To Do List**
+* **Typing Speed Test**
 
 <div align="center">
   <img src="https://user-images.githubusercontent.com/73097560/115834477-dbab4500-a447-11eb-908a-139a6edaec5c.gif" width="100%" />

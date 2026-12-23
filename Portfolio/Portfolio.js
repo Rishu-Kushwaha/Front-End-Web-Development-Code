@@ -20,6 +20,14 @@ const CONFIG = {
 
 const projects = [
     {
+        name: "AGE Calculator",
+        category: "utility",
+        art: "art-blue",
+        description: "A browser-based AGE calculator.",
+        details: "A front-end AGE calculator project built using web technologies.",
+        tags: ["HTML", "CSS", "JavaScript"]
+    },
+    {
         name: "BMI Calculator",
         category: "utility",
         art: "art-blue",
@@ -68,7 +76,7 @@ const projects = [
         tags: ["HTML", "CSS", "JavaScript"]
     },
     {
-        name: "Advanced Stopwatch",
+        name: "Modern and Advanced Stopwatch",
         category: "utility",
         art: "art-blue",
         description: "An interactive stopwatch.",
@@ -92,11 +100,11 @@ const projects = [
         tags: ["HTML", "CSS", "JavaScript"]
     },
     {
-        name: "Password Strength Tester",
+        name: "Password Tester",
         category: "utility",
-        art: "art-green",
-        description: "A password strength checking interface.",
-        details: "A front-end password strength testing project.",
+        art: "art-dark",
+        description: "A password tester application.",
+        details: "A JavaScript-based password testing interface.",
         tags: ["HTML", "CSS", "JavaScript"]
     },
     {
@@ -108,11 +116,19 @@ const projects = [
         tags: ["HTML", "CSS", "JavaScript"]
     },
     {
-        name: "QR Code Generator",
+        name: "Portfolio",
+        category: "creative",
+        art: "art-purple",
+        description: "A personal portfolio website.",
+        details: "A browser-based portfolio project showcasing web development skills.",
+        tags: ["HTML", "CSS", "JavaScript"]
+    },
+    {
+        name: "QR Code Tester and Generator",
         category: "utility",
         art: "art-cyan",
-        description: "A QR code generator.",
-        details: "A QR code generation interface.",
+        description: "A QR code generator and tester.",
+        details: "A QR code generation and testing interface.",
         tags: ["HTML", "CSS", "JavaScript"]
     },
     {
@@ -140,10 +156,10 @@ const projects = [
         tags: ["HTML", "CSS", "JavaScript"]
     },
     {
-        name: "Text to Emoji Converter",
+        name: "Text to Emoji Emoji to Text",
         category: "creative",
         art: "art-orange",
-        description: "A text-to-emoji converter.",
+        description: "A text-to-emoji emoji-to-text converter.",
         details: "A text conversion project.",
         tags: ["HTML", "CSS", "JavaScript"]
     },
@@ -161,6 +177,14 @@ const projects = [
         art: "art-green",
         description: "A task management application.",
         details: "A browser-based task management project.",
+        tags: ["HTML", "CSS", "JavaScript"]
+    },
+    {
+        name: "Typing Speed Test",
+        category: "utility",
+        art: "art-cyan",
+        description: "A typing speed testing interface.",
+        details: "A project to measure and improve typing speed.",
         tags: ["HTML", "CSS", "JavaScript"]
     }
 ];

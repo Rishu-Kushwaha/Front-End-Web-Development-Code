@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+    <meta name="theme-color" content="#0a0a0f" />
+    <meta name="description"
+        content="DRUM KIT PRO — Online drum kit with auto-play professional patterns, 9 pads, MIDI, recorder and WAV export." />
+    <title>DRUM KIT</title>
+    <link rel="manifest" href="manifest.json" />
+    <link rel="icon"
+        href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🥁</text></svg>" />
+    <link rel="stylesheet" href="Drum Kit.css" />
+</head>
+
+<body>
+
+    <!-- ============ TOP BAR ============ -->
+    <header class="topbar">
+        <h1>🥁 DRUM<span>KIT</span></h1>
+        <div class="master">
+            <label>Vol
+                <input type="range" id="masterVol" min="0" max="1" step="0.01" value="0.85" />
+            </label>
+            <label>BPM
+                <input type="number" id="bpm" min="60" max="220" value="120" />
+            </label>
+            <button class="btn" id="metronomeBtn" title="Metronome">🎵</button>
+            <button class="btn" id="midiBtn" title="MIDI">🎹</button>
+        </div>
+    </header>
+
+    <!-- ============ AUTO-PLAY BAR ============ -->
+    <section class="autoplay-bar">
+        <div class="ap-left">
+            <span class="ap-label">🤖 AUTO-PLAY</span>
+            <select id="patternSelect" class="pattern-select">
+                <option value="">— Select Pattern —</option>
+                <optgroup label="🎸 Rock / Pop">
+                    <option value="rock">Rock Basic</option>
+                    <option value="rock2">Rock Groove</option>
+                    <option value="pop">Pop Beat</option>
+                </optgroup>
+                <optgroup label="🎤 Hip-Hop / R&B">
+                    <option value="hiphop">Hip-Hop</option>
+                    <option value="trap">Trap</option>
+                    <option value="rnb">R&B Slow</option>
+                </optgroup>
+                <optgroup label="🎷 Jazz / Blues">
+                    <option value="jazz">Jazz Swing</option>
+                    <option value="blues">Blues Shuffle</option>
+                </optgroup>
+                <optgroup label="🕺 Funk / Disco">
+                    <option value="funk">Funk Groove</option>
+                    <option value="disco">Disco Four-on-Floor</option>
+                </optgroup>
+                <optgroup label="🤘 Metal">
+                    <option value="metal">Metal Double</option>
+                    <option value="punk">Punk Fast</option>
+                </optgroup>
+                <optgroup label="🇮🇳 Bollywood">
+                    <option value="bolly">Bollywood Dhol</option>
+                    <option value="bhangra">Bhangra</option>
+                </optgroup>
+            </select>
+            <button class="btn ap-play" id="autoPlayBtn" disabled>▶ Play</button>
+            <button class="btn ap-stop" id="autoStopBtn" disabled>■ Stop</button>
+        </div>
+        <div class="ap-right">
+            <div class="step-display" id="stepDisplay">
+                <span class="step-dot" data-step="0"></span>
+                <span class="step-dot" data-step="1"></span>
+                <span class="step-dot" data-step="2"></span>
+                <span class="step-dot" data-step="3"></span>
+                <span class="step-dot" data-step="4"></span>
+                <span class="step-dot" data-step="5"></span>
+                <span class="step-dot" data-step="6"></span>
+                <span class="step-dot" data-step="7"></span>
+                <span class="step-dot" data-step="8"></span>
+                <span class="step-dot" data-step="9"></span>
+                <span class="step-dot" data-step="10"></span>
+                <span class="step-dot" data-step="11"></span>
+                <span class="step-dot" data-step="12"></span>
+                <span class="step-dot" data-step="13"></span>
+                <span class="step-dot" data-step="14"></span>
+                <span class="step-dot" data-step="15"></span>
+            </div>
+            <span class="ap-status" id="apStatus">Ready</span>
+        </div>
+    </section>
+
+    <!-- ============ MAIN ============ -->
+    <main class="layout">
+
+        <!-- DRUM PADS -->
+        <section class="pads" id="pads">
+            <button class="pad kick" data-sound="kick" data-key="q"><span class="key"></span><span
+                    class="name">KICK</span></button>
+            <button class="pad snare" data-sound="snare" data-key="w"><span class="key">W</span><span
+                    class="name">SNARE</span></button>
+            <button class="pad hat" data-sound="hat" data-key="e"><span class="key">E</span><span
+                    class="name">HI-HAT</span></button>
+            <button class="pad ohat" data-sound="ohat" data-key="r"><span class="key">R</span><span class="name">OPEN
+                    HAT</span></button>
+            <button class="pad crash" data-sound="crash" data-key="a"><span class="key">A</span><span
+                    class="name">CRASH</span></button>
+            <button class="pad ride" data-sound="ride" data-key="s"><span class="key">S</span><span
+                    class="name">RIDE</span></button>
+            <button class="pad tom1" data-sound="tom1" data-key="d"><span class="key">D</span><span class="name">HIGH
+                    TOM</span></button>
+            <button class="pad tom2" data-sound="tom2" data-key="f"><span class="key">F</span><span class="name">MID
+                    TOM</span></button>
+            <button class="pad floor" data-sound="floor" data-key="g"><span class="key">G</span><span class="name">FLOOR
+                    TOM</span></button>
+        </section>
+
+        <!-- SIDE PANEL -->
+        <section class="side">
+            <canvas id="visualizer"></canvas>
+
+            <div class="controls-row">
+                <label>Pitch
+                    <input type="range" id="pitch" min="0.5" max="2" step="0.01" value="1" />
+                </label>
+                <label>Pad Vol
+                    <input type="range" id="padVol" min="0" max="1" step="0.01" value="0.9" />
+                </label>
+                <button class="btn" id="resetBtn">Reset</button>
+            </div>
+
+            <div class="recorder">
+                <div class="rec-head">
+                    <span>🎙️ Recorder</span>
+                    <button class="btn rec" id="recBtn">● REC</button>
+                    <button class="btn stop" id="stopRecBtn" disabled>■ STOP</button>
+                </div>
+                <div class="rec-info">
+                    <span id="recStatus">Ready</span>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- ============ EXPORT BAR ============ -->
+    <div class="export-bar">
+        <button class="btn" id="exportWavBtn" disabled>⬇ Export WAV</button>
+        <button class="btn" id="saveKitBtn">💾 Save Kit</button>
+        <button class="btn" id="loadKitBtn">📂 Load Kit</button>
+    </div>
+
+    <div id="toast"></div>
+
+    <script src="Drum Kit.js"></script>
+</body>
+
+</html>

@@ -1,15 +1,3 @@
-
-/* =========================================
-   RISHU KUSHWAHA - PORTFOLIO JAVASCRIPT
-   HTML + CSS + VANILLA JAVASCRIPT
-   PERMANENT DARK THEME
-========================================= */
-
-
-/* =========================================
-   1. CONFIGURATION
-========================================= */
-
 const CONFIG = {
     githubUsername: "Rishu-Kushwaha",
 
@@ -29,9 +17,7 @@ const CONFIG = {
 };
 
 
-/* =========================================
-   2. PROJECT DATA
-========================================= */
+/*PROJECT DATA*/
 
 const projects = [
     {
@@ -199,9 +185,7 @@ const projects = [
 ];
 
 
-/* =========================================
-   3. SAFE DOM HELPERS
-========================================= */
+/*SAFE DOM HELPERS*/
 
 const $ = selector => document.querySelector(selector);
 
@@ -219,9 +203,7 @@ function addListener(element, event, callback) {
 }
 
 
-/* =========================================
-   4. PRELOADER
-========================================= */
+/*PRELOADER*/
 
 window.addEventListener("load", () => {
     const preloader = $("#preloader");
@@ -234,9 +216,7 @@ window.addEventListener("load", () => {
 });
 
 
-/* =========================================
-   5. CUSTOM CURSOR
-========================================= */
+/*CUSTOM CURSOR*/
 
 const cursorDot = $("#cursorDot");
 const cursorOutline = $("#cursorOutline");
@@ -285,9 +265,7 @@ if (hasFinePointer && cursorDot && cursorOutline) {
 }
 
 
-/* =========================================
-   6. MOBILE NAVIGATION
-========================================= */
+/*MOBILE NAVIGATION*/
 
 const menuToggle = $("#menuToggle");
 const navLinks = $("#navLinks");
@@ -328,9 +306,7 @@ document.addEventListener("click", event => {
 });
 
 
-/* =========================================
-   7. TYPING ANIMATION
-========================================= */
+/*TYPING ANIMATION*/
 
 const typingText = $("#typingText");
 
@@ -371,9 +347,7 @@ function typeAnimation() {
 typeAnimation();
 
 
-/* =========================================
-   8. PROJECT RENDERING
-========================================= */
+/*PROJECT RENDERING*/
 
 const projectsGrid = $("#projectsGrid");
 const noResults = $("#noResults");
@@ -463,9 +437,7 @@ function renderProjects(list) {
 renderProjects(projects);
 
 
-/* =========================================
-   9. PROJECT FILTER AND SEARCH
-========================================= */
+/*PROJECT FILTER AND SEARCH*/
 
 let currentFilter = "all";
 
@@ -511,9 +483,7 @@ $$(".filter-btn").forEach(button => {
 addListener($("#projectSearch"), "input", filterProjects);
 
 
-/* =========================================
-   10. PROJECT DETAILS MODAL
-========================================= */
+/*PROJECT DETAILS MODAL*/
 
 const projectModal = $("#projectModal");
 const modalTitle = $("#modalTitle");
@@ -584,9 +554,7 @@ document.addEventListener("keydown", event => {
 });
 
 
-/* =========================================
-   11. GITHUB LIVE STATISTICS
-========================================= */
+/*11. GITHUB LIVE STATISTICS*/
 
 async function loadGitHubStats() {
     const username = CONFIG.githubUsername;
@@ -636,9 +604,7 @@ async function loadGitHubStats() {
 loadGitHubStats();
 
 
-/* =========================================
-   12. EDUCATION TIMELINE
-========================================= */
+/*EDUCATION TIMELINE*/
 
 function renderEducation() {
     const timeline = $("#educationTimeline");
@@ -683,9 +649,7 @@ function renderEducation() {
 renderEducation();
 
 
-/* =========================================
-   13. ANIMATED SKILL BARS
-========================================= */
+/*ANIMATED SKILL BARS*/
 
 if ("IntersectionObserver" in window) {
     const skillObserver = new IntersectionObserver(
@@ -721,9 +685,7 @@ if ("IntersectionObserver" in window) {
 }
 
 
-/* =========================================
-   14. TESTIMONIALS
-========================================= */
+/*TESTIMONIALS*/
 
 function renderTestimonials() {
     const grid = $("#testimonialsGrid");
@@ -768,9 +730,7 @@ function renderTestimonials() {
 renderTestimonials();
 
 
-/* =========================================
-   15. RESUME DOWNLOAD
-========================================= */
+/*RESUME DOWNLOAD*/
 
 addListener($("#downloadResume"), "click", () => {
     const resumeHTML = `
@@ -857,9 +817,7 @@ ${CONFIG.education.map(item => `
 });
 
 
-/* =========================================
-   16. ACTIVE NAVIGATION
-========================================= */
+/*ACTIVE NAVIGATION*/
 
 if ("IntersectionObserver" in window) {
     const sections = $$("main section[id]");
@@ -889,9 +847,7 @@ if ("IntersectionObserver" in window) {
 }
 
 
-/* =========================================
-   17. SCROLL REVEAL
-========================================= */
+/*SCROLL REVEAL*/
 
 const revealElements = $$(
     ".section-heading, .about-main, .info-card, " +
@@ -926,9 +882,7 @@ if ("IntersectionObserver" in window) {
 }
 
 
-/* =========================================
-   18. BACK TO TOP
-========================================= */
+/*BACK TO TOP*/
 
 const backToTop = $("#backToTop");
 const header = $("#header");
@@ -957,16 +911,12 @@ addListener(backToTop, "click", () => {
 });
 
 
-/* =========================================
-   19. CURRENT YEAR
-========================================= */
+/*CURRENT YEAR*/
 
 setText("#currentYear", new Date().getFullYear());
 
 
-/* =========================================
-   20. INITIALIZATION
-========================================= */
+/*INITIALIZATION*/
 
 console.log("Portfolio loaded successfully.");
 console.log("Total projects:", projects.length);

@@ -881,36 +881,6 @@ if ("IntersectionObserver" in window) {
     });
 }
 
-
-/*BACK TO TOP*/
-
-const backToTop = $("#backToTop");
-const header = $("#header");
-
-window.addEventListener("scroll", () => {
-    if (backToTop) {
-        backToTop.classList.toggle(
-            "visible",
-            window.scrollY > 450
-        );
-    }
-
-    if (header) {
-        header.classList.toggle(
-            "scrolled",
-            window.scrollY > 30
-        );
-    }
-});
-
-addListener(backToTop, "click", () => {
-    window.scrollTo({
-        top: 0,
-        behavior: "smooth"
-    });
-});
-
-
 /*CURRENT YEAR*/
 
 setText("#currentYear", new Date().getFullYear());

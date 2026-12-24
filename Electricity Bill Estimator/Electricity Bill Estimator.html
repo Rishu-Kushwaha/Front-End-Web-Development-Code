@@ -4,15 +4,22 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="Modern Electricity Bill Estimator">
+
+    <meta name="description"
+        content="Calculate your estimated electricity bill using meter readings and sample tariff rates.">
+    <meta name="theme-color" content="#f3f6fb">
+
     <title>Electricity Bill Estimator</title>
 
-    <link rel="stylesheet" href="Electricity Bill Estimator.css">
-
     <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+    <link rel="stylesheet" href="Electricity Bill Estimator.css">
+    <script src="Electricity Bill Estimator.js" defer></script>
 </head>
 
 <body>
@@ -35,7 +42,7 @@
 
             <div class="sidebar-label">MAIN MENU</div>
 
-            <nav>
+            <nav aria-label="Main navigation">
                 <a href="#dashboard" class="nav-link active">
                     <i class="fa-solid fa-house"></i>
                     Dashboard
@@ -56,18 +63,24 @@
 
                 <div class="help-card">
                     <i class="fa-solid fa-circle-info"></i>
+
                     <h4>Quick Information</h4>
-                    <p>Enter your meter readings and calculate your estimated electricity bill.</p>
+
+                    <p>
+                        Enter your meter readings and calculate
+                        an estimated electricity bill.
+                    </p>
                 </div>
 
                 <div class="sidebar-footer">
                     <i class="fa-solid fa-shield-halved"></i>
-                    Secure Calculator
+                    Estimation tool
                 </div>
 
             </div>
 
         </aside>
+
 
         <!-- MAIN CONTENT -->
         <main class="main-content" id="dashboard">
@@ -76,16 +89,22 @@
             <header class="topbar">
 
                 <div>
-                    <div class="breadcrumb">Dashboard / Electricity</div>
+                    <div class="breadcrumb">
+                        Dashboard / Electricity
+                    </div>
+
                     <h1>Electricity Bill Estimator</h1>
-                    <p>Calculate your monthly electricity expenses instantly.</p>
+
+                    <p>
+                        Calculate your estimated monthly electricity expenses.
+                    </p>
                 </div>
 
                 <div class="topbar-right">
 
                     <div class="status">
                         <span class="status-dot"></span>
-                        Calculator Online
+                        Calculator Ready
                     </div>
 
                     <div class="profile-icon">
@@ -96,64 +115,88 @@
 
             </header>
 
+
             <!-- STATISTICS -->
             <section class="stats-grid">
 
-                <div class="stat-card">
+                <article class="stat-card">
+
                     <div class="stat-top">
                         <span>Energy Consumption</span>
+
                         <div class="stat-icon blue">
                             <i class="fa-solid fa-bolt"></i>
                         </div>
                     </div>
 
-                    <h2 id="statUnits">0 <small>kWh</small></h2>
-                    <p>Units consumed this month</p>
-                </div>
+                    <h2 id="statUnits">
+                        0 <small>kWh</small>
+                    </h2>
 
-                <div class="stat-card">
+                    <p>Units consumed</p>
+
+                </article>
+
+
+                <article class="stat-card">
+
                     <div class="stat-top">
                         <span>Estimated Bill</span>
+
                         <div class="stat-icon green">
                             <i class="fa-solid fa-indian-rupee-sign"></i>
                         </div>
                     </div>
 
-                    <h2 id="statBill">₹0</h2>
-                    <p>Estimated payable amount</p>
-                </div>
+                    <h2 id="statBill">₹0.00</h2>
 
-                <div class="stat-card">
+                    <p>Estimated payable amount</p>
+
+                </article>
+
+
+                <article class="stat-card">
+
                     <div class="stat-top">
                         <span>Connection Type</span>
+
                         <div class="stat-icon purple">
                             <i class="fa-solid fa-plug"></i>
                         </div>
                     </div>
 
                     <h2 id="statConnection">Domestic</h2>
-                    <p>Selected connection type</p>
-                </div>
 
-                <div class="stat-card">
+                    <p>Selected connection type</p>
+
+                </article>
+
+
+                <article class="stat-card">
+
                     <div class="stat-top">
                         <span>Average Per Unit</span>
+
                         <div class="stat-icon orange">
                             <i class="fa-solid fa-chart-line"></i>
                         </div>
                     </div>
 
-                    <h2 id="statAverage">₹0</h2>
-                    <p>Average cost per unit</p>
-                </div>
+                    <h2 id="statAverage">₹0.00</h2>
+
+                    <p>Average bill ÷ units</p>
+
+                </article>
 
             </section>
 
-            <!-- MAIN GRID -->
+
+            <!-- CALCULATOR AND RESULT -->
             <section class="content-grid">
 
+
                 <!-- CALCULATOR -->
-                <div class="panel calculator-panel" id="calculator">
+                <section class="panel calculator-panel" id="calculator">
 
                     <div class="panel-heading">
 
@@ -162,43 +205,69 @@
                                 <i class="fa-solid fa-calculator"></i>
                                 Bill Calculator
                             </h2>
-                            <p>Enter your electricity meter information</p>
+
+                            <p>
+                                Enter your electricity meter information
+                            </p>
                         </div>
 
-                        <span class="live-tag">LIVE CALCULATION</span>
+                        <span class="live-tag">ESTIMATE</span>
 
                     </div>
 
-                    <form id="billForm">
 
-                        <!-- ROW 1 -->
+                    <form id="billForm" novalidate>
+
+
+                        <!-- CONSUMER DETAILS -->
                         <div class="form-row">
 
                             <div class="form-group">
-                                <label for="consumerName">Consumer Name</label>
-                                <input type="text" id="consumerName" placeholder="Enter your name">
+                                <label for="consumerName">
+                                    Consumer Name
+                                </label>
+
+                                <input type="text" id="consumerName" maxlength="80" placeholder="Enter your name"
+                                    autocomplete="name">
                             </div>
 
+
                             <div class="form-group">
-                                <label for="consumerId">Consumer ID</label>
-                                <input type="text" id="consumerId" placeholder="Enter your Consumer ID">
+                                <label for="consumerId">
+                                    Consumer ID
+                                </label>
+
+                                <input type="text" id="consumerId" maxlength="40" placeholder="Enter consumer ID">
                             </div>
 
                         </div>
 
-                        <!-- ROW 2 -->
+
+                        <!-- STATE AND CONNECTION -->
                         <div class="form-row">
 
                             <div class="form-group">
-                                <label for="state">State / Region</label>
+                                <label for="state">
+                                    State / Region
+                                </label>
+
                                 <select id="state">
                                     <option value="UP">Uttar Pradesh</option>
-                                    <option value="OTHER">Other / Custom Tariff</option>
+                                    <option value="OTHER">Other region</option>
                                 </select>
+
+                                <small class="field-note">
+                                    Region is recorded only; the sample tariff
+                                    below is used for both options.
+                                </small>
                             </div>
 
+
                             <div class="form-group">
-                                <label for="connection">Connection Type</label>
+                                <label for="connection">
+                                    Connection Type
+                                </label>
+
                                 <select id="connection">
                                     <option value="domestic">Domestic</option>
                                     <option value="commercial">Commercial</option>
@@ -207,47 +276,68 @@
 
                         </div>
 
-                        <!-- ROW 3 -->
+
+                        <!-- LOAD AND MONTH -->
                         <div class="form-row">
 
                             <div class="form-group">
-                                <label for="load">Sanctioned Load (kW)</label>
-                                <input type="number" id="load" value="2" min="0.1" max="1000" step="0.1">
+                                <label for="load">
+                                    Sanctioned Load (kW)
+                                </label>
+
+                                <input type="number" id="load" value="2" min="0.1" max="1000" step="0.1" required>
                             </div>
 
+
                             <div class="form-group">
-                                <label for="billingMonth">Billing Month</label>
+                                <label for="billingMonth">
+                                    Billing Month
+                                </label>
+
                                 <input type="month" id="billingMonth">
                             </div>
 
                         </div>
 
+
+                        <!-- METER READINGS -->
                         <div class="section-divider">
                             <span>Meter Readings</span>
                         </div>
 
-                        <!-- ROW 4 -->
+
                         <div class="form-row">
 
                             <div class="form-group">
-                                <label for="previousReading">Previous Reading (kWh)</label>
-                                <input type="number" id="previousReading" placeholder="Enter previous meter reading"
-                                    min="0" step="0.01" required>
+                                <label for="previousReading">
+                                    Previous Reading (kWh)
+                                </label>
+
+                                <input type="number" id="previousReading" placeholder="e.g. 1250" min="0" step="0.01"
+                                    required>
                             </div>
 
+
                             <div class="form-group">
-                                <label for="currentReading">Current Reading (kWh)</label>
-                                <input type="number" id="currentReading" placeholder="Enter current meter reading"
-                                    min="0" step="0.01" required>
+                                <label for="currentReading">
+                                    Current Reading (kWh)
+                                </label>
+
+                                <input type="number" id="currentReading" placeholder="e.g. 1380" min="0" step="0.01"
+                                    required>
                             </div>
 
                         </div>
 
-                        <!-- ROW 5 -->
+
+                        <!-- METER AND OTHER CHARGES -->
                         <div class="form-row">
 
                             <div class="form-group">
-                                <label for="meterType">Meter Type</label>
+                                <label for="meterType">
+                                    Meter Type
+                                </label>
+
                                 <select id="meterType">
                                     <option value="single">Single Phase</option>
                                     <option value="double">Double Phase</option>
@@ -255,27 +345,40 @@
                                 </select>
                             </div>
 
+
                             <div class="form-group">
-                                <label for="extraCharges">Other Charges (₹)</label>
+                                <label for="extraCharges">
+                                    Other Charges (₹)
+                                </label>
+
                                 <input type="number" id="extraCharges" value="0" min="0" step="0.01">
                             </div>
 
                         </div>
 
-                        <!-- ROW 6 -->
+
+                        <!-- DUTY AND SUBSIDY -->
                         <div class="form-row">
 
                             <div class="form-group">
-                                <label for="duty">Electricity Duty (%)</label>
+                                <label for="duty">
+                                    Electricity Duty (%)
+                                </label>
+
                                 <input type="number" id="duty" value="5" min="0" max="100" step="0.1">
                             </div>
 
+
                             <div class="form-group">
-                                <label for="subsidy">Subsidy / Rebate (₹)</label>
+                                <label for="subsidy">
+                                    Subsidy / Rebate (₹)
+                                </label>
+
                                 <input type="number" id="subsidy" value="0" min="0" step="0.01">
                             </div>
 
                         </div>
+
 
                         <!-- BUTTONS -->
                         <div class="form-actions">
@@ -292,17 +395,22 @@
 
                         </div>
 
+
+                        <p class="form-message" id="formMessage" role="alert" aria-live="polite"></p>
+
                     </form>
 
-                </div>
+                </section>
 
-                <!-- RESULT PANEL -->
-                <div class="panel result-panel" id="result">
+
+                <!-- BILL RESULT -->
+                <section class="panel result-panel" id="result" aria-live="polite">
 
                     <div class="panel-heading">
 
                         <div>
                             <h2>Bill Summary</h2>
+
                             <p>Your estimated electricity charges</p>
                         </div>
 
@@ -310,21 +418,23 @@
 
                     </div>
 
-                    <!-- TOTAL -->
+
+                    <!-- TOTAL AMOUNT -->
                     <div class="bill-display">
 
                         <span>Estimated Total Amount</span>
 
-                        <h1 id="totalAmount">₹0.00</h1>
+                        <h2 id="totalAmount">₹0.00</h2>
 
-                        <div class="bill-status">
+                        <div class="bill-status" id="billStatus">
                             <span class="status-dot"></span>
                             Waiting for calculation
                         </div>
 
                     </div>
 
-                    <!-- INFO -->
+
+                    <!-- CONSUMER INFORMATION -->
                     <div class="bill-info">
 
                         <div>
@@ -349,11 +459,13 @@
 
                     </div>
 
+
+                    <!-- CHARGES -->
                     <div class="section-divider">
                         <span>Charge Breakdown</span>
                     </div>
 
-                    <!-- CHARGES -->
+
                     <div class="charges-list">
 
                         <div>
@@ -388,7 +500,8 @@
 
                     </div>
 
-                    <!-- GRAND TOTAL -->
+
+                    <!-- NET AMOUNT -->
                     <div class="grand-total">
 
                         <span>Net Payable Amount</span>
@@ -397,26 +510,39 @@
 
                     </div>
 
-                    <button class="print-btn" id="printBtn" disabled>
+
+                    <!-- PRINT -->
+                    <button class="print-btn" id="printBtn" type="button" disabled>
                         <i class="fa-solid fa-print"></i>
                         Print Electricity Bill
                     </button>
 
-                </div>
+
+                    <p class="estimate-note">
+                        This is an educational estimate, not an official utility bill.
+                    </p>
+
+                </section>
 
             </section>
 
+
             <!-- FOOTER -->
             <footer>
+
                 <p>© 2026 VoltCalc Electricity Estimator</p>
-                <p>For estimation purposes only. Not an official electricity bill.</p>
+
+                <p>
+                    Sample tariff values are illustrative.
+                    Verify your actual tariff and bill components
+                    with your electricity provider.
+                </p>
+
             </footer>
 
         </main>
 
     </div>
-
-    <script src="Electricity Bill Estimator.js"></script>
 
 </body>
 

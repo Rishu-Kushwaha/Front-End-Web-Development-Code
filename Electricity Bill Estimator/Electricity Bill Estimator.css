@@ -18,10 +18,11 @@
 
 html {
     scroll-behavior: smooth;
+    scroll-padding-top: 18px;
 }
 
 body {
-    font-family: 'Inter', sans-serif;
+    font-family: "Inter", sans-serif;
     background: var(--background);
     color: var(--text);
 }
@@ -32,17 +33,26 @@ select {
     font: inherit;
 }
 
+button:focus-visible,
+a:focus-visible,
+input:focus-visible,
+select:focus-visible {
+    outline: 3px solid rgba(37, 99, 235, .25);
+    outline-offset: 2px;
+}
+
 .app {
     display: flex;
     min-height: 100vh;
 }
+
 
 /* SIDEBAR */
 
 .sidebar {
     width: 220px;
     background: #111c31;
-    color: white;
+    color: #fff;
     padding: 20px 15px;
     display: flex;
     flex-direction: column;
@@ -107,12 +117,12 @@ select {
     gap: 12px;
     font-size: 11px;
     font-weight: 500;
-    transition: 0.2s;
+    transition: .2s;
 }
 
 .nav-link:hover,
 .nav-link.active {
-    color: white;
+    color: #fff;
     background: #263d61;
 }
 
@@ -154,7 +164,8 @@ select {
     text-align: center;
 }
 
-/* MAIN */
+
+/* MAIN HEADER */
 
 .main-content {
     margin-left: 220px;
@@ -180,7 +191,7 @@ select {
 .topbar h1 {
     font-size: 21px;
     font-weight: 800;
-    letter-spacing: -0.6px;
+    letter-spacing: -.6px;
 }
 
 .topbar p {
@@ -197,7 +208,7 @@ select {
 
 .status {
     font-size: 9px;
-    background: white;
+    background: #fff;
     padding: 9px 12px;
     border-radius: 30px;
     box-shadow: var(--shadow);
@@ -224,11 +235,12 @@ select {
     flex-shrink: 0;
 }
 
+
 /* STATISTICS */
 
 .stats-grid {
     display: grid;
-    grid-template-columns: repeat(4, 1fr);
+    grid-template-columns: repeat(4, minmax(0, 1fr));
     gap: 12px;
     margin-bottom: 14px;
 }
@@ -302,12 +314,13 @@ select {
     color: var(--muted);
 }
 
-/* MAIN GRID */
+
+/* PANELS */
 
 .content-grid {
     display: grid;
-    grid-template-columns: 1.1fr 0.9fr;
-    align-items: stretch;
+    grid-template-columns: minmax(0, 1.1fr) minmax(0, .9fr);
+    align-items: start;
     gap: 14px;
 }
 
@@ -359,11 +372,12 @@ select {
     color: var(--primary);
 }
 
+
 /* FORM */
 
 .form-row {
     display: grid;
-    grid-template-columns: 1fr 1fr;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 10px;
     margin-bottom: 10px;
 }
@@ -390,15 +404,23 @@ select {
     outline: none;
     color: #263348;
     font-size: 10px;
-    transition: 0.2s;
+    transition: .2s;
     min-width: 0;
 }
 
 .form-group input:focus,
 .form-group select:focus {
     border-color: var(--primary);
-    background: white;
-    box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.08);
+    background: #fff;
+    box-shadow: 0 0 0 3px rgba(37, 99, 235, .08);
+}
+
+.field-note {
+    display: block;
+    margin-top: 5px;
+    color: var(--muted);
+    font-size: 8px;
+    line-height: 1.4;
 }
 
 .section-divider {
@@ -418,6 +440,9 @@ select {
     background: var(--border);
 }
 
+
+/* BUTTONS */
+
 .form-actions {
     display: flex;
     gap: 9px;
@@ -427,19 +452,19 @@ select {
 .calculate-btn,
 .reset-btn,
 .print-btn {
-    height: 36px;
+    min-height: 38px;
     border: none;
     border-radius: 6px;
     cursor: pointer;
     font-size: 10px;
     font-weight: 700;
-    transition: 0.2s;
+    transition: .2s;
 }
 
 .calculate-btn {
     flex: 1;
     background: var(--primary);
-    color: white;
+    color: #fff;
 }
 
 .calculate-btn:hover {
@@ -457,22 +482,34 @@ select {
     background: #e0e6ef;
 }
 
-/* RESULT PANEL */
+.form-message {
+    min-height: 15px;
+    margin-top: 8px;
+    color: #dc2626;
+    font-size: 9px;
+    line-height: 1.5;
+}
+
+
+/* BILL RESULT */
 
 .bill-display {
     padding: 15px 10px;
     border-radius: 9px;
     text-align: center;
-    background: linear-gradient(135deg, #1d4ed8, #2563eb, #4385f4);
-    color: white;
+    background: linear-gradient(135deg,
+            #1d4ed8,
+            #2563eb,
+            #4385f4);
+    color: #fff;
 }
 
 .bill-display>span {
     font-size: 10px;
-    opacity: 0.85;
+    opacity: .85;
 }
 
-.bill-display h1 {
+.bill-display h2 {
     font-size: clamp(24px, 2.5vw, 30px);
     margin: 8px 0;
     font-weight: 800;
@@ -483,7 +520,7 @@ select {
     display: inline-block;
     padding: 6px 9px;
     border-radius: 30px;
-    background: rgba(255, 255, 255, 0.15);
+    background: rgba(255, 255, 255, .15);
     font-size: 8px;
 }
 
@@ -491,9 +528,12 @@ select {
     background: #86efac;
 }
 
+
+/* BILL INFORMATION */
+
 .bill-info {
     display: grid;
-    grid-template-columns: 1fr 1fr;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 12px 8px;
     padding: 13px 0 2px;
 }
@@ -517,6 +557,9 @@ select {
     font-size: 10px;
     overflow-wrap: anywhere;
 }
+
+
+/* CHARGES */
 
 .charges-list {
     display: grid;
@@ -564,10 +607,13 @@ select {
     overflow-wrap: anywhere;
 }
 
+
+/* PRINT BUTTON */
+
 .print-btn {
     width: 100%;
     background: #172d4d;
-    color: white;
+    color: #fff;
     margin-top: 13px;
 }
 
@@ -576,9 +622,18 @@ select {
 }
 
 .print-btn:disabled {
-    opacity: 0.5;
+    opacity: .5;
     cursor: not-allowed;
 }
+
+.estimate-note {
+    margin-top: 9px;
+    color: var(--muted);
+    font-size: 8px;
+    line-height: 1.5;
+    text-align: center;
+}
+
 
 /* FOOTER */
 
@@ -589,6 +644,7 @@ footer {
     font-size: 8px;
     line-height: 1.7;
 }
+
 
 /* TABLET */
 
@@ -605,7 +661,7 @@ footer {
     }
 
     .stats-grid {
-        grid-template-columns: repeat(2, 1fr);
+        grid-template-columns: repeat(2, minmax(0, 1fr));
     }
 
     .content-grid {
@@ -613,6 +669,7 @@ footer {
     }
 
 }
+
 
 /* MOBILE */
 
@@ -639,6 +696,7 @@ footer {
         display: flex;
         gap: 5px;
         overflow-x: auto;
+        padding-bottom: 2px;
     }
 
     .nav-link {
@@ -722,7 +780,8 @@ footer {
 
 }
 
-/* VERY SMALL MOBILE */
+
+/* SMALL MOBILE */
 
 @media (max-width: 370px) {
 
@@ -731,12 +790,13 @@ footer {
     }
 
     .stats-grid {
-        grid-template-columns: 1fr 1fr;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
     }
 
 }
 
-/* SHORT DESKTOP SCREEN */
+
+/* SHORT DESKTOP */
 
 @media (min-width: 1151px) and (max-height: 850px) {
 
@@ -810,12 +870,17 @@ footer {
 
 }
 
+
 /* PRINT */
 
 @media print {
 
+    @page {
+        margin: 15mm;
+    }
+
     body {
-        background: white;
+        background: #fff;
     }
 
     .sidebar,
@@ -842,7 +907,7 @@ footer {
         border: 1px solid #ccc;
         width: 100%;
         max-width: 650px;
-        margin: 30px auto;
+        margin: 0 auto;
         break-inside: avoid;
     }
 

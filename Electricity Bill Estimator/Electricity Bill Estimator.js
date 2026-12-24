@@ -1,5 +1,8 @@
-const TARIFFS = {
+"use strict";
 
+/* TARIFF CONFIGURATION */
+
+const TARIFFS = {
     domestic: {
         slabs: [
             { limit: 100, rate: 3.00 },
@@ -7,7 +10,6 @@ const TARIFFS = {
             { limit: 300, rate: 5.00 },
             { limit: Infinity, rate: 6.50 }
         ],
-
         fixedPerKW: 50
     },
 
@@ -18,94 +20,76 @@ const TARIFFS = {
             { limit: 500, rate: 8.00 },
             { limit: Infinity, rate: 9.00 }
         ],
-
         fixedPerKW: 100
     }
-
 };
 
-// ELEMENT SELECTOR
-const $ = id => document.getElementById(id);
+/* SAMPLE METER CHARGES */
 
-// FORM
+const METER_CHARGES = {
+    single: 10,
+    double: 30,
+    three: 30
+};
+
+/* ELEMENTS */
+
+const $ = (id) => document.getElementById(id);
 const form = $("billForm");
 
-// LAST CALCULATION
 let lastCalculation = null;
 
-
-// ==========================================
-// CURRENCY FORMATTER
-// ==========================================
+/* MONEY FORMAT */
 
 function money(amount) {
-
     return new Intl.NumberFormat("en-IN", {
         style: "currency",
         currency: "INR",
         minimumFractionDigits: 2,
         maximumFractionDigits: 2
     }).format(amount);
-
 }
 
-
-// ==========================================
-// NUMBER FORMATTER
-// ==========================================
+/* NUMBER FORMAT */
 
 function formatNumber(value) {
-
     return Number(value).toLocaleString("en-IN", {
         maximumFractionDigits: 2
     });
-
 }
 
-
-// ==========================================
-// INITIALIZE BILLING MONTH
-// ==========================================
+/* INITIALIZE BILLING MONTH */
 
 function initializeMonth() {
-
     const today = new Date();
-
-    const year = today.getFullYear();
 
     const month = String(
         today.getMonth() + 1
     ).padStart(2, "0");
 
-    $("billingMonth").value = `${year}-${month}`;
-
+    $("billingMonth").value =
+        `${today.getFullYear()}-${month}`;
 }
 
-
-// ==========================================
-// PROGRESSIVE SLAB CALCULATION
-// ==========================================
+/* ENERGY SLAB CALCULATION */
 
 function calculateEnergyCharges(units, slabs) {
-
     let remainingUnits = units;
-
     let previousLimit = 0;
-
     let total = 0;
 
     const breakdown = [];
 
     for (const slab of slabs) {
-
         if (remainingUnits <= 0) break;
 
-        const slabCapacity =
-            slab.limit - previousLimit;
+        const capacity = slab.limit === Infinity
+            ? remainingUnits
+            : slab.limit - previousLimit;
 
         const consumed = Math.min(
             remainingUnits,
-            slabCapacity
+            capacity
         );
 
         const charge = consumed * slab.rate;
@@ -113,309 +97,177 @@ function calculateEnergyCharges(units, slabs) {
         total += charge;
 
         breakdown.push({
-
             units: consumed,
-
             rate: slab.rate,
-
             amount: charge
-
         });
 
         remainingUnits -= consumed;
-
         previousLimit = slab.limit;
-
     }
 
     return {
-
         total,
-
         breakdown
-
     };
-
 }
 
-
-// ==========================================
-// UPDATE CONNECTION TYPE
-// ==========================================
+/* UPDATE CONNECTION */
 
 function updateConnection() {
-
     const connection = $("connection").value;
 
     $("statConnection").textContent =
         connection === "domestic"
             ? "Domestic"
             : "Commercial";
-
 }
 
+/* SHOW MESSAGE */
 
-// ==========================================
-// VALIDATE INPUTS
-// ==========================================
+function showMessage(message = "") {
+    $("formMessage").textContent = message;
+}
 
-function validateInputs() {
+/* READ NUMBER */
 
-    const previous = Number(
-        $("previousReading").value
-    );
+function readNumber(id, label) {
+    const raw = $(id).value.trim();
 
-    const current = Number(
-        $("currentReading").value
-    );
-
-    const load = Number(
-        $("load").value
-    );
-
-    const extra = Number(
-        $("extraCharges").value
-    );
-
-    const duty = Number(
-        $("duty").value
-    );
-
-    const subsidy = Number(
-        $("subsidy").value
-    );
-
-    if (
-        $("previousReading").value === "" ||
-        $("currentReading").value === "" ||
-        $("load").value === ""
-    ) {
-
-        alert("Please enter all required meter readings and load.");
-
-        return false;
-
+    if (raw === "") {
+        throw new Error(`${label} is required.`);
     }
 
-    const values = [
-        previous,
-        current,
+    const value = Number(raw);
+
+    if (!Number.isFinite(value)) {
+        throw new Error(
+            `${label} must be a valid number.`
+        );
+    }
+
+    return value;
+}
+
+/* VALIDATE INPUTS */
+
+function validateAndReadInputs() {
+
+    const previousReading = readNumber(
+        "previousReading",
+        "Previous reading"
+    );
+
+    const currentReading = readNumber(
+        "currentReading",
+        "Current reading"
+    );
+
+    const load = readNumber(
+        "load",
+        "Sanctioned load"
+    );
+
+    const extraCharges =
+        $("extraCharges").value.trim() === ""
+            ? 0
+            : readNumber("extraCharges", "Other charges");
+
+    const dutyRate =
+        $("duty").value.trim() === ""
+            ? 0
+            : readNumber("duty", "Electricity duty");
+
+    const subsidy =
+        $("subsidy").value.trim() === ""
+            ? 0
+            : readNumber("subsidy", "Subsidy");
+
+    if (previousReading < 0 || currentReading < 0) {
+        throw new Error(
+            "Meter readings cannot be negative."
+        );
+    }
+
+    if (currentReading < previousReading) {
+        throw new Error(
+            "Current reading cannot be less than previous reading."
+        );
+    }
+
+    if (load <= 0 || load > 1000) {
+        throw new Error(
+            "Sanctioned load must be greater than 0 and no more than 1000 kW."
+        );
+    }
+
+    if (extraCharges < 0 || subsidy < 0) {
+        throw new Error(
+            "Other charges and subsidy cannot be negative."
+        );
+    }
+
+    if (dutyRate < 0 || dutyRate > 100) {
+        throw new Error(
+            "Electricity duty must be between 0% and 100%."
+        );
+    }
+
+    return {
+        previousReading,
+        currentReading,
         load,
-        extra,
-        duty,
-        subsidy
-    ];
-
-    if (!values.every(Number.isFinite)) {
-
-        alert("Please enter valid numerical values.");
-
-        return false;
-
-    }
-
-    if (
-        previous < 0 ||
-        current < previous
-    ) {
-
-        alert("Current reading cannot be less than previous reading.");
-
-        return false;
-
-    }
-
-    if (
-        load <= 0 ||
-        load > 1000 ||
-        extra < 0 ||
-        duty < 0 ||
-        duty > 100 ||
-        subsidy < 0
-    ) {
-
-        alert("Please check your entered values.");
-
-        return false;
-
-    }
-
-    return true;
-
+        extraCharges,
+        dutyRate,
+        subsidy,
+        connection: $("connection").value,
+        meterType: $("meterType").value
+    };
 }
 
+/* BILLING MONTH FORMAT */
 
-// ==========================================
-// CALCULATE BILL
-// ==========================================
+function formatBillingMonth(value) {
+    if (!value) return "Not selected";
 
-function calculateBill(event) {
+    const [year, month] = value.split("-").map(Number);
 
-    event.preventDefault();
+    return new Date(
+        year,
+        month - 1,
+        1
+    ).toLocaleDateString("en-IN", {
+        month: "long",
+        year: "numeric"
+    });
+}
 
-    if (!validateInputs()) return;
+/* RENDER BILL */
 
+function renderBill(result) {
 
-    // GET INPUT VALUES
-
-    const previousReading = Number(
-        $("previousReading").value
-    );
-
-    const currentReading = Number(
-        $("currentReading").value
-    );
-
-    const load = Number(
-        $("load").value
-    );
-
-    const extraCharges = Number(
-        $("extraCharges").value
-    );
-
-    const dutyRate = Number(
-        $("duty").value
-    );
-
-    const subsidy = Number(
-        $("subsidy").value
-    );
-
-    const connection = $("connection").value;
-
-    const meterType = $("meterType").value;
-
-
-    // CONSUMPTION
-
-    const units = currentReading - previousReading;
-
-
-    // SELECT TARIFF
-
-    const tariff = TARIFFS[connection];
-
-
-    // ENERGY CHARGES
-
-    const energyResult = calculateEnergyCharges(
-        units,
-        tariff.slabs
-    );
-
-    const energyCharges = energyResult.total;
-
-
-    // FIXED CHARGES
-
-    const fixedCharges =
-        load * tariff.fixedPerKW;
-
-
-    // METER CHARGES
-
-    const meterCharges =
-        meterType === "single" ? 10 : 30;
-
-
-    // ELECTRICITY DUTY
-
-    const dutyBase =
-        energyCharges + fixedCharges;
-
-    const dutyCharges =
-        dutyBase * (dutyRate / 100);
-
-
-    // OTHER CHARGES
-
-    const other = extraCharges;
-
-
-    // GROSS BILL
-
-    const grossBill =
-        energyCharges +
-        fixedCharges +
-        meterCharges +
-        dutyCharges +
-        other;
-
-
-    // SUBSIDY
-
-    const appliedSubsidy = Math.min(
-        subsidy,
-        grossBill
-    );
-
-
-    // FINAL BILL
-
-    const totalBill = Math.max(
-        0,
-        grossBill - appliedSubsidy
-    );
-
-
-    // AVERAGE COST
-
-    const averageCost =
-        units > 0 ? totalBill / units : 0;
-
-
-    // SAVE CALCULATION
-
-    lastCalculation = {
-
-        units,
-
-        energyCharges,
-
-        fixedCharges,
-
-        meterCharges,
-
-        dutyCharges,
-
-        other,
-
-        appliedSubsidy,
-
-        totalBill,
-
-        averageCost,
-
-        energyBreakdown: energyResult.breakdown
-
-    };
-
-
-    // UPDATE STATISTICS
+    /* DASHBOARD STATS */
 
     $("statUnits").innerHTML =
-        `${formatNumber(units)} <small>kWh</small>`;
+        `${formatNumber(result.units)} <small>kWh</small>`;
 
     $("statBill").textContent =
-        money(totalBill);
+        money(result.totalBill);
 
     $("statConnection").textContent =
-        connection === "domestic"
+        result.connection === "domestic"
             ? "Domestic"
             : "Commercial";
 
     $("statAverage").textContent =
-        money(averageCost);
+        money(result.averageCost);
 
-
-    // UPDATE TOTAL AMOUNT
+    /* TOTAL AMOUNT */
 
     $("totalAmount").textContent =
-        money(totalBill);
+        money(result.totalBill);
 
-
-    // CONSUMER DETAILS
+    /* CONSUMER DETAILS */
 
     $("resultName").textContent =
         $("consumerName").value.trim() || "Not provided";
@@ -423,223 +275,316 @@ function calculateBill(event) {
     $("resultId").textContent =
         $("consumerId").value.trim() || "Not provided";
 
-
-    // BILLING MONTH
-
-    const monthValue = $("billingMonth").value;
-
-    if (monthValue) {
-
-        const [year, month] = monthValue.split("-");
-
-        $("resultMonth").textContent =
-            new Date(
-                Number(year),
-                Number(month) - 1
-            ).toLocaleDateString("en-IN", {
-
-                month: "long",
-
-                year: "numeric"
-
-            });
-
-    } else {
-
-        $("resultMonth").textContent = "Not selected";
-
-    }
-
-
-    // UNITS
+    $("resultMonth").textContent =
+        formatBillingMonth($("billingMonth").value);
 
     $("resultUnits").textContent =
-        `${formatNumber(units)} kWh`;
+        `${formatNumber(result.units)} kWh`;
 
-
-    // CHARGE BREAKDOWN
+    /* CHARGE BREAKDOWN */
 
     $("energyCharge").textContent =
-        money(energyCharges);
+        money(result.energyCharges);
 
     $("fixedCharge").textContent =
-        money(fixedCharges);
+        money(result.fixedCharges);
 
     $("meterCharge").textContent =
-        money(meterCharges);
+        money(result.meterCharges);
 
     $("dutyCharge").textContent =
-        money(dutyCharges);
+        money(result.dutyCharges);
 
     $("otherCharge").textContent =
-        money(other);
+        money(result.otherCharges);
 
     $("subsidyAmount").textContent =
-        "-" + money(appliedSubsidy);
-
-
-    // NET AMOUNT
+        `-${money(result.appliedSubsidy)}`;
 
     $("netAmount").textContent =
-        money(totalBill);
+        money(result.totalBill);
 
+    /* STATUS */
 
-    // UPDATE STATUS
-
-    document.querySelector(".bill-status").innerHTML =
-
-        `<span class="status-dot"></span>
-         Calculation completed`;
-
-
-    // ENABLE PRINT
+    $("billStatus").innerHTML =
+        '<span class="status-dot"></span>Live calculation updated';
 
     $("printBtn").disabled = false;
-
-
-    // SCROLL TO RESULT ON SMALL SCREENS
-
-    if (window.innerWidth <= 650) {
-
-        $("result").scrollIntoView({
-
-            behavior: "smooth",
-
-            block: "start"
-
-        });
-
-    }
-
 }
 
+/* MAIN CALCULATION */
 
-// ==========================================
-// FORM SUBMISSION
-// ==========================================
+function calculateBill(event) {
 
-form.addEventListener(
-    "submit",
-    calculateBill
-);
+    if (event) {
+        event.preventDefault();
+    }
 
+    showMessage("");
 
-// ==========================================
-// CONNECTION CHANGE
-// ==========================================
+    try {
 
-$("connection").addEventListener(
-    "change",
-    updateConnection
-);
+        const input = validateAndReadInputs();
 
+        const units =
+            input.currentReading - input.previousReading;
 
-// ==========================================
-// RESET CALCULATOR
-// ==========================================
+        const tariff = TARIFFS[input.connection];
 
-$("resetBtn").addEventListener("click", () => {
+        if (!tariff) {
+            throw new Error(
+                "Please select a valid connection type."
+            );
+        }
 
-    lastCalculation = null;
+        /* ENERGY CHARGES */
 
-    setTimeout(() => {
+        const energyResult = calculateEnergyCharges(
+            units,
+            tariff.slabs
+        );
 
-        // RESET STATISTICS
+        const energyCharges = energyResult.total;
 
-        $("statUnits").innerHTML =
-            '0 <small>kWh</small>';
+        /* FIXED CHARGES */
 
-        $("statBill").textContent = "₹0";
+        const fixedCharges =
+            input.load * tariff.fixedPerKW;
 
-        $("statConnection").textContent = "Domestic";
+        /* METER CHARGES */
 
-        $("statAverage").textContent = "₹0";
+        const meterCharges =
+            METER_CHARGES[input.meterType];
 
+        if (!Number.isFinite(meterCharges)) {
+            throw new Error(
+                "Please select a valid meter type."
+            );
+        }
 
-        // RESET RESULT
+        /* ELECTRICITY DUTY */
 
-        $("totalAmount").textContent = "₹0.00";
+        const dutyCharges =
+            (energyCharges + fixedCharges) *
+            (input.dutyRate / 100);
 
-        $("resultName").textContent = "Not provided";
+        /* GROSS BILL */
 
-        $("resultId").textContent = "Not provided";
+        const grossBill =
+            energyCharges +
+            fixedCharges +
+            meterCharges +
+            dutyCharges +
+            input.extraCharges;
 
-        $("resultMonth").textContent = "Not selected";
+        /* SUBSIDY */
 
-        $("resultUnits").textContent = "0 kWh";
+        const appliedSubsidy = Math.min(
+            input.subsidy,
+            grossBill
+        );
 
+        /* FINAL BILL */
 
-        // RESET CHARGES
+        const totalBill = Math.max(
+            0,
+            grossBill - appliedSubsidy
+        );
 
-        const chargeIds = [
+        /* AVERAGE COST */
 
-            "energyCharge",
+        const averageCost = units > 0
+            ? totalBill / units
+            : 0;
 
-            "fixedCharge",
+        /* SAVE CALCULATION */
 
-            "meterCharge",
+        lastCalculation = {
+            units,
+            connection: input.connection,
+            energyCharges,
+            fixedCharges,
+            meterCharges,
+            dutyCharges,
+            otherCharges: input.extraCharges,
+            appliedSubsidy,
+            grossBill,
+            totalBill,
+            averageCost,
+            energyBreakdown: energyResult.breakdown
+        };
 
-            "dutyCharge",
+        /* UPDATE EVERYTHING */
 
-            "otherCharge",
+        renderBill(lastCalculation);
 
-            "netAmount"
+    } catch (error) {
 
-        ];
+        lastCalculation = null;
 
-        chargeIds.forEach(id => {
+        showMessage(error.message);
 
-            $(id).textContent = "₹0.00";
+        $("billStatus").innerHTML =
+            '<span class="status-dot"></span>Check your inputs';
 
-        });
+        $("printBtn").disabled = true;
+    }
+}
 
-        $("subsidyAmount").textContent = "-₹0.00";
+/* LIVE CALCULATION */
 
+function liveCalculate() {
 
-        // RESET STATUS
+    showMessage("");
 
-        document.querySelector(".bill-status").innerHTML =
+    updateConnection();
 
-            `<span class="status-dot"></span>
-             Waiting for calculation`;
+    const previous = $("previousReading").value.trim();
+    const current = $("currentReading").value.trim();
+    const load = $("load").value.trim();
 
+    /*
+       Wait until all required fields have values.
+       This prevents incomplete form errors while typing.
+    */
 
-        // DISABLE PRINT
+    if (
+        previous === "" ||
+        current === "" ||
+        load === ""
+    ) {
+        lastCalculation = null;
+
+        $("billStatus").innerHTML =
+            '<span class="status-dot"></span>Enter meter readings';
 
         $("printBtn").disabled = true;
 
+        return;
+    }
 
-        // RESTORE DEFAULT MONTH
+    /*
+       Recalculate automatically.
+       No Calculate button click required.
+    */
 
-        initializeMonth();
+    calculateBill();
+}
 
+/* RESET CALCULATOR */
+
+function resetCalculator() {
+
+    lastCalculation = null;
+
+    showMessage("");
+
+    $("statUnits").innerHTML =
+        '0 <small>kWh</small>';
+
+    $("statBill").textContent = "₹0.00";
+
+    $("statConnection").textContent = "Domestic";
+
+    $("statAverage").textContent = "₹0.00";
+
+    $("totalAmount").textContent = "₹0.00";
+
+    $("resultName").textContent = "Not provided";
+
+    $("resultId").textContent = "Not provided";
+
+    $("resultMonth").textContent = "Not selected";
+
+    $("resultUnits").textContent = "0 kWh";
+
+    [
+        "energyCharge",
+        "fixedCharge",
+        "meterCharge",
+        "dutyCharge",
+        "otherCharge",
+        "netAmount"
+    ].forEach((id) => {
+        $(id).textContent = "₹0.00";
+    });
+
+    $("subsidyAmount").textContent = "-₹0.00";
+
+    $("billStatus").innerHTML =
+        '<span class="status-dot"></span>Waiting for calculation';
+
+    $("printBtn").disabled = true;
+
+    initializeMonth();
+
+    updateConnection();
+}
+
+/* LIVE INPUT LISTENERS */
+
+const liveFields = [
+    "consumerName",
+    "consumerId",
+    "state",
+    "connection",
+    "load",
+    "billingMonth",
+    "previousReading",
+    "currentReading",
+    "meterType",
+    "extraCharges",
+    "duty",
+    "subsidy"
+];
+
+liveFields.forEach((id) => {
+
+    const field = $(id);
+
+    if (!field) return;
+
+    field.addEventListener("input", liveCalculate);
+
+    field.addEventListener("change", liveCalculate);
+});
+
+/* FORM SUBMIT */
+
+form.addEventListener("submit", calculateBill);
+
+/* CONNECTION CHANGE */
+
+$("connection").addEventListener(
+    "change",
+    liveCalculate
+);
+
+/* FORM RESET */
+
+form.addEventListener("reset", () => {
+
+    window.setTimeout(() => {
+        resetCalculator();
     }, 0);
 
 });
 
-
-// ==========================================
-// PRINT BILL
-// ==========================================
+/* PRINT BILL */
 
 $("printBtn").addEventListener("click", () => {
 
     if (!lastCalculation) {
-
-        alert("Please calculate your bill first.");
-
+        showMessage(
+            "Enter valid details before printing."
+        );
         return;
-
     }
 
     window.print();
-
 });
 
-
-// ==========================================
-// INITIAL SETUP
-// ==========================================
+/* INITIAL SETUP */
 
 initializeMonth();
 

@@ -27,11 +27,16 @@
 * **Age Calculator**
 * **BMI Calculator**
 * **Calender**
+* **Certificate Generator**
+* **Disturbance Creator**
 * **Drag and Drop**
+* **Drum Kit**
+* **Expense Tracker**
 * **Games**
 * **Hacking Simulator**
 * **Image Brightness Adjuster**
 * **Modern and Advanced Stopwatch**
+* **Octopad**
 * **Online Gift Store**
 * **Password Generator**
 * **Password Tester**

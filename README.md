@@ -31,6 +31,7 @@
 * **Disturbance Creator**
 * **Drag and Drop**
 * **Drum Kit**
+* **Electricity Bill Estimator**
 * **Expense Tracker**
 * **Games**
 * **Hacking Simulator**

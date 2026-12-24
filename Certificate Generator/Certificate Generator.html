@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Certificate Generator</title>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Playfair+Display:wght@700&family=Cinzel:wght@700&family=Poppins:wght@400;600&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="Certificate Generator.css">
+</head>
+
+<body>
+    <header>
+        <h1>Certificate Generator</h1>
+        <div class="actions">
+            <button id="png">Download PNG</button>
+            <button id="pdf">Download PDF</button>
+            <button id="print" class="alt">Print</button>
+            <button id="reset" class="alt">Reset</button>
+        </div>
+    </header>
+
+    <main>
+        <aside>
+            <details open>
+                <summary>Design</summary>
+                <label>Template
+                    <select id="template">
+                        <option value="classic">Classic</option>
+                        <option value="modern">Modern</option>
+                        <option value="royal">Royal dark</option>
+                        <option value="minimal">Minimal</option>
+                    </select>
+                </label>
+                <label>Accent color <input type="color" id="accent" value="#b08a2e"></label>
+                <label>Font Name
+                    <select id="font">
+                        <option>Great Vibes</option>
+                        <option>Playfair Display</option>
+                        <option>Cinzel</option>
+                        <option>Poppins</option>
+                    </select>
+                </label>
+                <label class="row"><input type="checkbox" id="seal" checked> Show seal</label>
+                <label>Background image <input type="file" id="bg" accept="image/*"></label>
+            </details>
+
+            <details open>
+                <summary>Text</summary>
+                <label>Organization <input id="org" placeholder="Enter Your Institute Name"></label>
+                <label>Title <input id="title" placeholder="Certificate of Achievement"></label>
+                <label>Recipient name <input id="name" placeholder="Enter Recipient Name"></label>
+                <label>Description <textarea id="desc"
+                        rows="3">Has successfully completed the (Enter Course Name) course with outstanding performance.</textarea></label>
+                <label>Date <input type="date" id="date"></label>
+                <label>Certificate ID <input id="certId" placeholder="Enter Certificate ID"></label>
+                <label>Signer name <input id="signer" placeholder="Enter Signer Name"></label>
+            </details>
+
+            <details>
+                <summary>Logo and signature</summary>
+                <label>Logo <input type="file" id="logo" accept="image/*"></label>
+                <label>Signature image <input type="file" id="sign" accept="image/*"></label>
+                <label>Or draw your signature</label>
+                <canvas id="pad" width="400" height="140"></canvas>
+                <button id="clearSign" class="alt">Clear signature</button>
+            </details>
+
+            <details>
+                <summary>Bulk certificates</summary>
+                <label>Names, one per line <textarea id="names" rows="5"
+                        placeholder="Priya Singh&#10;Aman Verma"></textarea></label>
+                <label>Or load CSV / TXT (first column) <input type="file" id="csv" accept=".csv,.txt"></label>
+                <button id="bulk">Download all as PDF</button>
+            </details>
+        </aside>
+
+        <section>
+            <canvas id="cert" width="1600" height="1130" aria-label="Certificate preview"></canvas>
+            <p id="status" role="status"></p>
+        </section>
+    </main>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+    <script src="Certificate Generator.js"></script>
+</body>
+
+</html>

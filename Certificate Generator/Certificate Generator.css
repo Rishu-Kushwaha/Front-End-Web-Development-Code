@@ -1,0 +1,168 @@
+* {
+    box-sizing: border-box;
+    margin: 0;
+}
+
+body {
+    font-family: Poppins, sans-serif;
+    background: #e9edf2;
+    color: #1c2a3a;
+}
+
+header {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    justify-content: space-between;
+    align-items: center;
+    padding: 14px 24px;
+    background: #14304d;
+    color: #fff;
+}
+
+h1 {
+    font: 700 1.5rem "Playfair Display", serif;
+}
+
+.actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+button {
+    font: 600 .85rem Poppins, sans-serif;
+    padding: 9px 14px;
+    cursor: pointer;
+    border: 1px solid #b08a2e;
+    border-radius: 6px;
+    background: #b08a2e;
+    color: #fff;
+}
+
+button.alt {
+    background: #fff;
+    color: #14304d;
+}
+
+button:hover {
+    filter: brightness(1.1);
+}
+
+main {
+    display: grid;
+    grid-template-columns: 320px 1fr;
+    gap: 20px;
+    padding: 20px;
+}
+
+aside {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+details {
+    background: #fff;
+    border-radius: 8px;
+    padding: 12px 14px;
+}
+
+summary {
+    font-weight: 600;
+    cursor: pointer;
+}
+
+label {
+    display: block;
+    margin-top: 10px;
+    font-size: .8rem;
+}
+
+label.row {
+    display: flex;
+    gap: 8px;
+}
+
+input:not([type=checkbox]),
+select,
+textarea {
+    display: block;
+    width: 100%;
+    margin-top: 4px;
+    padding: 7px;
+    font: inherit;
+    border: 1px solid #c5cdd8;
+    border-radius: 6px;
+}
+
+input[type=color] {
+    height: 38px;
+    padding: 2px;
+}
+
+details button {
+    margin-top: 10px;
+    width: 100%;
+}
+
+#pad {
+    width: 100%;
+    border: 1px dashed #8894a5;
+    border-radius: 6px;
+    touch-action: none;
+    cursor: crosshair;
+}
+
+section {
+    position: sticky;
+    top: 20px;
+    align-self: start;
+}
+
+#cert {
+    width: 100%;
+    height: auto;
+    box-shadow: 0 12px 32px #14304d33;
+}
+
+#status {
+    margin-top: 10px;
+    font-size: .85rem;
+}
+
+@media (max-width: 800px) {
+    main {
+        grid-template-columns: 1fr;
+        padding: 12px;
+    }
+
+    section {
+        order: -1;
+        position: static;
+    }
+}
+
+@media print {
+    @page {
+        size: landscape;
+        margin: 0;
+    }
+
+    header,
+    aside,
+    #status {
+        display: none;
+    }
+
+    main {
+        display: block;
+        padding: 0;
+    }
+
+    #cert {
+        box-shadow: none;
+        max-height: 100vh;
+        object-fit: contain;
+    }
+}

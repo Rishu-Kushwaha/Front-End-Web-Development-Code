@@ -182,12 +182,6 @@ select:focus-visible {
     margin-bottom: 14px;
 }
 
-.breadcrumb {
-    color: var(--muted);
-    font-size: 9px;
-    margin-bottom: 5px;
-}
-
 .topbar h1 {
     font-size: 21px;
     font-weight: 800;
@@ -413,14 +407,6 @@ select:focus-visible {
     border-color: var(--primary);
     background: #fff;
     box-shadow: 0 0 0 3px rgba(37, 99, 235, .08);
-}
-
-.field-note {
-    display: block;
-    margin-top: 5px;
-    color: var(--muted);
-    font-size: 8px;
-    line-height: 1.4;
 }
 
 .section-divider {

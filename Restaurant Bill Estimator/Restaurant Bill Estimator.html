@@ -1,0 +1,310 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Restaurant Bill Estimator</title>
+    <link rel="stylesheet" href="Restaurant Bill Estimator.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&display=swap"
+        rel="stylesheet">
+</head>
+
+<body>
+
+    <div class="app">
+
+        <aside class="sidebar">
+            <div class="brand">
+                <div class="brand-icon">R</div>
+                <div>
+                    <h2>RestroPro</h2>
+                    <span>Restaurant Manager</span>
+                </div>
+            </div>
+
+            <div class="nav-label">WORKSPACE</div>
+            <button class="nav-item active" data-target="dashboard">▦ Dashboard</button>
+            <button class="nav-item" data-target="menuSection">☷ Menu Management</button>
+            <button class="nav-item" data-target="billingSection">▤ Billing & Orders</button>
+
+            <div class="sidebar-bottom">
+                <div class="status-dot"></div>
+                <div>
+                    <strong>System Online</strong>
+                    <small>Local storage enabled</small>
+                </div>
+            </div>
+        </aside>
+
+        <main class="main">
+
+            <header class="topbar">
+                <div>
+                    <h1>Restaurant Dashboard</h1>
+                    <p>Manage your menu and calculate customer bills.</p>
+                </div>
+                <div class="top-right">
+                    <div class="date" id="todayDate"></div>
+                    <div class="avatar">O</div>
+                </div>
+            </header>
+
+            <section id="dashboard">
+
+                <div class="welcome">
+                    <div>
+                        <span class="eyebrow">RESTAURANT OVERVIEW</span>
+                        <h2>Manage your restaurant easily.</h2>
+                        <p>Add your own food items, set prices and generate bills instantly.</p>
+                    </div>
+                    <button class="primary-btn" id="addItemShortcut">+ Add Menu Item</button>
+                </div>
+
+                <div class="stats">
+                    <div class="stat-card">
+                        <div class="stat-top">
+                            <span>Total Menu Items</span>
+                            <span class="stat-icon purple">☷</span>
+                        </div>
+                        <h2 id="totalItems">0</h2>
+                        <small>Items added by you</small>
+                    </div>
+
+                    <div class="stat-card">
+                        <div class="stat-top">
+                            <span>Available Items</span>
+                            <span class="stat-icon green">✓</span>
+                        </div>
+                        <h2 id="availableItems">0</h2>
+                        <small>Currently available</small>
+                    </div>
+
+                    <div class="stat-card">
+                        <div class="stat-top">
+                            <span>Current Order</span>
+                            <span class="stat-icon orange">▤</span>
+                        </div>
+                        <h2 id="orderCount">0</h2>
+                        <small>Different products</small>
+                    </div>
+
+                    <div class="stat-card">
+                        <div class="stat-top">
+                            <span>Current Bill</span>
+                            <span class="stat-icon blue">₹</span>
+                        </div>
+                        <h2 id="dashboardTotal">₹0</h2>
+                        <small>Live bill amount</small>
+                    </div>
+                </div>
+
+            </section>
+
+            <section class="section" id="menuSection">
+
+                <div class="section-heading">
+                    <div>
+                        <span class="eyebrow">YOUR RESTAURANT</span>
+                        <h2>Menu Management</h2>
+                        <p>Add and manage your restaurant's food items.</p>
+                    </div>
+                    <button class="primary-btn" id="addItemBtn">+ Add New Item</button>
+                </div>
+
+                <div class="menu-layout">
+
+                    <div class="menu-main">
+
+                        <div class="toolbar">
+                            <input type="search" id="menuSearch" placeholder="Search your menu...">
+                            <select id="categoryFilter">
+                                <option value="all">All Categories</option>
+                            </select>
+                        </div>
+
+                        <div class="menu-grid" id="menuGrid"></div>
+
+                    </div>
+
+                    <aside class="form-card" id="itemFormCard">
+                        <div class="form-heading">
+                            <div>
+                                <h3 id="formTitle">Add Menu Item</h3>
+                                <p>Enter food item details.</p>
+                            </div>
+                            <span class="form-icon">＋</span>
+                        </div>
+
+                        <form id="menuForm">
+
+                            <label for="itemName">Food Item Name</label>
+                            <input type="text" id="itemName" placeholder="e.g. Paneer Tikka" required maxlength="50">
+
+                            <label for="itemCategory">Category</label>
+                            <input type="text" id="itemCategory" placeholder="e.g. Starter, Main Course" required
+                                maxlength="30">
+
+                            <label for="itemPrice">Selling Price (₹)</label>
+                            <input type="number" id="itemPrice" placeholder="Enter price" min="0.01" max="1000000"
+                                step="0.01" required>
+
+                            <label for="itemEmoji">Item Icon / Emoji</label>
+                            <input type="text" id="itemEmoji" placeholder="🍽️" maxlength="8">
+
+                            <button type="submit" class="primary-btn full-btn" id="saveItemBtn">Save Menu Item</button>
+                            <button type="button" class="cancel-btn hidden" id="cancelEdit">Cancel Editing</button>
+                        </form>
+
+                        <div class="form-note">
+                            <span>ⓘ</span>
+                            Your menu is saved in this browser automatically.
+                        </div>
+                    </aside>
+
+                </div>
+            </section>
+
+            <section class="section billing-section" id="billingSection">
+
+                <div class="section-heading">
+                    <div>
+                        <span class="eyebrow">CHECKOUT</span>
+                        <h2>Billing & Orders</h2>
+                        <p>Select your menu items and generate a customer bill.</p>
+                    </div>
+                    <button class="outline-btn" id="clearCart">Clear Order</button>
+                </div>
+
+                <div class="billing-layout">
+
+                    <div class="order-panel">
+
+                        <div class="panel-heading">
+                            <h3>Current Order</h3>
+                            <span class="item-count" id="cartCount">0 items</span>
+                        </div>
+
+                        <div class="customer-fields">
+                            <div>
+                                <label for="customerName">Customer Name</label>
+                                <input type="text" id="customerName" placeholder="Enter customer name">
+                            </div>
+                            <div>
+                                <label for="orderType">Order Type</label>
+                                <select id="orderType">
+                                    <option value="Dine In">Dine In</option>
+                                    <option value="Takeaway">Takeaway</option>
+                                    <option value="Delivery">Delivery</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <div class="cart-items" id="cartItems"></div>
+
+                        <div class="empty-cart" id="emptyCart">
+                            <div>🛒</div>
+                            <h3>Your order is empty</h3>
+                            <p>Add items from your menu to start billing.</p>
+                        </div>
+
+                    </div>
+
+                    <div class="bill-panel">
+
+                        <div class="panel-heading">
+                            <h3>Bill Summary</h3>
+                            <span class="live-label"><span></span> LIVE</span>
+                        </div>
+
+                        <div class="bill-row">
+                            <span>Subtotal</span>
+                            <strong id="subtotal">₹0.00</strong>
+                        </div>
+
+                        <div class="bill-row discount-row">
+                            <span>Discount</span>
+                            <strong id="discountAmount">− ₹0.00</strong>
+                        </div>
+
+                        <div class="bill-row">
+                            <span>Service Charge</span>
+                            <strong id="serviceAmount">₹0.00</strong>
+                        </div>
+
+                        <div class="bill-row">
+                            <span>GST</span>
+                            <strong id="gstAmount">₹0.00</strong>
+                        </div>
+
+                        <div class="bill-row">
+                            <span>Delivery Charge</span>
+                            <strong id="deliveryAmount">₹0.00</strong>
+                        </div>
+
+                        <div class="bill-divider"></div>
+
+                        <div class="bill-row grand-total">
+                            <span>Total Amount</span>
+                            <strong id="grandTotal">₹0.00</strong>
+                        </div>
+
+                        <div class="config-heading">BILL CONFIGURATION</div>
+
+                        <div class="config-grid">
+                            <div>
+                                <label for="discountValue">Discount</label>
+                                <input type="number" id="discountValue" value="0" min="0" step="0.01">
+                            </div>
+                            <div>
+                                <label for="discountType">Discount Type</label>
+                                <select id="discountType">
+                                    <option value="percent">Percentage (%)</option>
+                                    <option value="flat">Flat (₹)</option>
+                                </select>
+                            </div>
+                            <div>
+                                <label for="gstRate">GST (%)</label>
+                                <input type="number" id="gstRate" value="5" min="0" max="100" step="0.01">
+                            </div>
+                            <div>
+                                <label for="serviceRate">Service (%)</label>
+                                <input type="number" id="serviceRate" value="0" min="0" max="100" step="0.01">
+                            </div>
+                            <div class="full-config">
+                                <label for="deliveryCharge">Delivery Charge (₹)</label>
+                                <input type="number" id="deliveryCharge" value="0" min="0" step="0.01">
+                            </div>
+                        </div>
+
+                        <label class="payment-label" for="paymentMethod">Payment Method</label>
+                        <select id="paymentMethod">
+                            <option>Cash</option>
+                            <option>UPI</option>
+                            <option>Card</option>
+                        </select>
+
+                        <button class="primary-btn full-btn generate-btn" id="generateBill">Generate & Print
+                            Bill</button>
+
+                        <p class="bill-footnote">Tax and charges are configurable. Verify applicable rates before using
+                            this for actual billing.</p>
+
+                    </div>
+
+                </div>
+            </section>
+
+            <footer>
+                <span>© 2026 RestroPro</span>
+                <span>Restaurant Management System</span>
+            </footer>
+
+        </main>
+    </div>
+
+    <script src="Restaurant Bill Estimator.js"></script>
+</body>
+
+</html>

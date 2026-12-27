@@ -4,8 +4,10 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#695ce5">
     <title>Project Management Software</title>
     <link rel="stylesheet" href="Project Management Software.css">
+    <link rel="icon" href="images.png" type="image/x-icon">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link
@@ -14,7 +16,6 @@
 </head>
 
 <body>
-
     <div class="app-shell">
 
         <aside class="sidebar">
@@ -22,7 +23,6 @@
                 <div class="brand-logo">P</div>
                 <div>
                     <h2>ProjectFlow</h2>
-                    <small>WORKSPACE</small>
                 </div>
             </div>
 
@@ -38,13 +38,20 @@
                 <button class="nav-item active" data-page="dashboard"><span>▦</span> Overview</button>
                 <button class="nav-item" data-page="projects"><span>▣</span> My Projects</button>
                 <button class="nav-item" data-page="board"><span>☷</span> Kanban Board</button>
-                <button class="nav-item" data-page="tasks"><span>☑</span> All Tasks</button>
+                <button class="nav-item" data-page="tasks"><span>☑</span> All Projects</button>
             </nav>
 
             <div class="nav-label project-label">YOUR PROJECTS</div>
             <div id="sidebarProjects" class="sidebar-projects"></div>
             <button class="sidebar-add" id="sidebarAddProject">＋ Add Project</button>
 
+            <div class="sidebar-bottom">
+                <div class="sidebar-bottom-icon">✦</div>
+                <div>
+                    <strong>Stay organized</strong>
+                    <small>Make progress every day.</small>
+                </div>
+            </div>
         </aside>
 
         <main class="main-content">
@@ -59,33 +66,35 @@
 
             <!-- DASHBOARD -->
             <section class="page active" id="dashboardPage">
+
                 <div class="welcome-section">
                     <div>
-                        <h2>Welcome back, User👋</h2>
-                        <p>Here's your workspace activity and project progress.</p>
+                        <h2>Welcome back, User <span>👋</span></h2>
+                        <p>Here's what's happening in your workspace today.</p>
                     </div>
+                    <div class="date-chip" id="todayDate">Your workspace</div>
                 </div>
 
                 <div class="stats-grid">
                     <div class="stat-card">
-                        <div class="stat-heading">Total Projects<span class="stat-icon purple">▣</span></div>
+                        <div class="stat-heading">Total Projects <span class="stat-icon purple">▣</span></div>
                         <h2 id="totalProjects">0</h2>
                         <small>Projects in workspace</small>
                     </div>
                     <div class="stat-card">
-                        <div class="stat-heading">Total Projects<span class="stat-icon blue">☑</span></div>
+                        <div class="stat-heading">Total Projects <span class="stat-icon blue">☑</span></div>
                         <h2 id="totalTasks">0</h2>
-                        <small>All projects</small>
+                        <small>Across all projects</small>
                     </div>
                     <div class="stat-card">
-                        <div class="stat-heading">In Progress<span class="stat-icon orange">◷</span></div>
+                        <div class="stat-heading">In Progress <span class="stat-icon orange">◷</span></div>
                         <h2 id="progressTasks">0</h2>
-                        <small>Currently active projects</small>
+                        <small>Currently active Projects</small>
                     </div>
                     <div class="stat-card">
-                        <div class="stat-heading">Completed<span class="stat-icon green">✓</span></div>
+                        <div class="stat-heading">Completed <span class="stat-icon green">✓</span></div>
                         <h2 id="completedTasks">0</h2>
-                        <small>Projects Successfully completed</small>
+                        <small>Projects completed Successfully</small>
                     </div>
                 </div>
 
@@ -93,14 +102,16 @@
                     <div class="panel">
                         <div class="panel-heading">
                             <div>
-                                <h3>Project Overview</h3>
+                                <h3>Projects Overview</h3>
                                 <p>Distribution of your projects</p>
                             </div>
                             <span class="muted-tag">All projects</span>
                         </div>
                         <div class="chart-layout">
                             <div class="donut-chart" id="donutChart">
-                                <div class="donut-center"><strong id="chartTotal">0</strong><span>Total Projects</span>
+                                <div class="donut-center">
+                                    <strong id="chartTotal">0</strong>
+                                    <span>Total Projects</span>
                                 </div>
                             </div>
                             <div class="chart-legend">
@@ -136,6 +147,11 @@
                         <button class="text-btn" data-go="projects">View all →</button>
                     </div>
                     <div id="recentProjects" class="project-card-grid"></div>
+                    <div id="recentProjectsEmpty" class="empty-state" hidden>
+                        <div>▣</div>
+                        <h3>No projects yet</h3>
+                        <p>Create a project to see it here.</p>
+                    </div>
                 </div>
 
                 <div class="panel">
@@ -151,9 +167,8 @@
                             <thead>
                                 <tr>
                                     <th>PROJECT</th>
-                                    <th>DESCRIPTION</th>
                                     <th>PRIORITY</th>
-                                    <th>DEADLINE</th>
+                                    <th>DUE DATE</th>
                                     <th>STATUS</th>
                                 </tr>
                             </thead>
@@ -172,11 +187,15 @@
                     </div>
                     <button class="primary-btn" id="newProjectBtn">＋ Create Project</button>
                 </div>
+
                 <div class="project-card-grid" id="allProjects"></div>
+
                 <div id="projectsEmpty" class="empty-state" hidden>
                     <div>▣</div>
                     <h3>No projects yet</h3>
                     <p>Create your first project to get started.</p>
+                    <button class="primary-btn" onclick="document.getElementById('newProjectBtn').click()">Create
+                        Project</button>
                 </div>
             </section>
 
@@ -191,7 +210,7 @@
                         <select id="boardProjectFilter">
                             <option value="all">All Projects</option>
                         </select>
-                        <button class="primary-btn" id="boardNewTask">＋ Add Task</button>
+                        <button class="primary-btn" id="boardNewTask">＋ Add Project</button>
                     </div>
                 </div>
 
@@ -202,18 +221,21 @@
                         <div class="task-list" id="todoList"></div>
                         <button class="add-column-task" data-status="todo">＋ Add Project</button>
                     </div>
+
                     <div class="kanban-column" data-status="progress">
                         <div class="column-heading"><span><i class="column-dot progress-dot"></i> In Progress</span><b
                                 id="countProgress">0</b></div>
                         <div class="task-list" id="progressList"></div>
                         <button class="add-column-task" data-status="progress">＋ Add Project</button>
                     </div>
+
                     <div class="kanban-column" data-status="review">
                         <div class="column-heading"><span><i class="column-dot review-dot"></i> Review</span><b
                                 id="countReview">0</b></div>
                         <div class="task-list" id="reviewList"></div>
                         <button class="add-column-task" data-status="review">＋ Add Project</button>
                     </div>
+
                     <div class="kanban-column" data-status="done">
                         <div class="column-heading"><span><i class="column-dot done-dot"></i> Done</span><b
                                 id="countDone">0</b></div>
@@ -227,18 +249,22 @@
             <section class="page" id="tasksPage">
                 <div class="page-toolbar">
                     <div>
-                        <h2>All Tasks</h2>
-                        <p>Search, filter and manage your tasks.</p>
+                        <h2>All Projects</h2>
+                        <p>Search, filter and manage your projects.</p>
                     </div>
-                    <button class="primary-btn" id="allNewTask">＋ Create Task</button>
+                    <button class="primary-btn" id="allNewTask">＋ Create Project</button>
                 </div>
 
                 <div class="filter-toolbar">
-                    <div class="search-input"><span>⌕</span><input type="search" id="taskSearch"
-                            placeholder="Search tasks..."></div>
+                    <div class="search-input">
+                        <span>⌕</span>
+                        <input type="search" id="taskSearch" placeholder="Search projects...">
+                    </div>
+
                     <select id="taskProjectFilter">
                         <option value="all">All Projects</option>
                     </select>
+
                     <select id="taskStatusFilter">
                         <option value="all">All Status</option>
                         <option value="todo">To Do</option>
@@ -246,6 +272,7 @@
                         <option value="review">Review</option>
                         <option value="done">Done</option>
                     </select>
+
                     <select id="taskPriorityFilter">
                         <option value="all">All Priorities</option>
                         <option value="urgent">Urgent</option>
@@ -253,6 +280,7 @@
                         <option value="medium">Medium</option>
                         <option value="low">Low</option>
                     </select>
+
                     <button class="outline-btn" id="exportTasks">↓ Export CSV</button>
                 </div>
 
@@ -271,6 +299,7 @@
                             </thead>
                             <tbody id="allTasksTable"></tbody>
                         </table>
+
                         <div id="tasksEmpty" class="empty-state" hidden>
                             <div>☑</div>
                             <h3>No tasks found</h3>
@@ -280,6 +309,7 @@
                 </div>
             </section>
 
+            <footer>Made for better teamwork · ProjectFlow</footer>
         </main>
     </div>
 
@@ -293,8 +323,10 @@
                 </div>
                 <button class="close-btn" data-close="taskModal">×</button>
             </div>
+
             <form id="taskForm">
                 <input type="hidden" id="taskId">
+
                 <label for="taskTitle">Task Name *</label>
                 <input id="taskTitle" type="text" placeholder="e.g. Design homepage" maxlength="100" required>
 
@@ -302,8 +334,12 @@
                 <textarea id="taskDescription" rows="3" placeholder="Add task details..."></textarea>
 
                 <div class="form-grid">
-                    <div><label for="taskProject">Project *</label><select id="taskProject" required></select></div>
-                    <div><label for="taskStatus">Status</label>
+                    <div>
+                        <label for="taskProject">Project *</label>
+                        <select id="taskProject" required></select>
+                    </div>
+                    <div>
+                        <label for="taskStatus">Status</label>
                         <select id="taskStatus">
                             <option value="todo">To Do</option>
                             <option value="progress">In Progress</option>
@@ -311,7 +347,8 @@
                             <option value="done">Done</option>
                         </select>
                     </div>
-                    <div><label for="taskPriority">Priority</label>
+                    <div>
+                        <label for="taskPriority">Priority</label>
                         <select id="taskPriority">
                             <option value="low">Low</option>
                             <option value="medium" selected>Medium</option>
@@ -319,8 +356,12 @@
                             <option value="urgent">Urgent</option>
                         </select>
                     </div>
-                    <div><label for="taskDue">Due Date</label><input id="taskDue" type="date"></div>
+                    <div>
+                        <label for="taskDue">Due Date</label>
+                        <input id="taskDue" type="date">
+                    </div>
                 </div>
+
                 <div class="modal-actions">
                     <button type="button" class="outline-btn" data-close="taskModal">Cancel</button>
                     <button type="submit" class="primary-btn">Save Task</button>
@@ -339,17 +380,27 @@
                 </div>
                 <button class="close-btn" data-close="projectModal">×</button>
             </div>
+
             <form id="projectForm">
                 <input type="hidden" id="projectId">
+
                 <label for="projectName">Project Name *</label>
                 <input id="projectName" type="text" maxlength="60" placeholder="e.g. Website Redesign" required>
+
                 <label for="projectDescription">Description</label>
                 <textarea id="projectDescription" rows="3" placeholder="What is this project about?"></textarea>
+
                 <div class="form-grid">
-                    <div><label for="projectColor">Project Color</label><input id="projectColor" type="color"
-                            value="#695ce5"></div>
-                    <div><label for="projectDeadline">Deadline</label><input id="projectDeadline" type="date"></div>
+                    <div>
+                        <label for="projectColor">Project Color</label>
+                        <input id="projectColor" type="color" value="#695ce5">
+                    </div>
+                    <div>
+                        <label for="projectDeadline">Deadline</label>
+                        <input id="projectDeadline" type="date">
+                    </div>
                 </div>
+
                 <div class="modal-actions">
                     <button type="button" class="outline-btn" data-close="projectModal">Cancel</button>
                     <button type="submit" class="primary-btn">Save Project</button>
@@ -362,21 +413,24 @@
     <div class="modal-overlay" id="detailModal">
         <div class="modal detail-modal">
             <div class="modal-header">
-                <div><span class="eyebrow">TASK DETAILS</span>
+                <div>
+                    <span class="eyebrow">TASK DETAILS</span>
                     <h2 id="detailTitle"></h2>
                 </div>
                 <button class="close-btn" data-close="detailModal">×</button>
             </div>
+
             <p id="detailDescription" class="detail-description"></p>
             <div class="detail-grid" id="detailMeta"></div>
+
             <div class="modal-actions">
-                <button class="outline-btn" id="detailDelete">Delete</button>
+                <button class="outline-btn danger-outline" id="detailDelete">Delete</button>
                 <button class="primary-btn" id="detailEdit">Edit Task</button>
             </div>
         </div>
     </div>
 
-    <div class="toast" id="toast" role="status"></div>
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
     <script src="Project Management Software.js"></script>
 </body>

@@ -46,6 +46,7 @@
 * **QR Code Tester and Generator**
 * **Registration Form**
 * **Reminder**
+* **Restaurant Bill Estimator**
 * **Screen Recorder**
 * **Student Registration Form**
 * **Text to Emoji Emoji to Text**

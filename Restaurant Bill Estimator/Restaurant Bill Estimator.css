@@ -147,17 +147,6 @@ button {
     gap: 15px;
 }
 
-.eyebrow {
-    font-size: 10px;
-    font-weight: 800;
-    letter-spacing: 1.3px;
-    color: var(--primary);
-}
-
-.welcome .eyebrow {
-    color: #d8d3ff;
-}
-
 .welcome h2 {
     font-size: 23px;
     margin: 8px 0;

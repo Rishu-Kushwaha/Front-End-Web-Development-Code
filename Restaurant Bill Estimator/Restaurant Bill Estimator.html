@@ -48,7 +48,6 @@
 
                 <div class="welcome">
                     <div>
-                        <span class="eyebrow">RESTAURANT OVERVIEW</span>
                         <h2>Manage your restaurant easily.</h2>
                         <p>Add your own food items, set prices and generate bills instantly.</p>
                     </div>
@@ -133,10 +132,10 @@
                             <label for="itemCategory">Category</label>
                             <select id="itemCategory" required>
                                 <option value="">Select category</option>
-                                <option value="Appetizer">Starters</option>
+                                <option value="Starters">Starters</option>
                                 <option value="Main Course">Main Course</option>
                                 <option value="Dessert">Dessert</option>
-                                <option value="Beverage">Drinks</option>
+                                <option value="Drinks">Drinks</option>
                             </select>
                             <label for="itemPrice">Selling Price (₹)</label>
                             <input type="number" id="itemPrice" placeholder="Enter price" min="0.01" max="1000000"
@@ -155,7 +154,6 @@
 
                 <div class="section-heading">
                     <div>
-                        <span class="eyebrow">CHECKOUT</span>
                         <h2>Billing & Orders</h2>
                         <p>Select your menu items and generate a customer bill.</p>
                     </div>
@@ -174,7 +172,7 @@
                         <div class="customer-fields">
                             <div>
                                 <label for="customerName">Customer Name</label>
-                                <input type="text" id="customerName" placeholder="Enter customer name">
+                                <input type="text" id="customerName" placeholder="Enter Customer Name">
                             </div>
                             <div>
                                 <label for="orderType">Order Type</label>
@@ -264,8 +262,6 @@
                         <label class="payment-label" for="paymentMethod">Payment Method</label>
                         <select id="paymentMethod">
                             <option>Cash</option>
-                            <option>UPI</option>
-                            <option>Card</option>
                         </select>
 
                         <button class="primary-btn full-btn generate-btn" id="generateBill">Generate & Print

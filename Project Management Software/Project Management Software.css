@@ -1,28 +1,35 @@
+/* =====================================
+   PROJECTFLOW - DARK NAVY BLUE THEME
+===================================== */
+
 :root {
-    --primary: #695ce5;
-    --primary-dark: #5145ce;
-    --primary-soft: #efedff;
-    --bg: #f5f6fb;
-    --surface: #ffffff;
-    --text: #25283d;
-    --muted: #9096a9;
-    --border: #eaecf3;
-    --green: #18a879;
-    --orange: #e69a3b;
-    --blue: #3989df;
-    --red: #e45e6b;
-    --shadow: 0 8px 30px rgba(34, 39, 75, .055);
+    --primary: #7c6cff;
+    --primary-dark: #6252e8;
+    --primary-soft: #252b4a;
+
+    --bg: #101a33;
+    --surface: #182542;
+    --text: #f1f4ff;
+    --muted: #9ba9c5;
+    --border: #293958;
+
+    --green: #20c997;
+    --orange: #f2ad4e;
+    --blue: #4c9fff;
+    --red: #ff687b;
+
+    --shadow: 0 8px 30px rgba(0, 0, 0, .18);
     --radius: 15px;
 }
 
 body.dark {
-    --bg: #171925;
-    --surface: #222536;
-    --text: #f0f1f8;
-    --muted: #a0a6bb;
-    --border: #34384b;
-    --primary-soft: #34304f;
-    --shadow: 0 8px 30px rgba(0, 0, 0, .16);
+    --bg: #101a33;
+    --surface: #182542;
+    --text: #f1f4ff;
+    --muted: #9ba9c5;
+    --border: #293958;
+    --primary-soft: #252b4a;
+    --shadow: 0 8px 30px rgba(0, 0, 0, .18);
 }
 
 * {
@@ -57,13 +64,13 @@ button:focus-visible,
 input:focus-visible,
 select:focus-visible,
 textarea:focus-visible {
-    outline: 3px solid rgba(105, 92, 229, .2);
+    outline: 3px solid rgba(124, 108, 255, .3);
     outline-offset: 2px;
 }
 
-/* =========================
+/* =====================================
    MAIN LAYOUT
-========================= */
+===================================== */
 
 .app-shell {
     min-height: 100vh;
@@ -94,7 +101,7 @@ textarea:focus-visible {
     width: 42px;
     height: 42px;
     border-radius: 13px;
-    background: linear-gradient(135deg, #8d83ff, #5145ce);
+    background: linear-gradient(135deg, #9185ff, #5145ce);
     color: white;
     display: grid;
     place-items: center;
@@ -129,8 +136,8 @@ textarea:focus-visible {
     width: 31px;
     height: 31px;
     border-radius: 9px;
-    background: #e9e6ff;
-    color: var(--primary);
+    background: #302c5b;
+    color: #b9afff;
     display: grid;
     place-items: center;
     font-weight: 800;
@@ -198,12 +205,7 @@ textarea:focus-visible {
 .nav-item:hover,
 .nav-item.active {
     background: var(--primary-soft);
-    color: var(--primary);
-}
-
-body.dark .nav-item:hover,
-body.dark .nav-item.active {
-    color: #c4bdff;
+    color: #bdb5ff;
 }
 
 .project-label {
@@ -246,7 +248,7 @@ body.dark .nav-item.active {
 .sidebar-add {
     border: 0;
     background: transparent;
-    color: var(--primary);
+    color: #a99eff;
     font-size: 11px;
     text-align: left;
     padding: 12px 10px;
@@ -269,7 +271,7 @@ body.dark .nav-item.active {
     place-items: center;
     border-radius: 9px;
     background: var(--primary-soft);
-    color: var(--primary);
+    color: #b9afff;
 }
 
 .sidebar-bottom strong,
@@ -287,9 +289,9 @@ body.dark .nav-item.active {
     margin-top: 3px;
 }
 
-/* =========================
+/* =====================================
    MAIN CONTENT & TOPBAR
-========================= */
+===================================== */
 
 .main-content {
     margin-left: 250px;
@@ -308,7 +310,7 @@ body.dark .nav-item.active {
 
 .eyebrow {
     font-size: 9px;
-    color: var(--primary);
+    color: #a99eff;
     font-weight: 800;
     letter-spacing: 1.5px;
     margin-bottom: 7px;
@@ -326,9 +328,9 @@ body.dark .nav-item.active {
     gap: 10px;
 }
 
-/* =========================
+/* =====================================
    BUTTONS
-========================= */
+===================================== */
 
 .primary-btn,
 .outline-btn {
@@ -342,7 +344,7 @@ body.dark .nav-item.active {
 
 .primary-btn {
     border: 0;
-    background: linear-gradient(135deg, #786cf0, #5a4bd5);
+    background: linear-gradient(135deg, #9185ff, #6252e8);
     color: white;
     box-shadow: 0 5px 13px #695ce52b;
 }
@@ -361,12 +363,12 @@ body.dark .nav-item.active {
 
 .outline-btn:hover {
     border-color: var(--primary);
-    color: var(--primary);
+    color: #b9afff;
 }
 
-/* =========================
+/* =====================================
    PAGE ANIMATION
-========================= */
+===================================== */
 
 .page {
     display: none;
@@ -390,9 +392,9 @@ body.dark .nav-item.active {
     }
 }
 
-/* =========================
+/* =====================================
    WELCOME SECTION
-========================= */
+===================================== */
 
 .welcome-section,
 .page-toolbar {
@@ -425,9 +427,9 @@ body.dark .nav-item.active {
     padding: 9px 12px;
 }
 
-/* =========================
+/* =====================================
    STATISTICS CARDS
-========================= */
+===================================== */
 
 .stats-grid {
     display: grid;
@@ -452,7 +454,7 @@ body.dark .nav-item.active {
 
 .stat-card:hover {
     transform: translateY(-3px);
-    box-shadow: 0 12px 30px rgba(34, 39, 75, .09);
+    box-shadow: 0 12px 30px rgba(0, 0, 0, .2);
 }
 
 .stat-heading {
@@ -476,23 +478,23 @@ body.dark .nav-item.active {
 }
 
 .purple {
-    background: #efedff;
-    color: #695ce5;
+    background: #302b5b;
+    color: #b9afff;
 }
 
 .blue {
-    background: #eaf3ff;
-    color: #3989df;
+    background: #1d385c;
+    color: #70b5ff;
 }
 
 .orange {
-    background: #fff4e5;
-    color: #e69a3b;
+    background: #4a3826;
+    color: #ffc16a;
 }
 
 .green {
-    background: #e7f8f1;
-    color: #18a879;
+    background: #193f3b;
+    color: #52dfb5;
 }
 
 .stat-card h2 {
@@ -505,9 +507,9 @@ body.dark .nav-item.active {
     font-size: 9px;
 }
 
-/* =========================
+/* =====================================
    DASHBOARD GRID
-========================= */
+===================================== */
 
 .dashboard-grid {
     display: grid;
@@ -558,9 +560,9 @@ body.dark .nav-item.active {
     white-space: nowrap;
 }
 
-/* =========================
-   DONUT CHART - FIXED
-========================= */
+/* =====================================
+   DONUT CHART
+===================================== */
 
 .chart-layout {
     display: flex;
@@ -577,10 +579,10 @@ body.dark .nav-item.active {
     width: clamp(105px, 13vw, 150px);
     height: clamp(105px, 13vw, 150px);
     border-radius: 50%;
-    background: conic-gradient(#9ba2b5 0deg 90deg,
-            #3989df 90deg 180deg,
-            #e69a3b 180deg 270deg,
-            #18a879 270deg 360deg);
+    background: conic-gradient(#9ba9c5 0deg 90deg,
+            #4c9fff 90deg 180deg,
+            #f2ad4e 180deg 270deg,
+            #20c997 270deg 360deg);
     position: relative;
     display: grid;
     place-items: center;
@@ -658,24 +660,24 @@ body.dark .nav-item.active {
 }
 
 .todo-dot {
-    background: #9ba2b5;
+    background: #9ba9c5;
 }
 
 .progress-dot {
-    background: #3989df;
+    background: #4c9fff;
 }
 
 .review-dot {
-    background: #e69a3b;
+    background: #f2ad4e;
 }
 
 .done-dot {
-    background: #18a879;
+    background: #20c997;
 }
 
-/* =========================
+/* =====================================
    PRIORITY SUMMARY
-========================= */
+===================================== */
 
 .priority-summary {
     display: grid;
@@ -712,9 +714,9 @@ body.dark .nav-item.active {
     text-align: right;
 }
 
-/* =========================
+/* =====================================
    PROJECT CARDS
-========================= */
+===================================== */
 
 .project-card-grid {
     display: grid;
@@ -734,7 +736,7 @@ body.dark .nav-item.active {
 
 .project-card:hover {
     transform: translateY(-3px);
-    box-shadow: 0 12px 28px rgba(34, 39, 75, .09);
+    box-shadow: 0 12px 28px rgba(0, 0, 0, .2);
 }
 
 .project-card-top {
@@ -762,7 +764,7 @@ body.dark .nav-item.active {
 }
 
 .project-menu:hover {
-    color: var(--primary);
+    color: #b9afff;
     background: var(--bg);
 }
 
@@ -821,19 +823,19 @@ body.dark .nav-item.active {
 .text-btn {
     border: 0;
     background: transparent;
-    color: var(--primary);
+    color: #b3aaff;
     font-weight: 700;
     font-size: 10px;
     padding: 5px 0;
 }
 
 .text-btn:hover {
-    color: var(--primary-dark);
+    color: white;
 }
 
-/* =========================
+/* =====================================
    TABLES
-========================= */
+===================================== */
 
 .table-wrap {
     overflow-x: auto;
@@ -868,7 +870,7 @@ tbody tr:last-child td {
 }
 
 tbody tr:hover {
-    background: rgba(105, 92, 229, .025);
+    background: rgba(124, 108, 255, .06);
 }
 
 .task-name-cell {
@@ -886,9 +888,9 @@ tbody tr:hover {
     text-overflow: ellipsis;
 }
 
-/* =========================
+/* =====================================
    BADGES
-========================= */
+===================================== */
 
 .priority-badge,
 .status-badge {
@@ -901,48 +903,48 @@ tbody tr:hover {
 }
 
 .priority-low {
-    background: #edf2f7;
-    color: #718096;
+    background: #27364b;
+    color: #a8b7cc;
 }
 
 .priority-medium {
-    background: #fff4e5;
-    color: #c38a35;
+    background: #493a29;
+    color: #ffc16a;
 }
 
 .priority-high {
-    background: #fff0e8;
-    color: #dc7840;
+    background: #4b302b;
+    color: #ff9b73;
 }
 
 .priority-urgent {
-    background: #ffe9ec;
-    color: #dc5666;
+    background: #4b2938;
+    color: #ff8498;
 }
 
 .status-todo {
-    background: #eff0f5;
-    color: #737b8e;
+    background: #2a354b;
+    color: #b0bdd2;
 }
 
 .status-progress {
-    background: #eaf3ff;
-    color: #3989df;
+    background: #1d385c;
+    color: #70b5ff;
 }
 
 .status-review {
-    background: #fff4e5;
-    color: #d18a32;
+    background: #493a29;
+    color: #ffc16a;
 }
 
 .status-done {
-    background: #e7f8f1;
-    color: #18a879;
+    background: #193f3b;
+    color: #52dfb5;
 }
 
-/* =========================
+/* =====================================
    EMPTY STATE
-========================= */
+===================================== */
 
 .empty-state {
     text-align: center;
@@ -953,7 +955,7 @@ tbody tr:hover {
 .empty-state div {
     font-size: 30px;
     margin-bottom: 10px;
-    color: #a7a0ed;
+    color: #a99eff;
 }
 
 .empty-state h3 {
@@ -967,9 +969,9 @@ tbody tr:hover {
     margin: 0 0 14px;
 }
 
-/* =========================
+/* =====================================
    KANBAN BOARD
-========================= */
+===================================== */
 
 .board-controls {
     display: flex;
@@ -1039,7 +1041,7 @@ tbody tr:hover {
     border: 1px solid var(--border);
     border-radius: 11px;
     padding: 13px;
-    box-shadow: 0 3px 10px #20243a08;
+    box-shadow: 0 3px 10px #0002;
     cursor: grab;
     transition: transform .2s, box-shadow .2s;
 }
@@ -1098,7 +1100,7 @@ tbody tr:hover {
 }
 
 .add-column-task:hover {
-    color: var(--primary);
+    color: #b9afff;
     background: var(--primary-soft);
 }
 
@@ -1108,9 +1110,9 @@ tbody tr:hover {
     background: var(--primary-soft);
 }
 
-/* =========================
+/* =====================================
    SEARCH AND FILTERS
-========================= */
+===================================== */
 
 .filter-toolbar {
     display: flex;
@@ -1156,9 +1158,9 @@ select:focus {
     border-color: var(--primary);
 }
 
-/* =========================
+/* =====================================
    ACTION BUTTONS
-========================= */
+===================================== */
 
 .action-group {
     display: flex;
@@ -1176,13 +1178,13 @@ select:focus {
 }
 
 .action-btn:hover {
-    color: var(--primary);
+    color: #b9afff;
     border-color: var(--primary);
 }
 
-/* =========================
+/* =====================================
    FOOTER
-========================= */
+===================================== */
 
 footer {
     text-align: center;
@@ -1191,16 +1193,16 @@ footer {
     padding: 20px 0 5px;
 }
 
-/* =========================
+/* =====================================
    MODALS
-========================= */
+===================================== */
 
 .modal-overlay {
     display: none;
     position: fixed;
     inset: 0;
-    background: rgba(23, 23, 44, .62);
-    backdrop-filter: blur(4px);
+    background: rgba(4, 9, 24, .78);
+    backdrop-filter: blur(5px);
     z-index: 30;
     place-items: center;
     padding: 15px;
@@ -1228,8 +1230,9 @@ footer {
     background: var(--surface);
     color: var(--text);
     padding: 25px;
+    border: 1px solid var(--border);
     border-radius: 16px;
-    box-shadow: 0 20px 70px #0003;
+    box-shadow: 0 20px 70px #0006;
     animation: modalIn .2s ease;
 }
 
@@ -1293,7 +1296,7 @@ footer {
     padding: 11px;
     border: 1px solid var(--border);
     border-radius: 8px;
-    background: var(--surface);
+    background: var(--bg);
     color: var(--text);
     font-size: 11px;
     outline: none;
@@ -1325,9 +1328,9 @@ footer {
     margin-top: 23px;
 }
 
-/* =========================
+/* =====================================
    DETAIL MODAL
-========================= */
+===================================== */
 
 .detail-description {
     font-size: 11px;
@@ -1373,15 +1376,15 @@ footer {
     color: var(--red);
 }
 
-/* =========================
+/* =====================================
    TOAST NOTIFICATION
-========================= */
+===================================== */
 
 .toast {
     position: fixed;
     bottom: 22px;
     right: 22px;
-    background: #25283d;
+    background: #263657;
     color: white;
     padding: 12px 17px;
     border-radius: 9px;
@@ -1391,7 +1394,7 @@ footer {
     transition: .25s;
     pointer-events: none;
     z-index: 50;
-    box-shadow: 0 8px 25px #0002;
+    box-shadow: 0 8px 25px #0004;
 }
 
 .toast.show {
@@ -1403,9 +1406,9 @@ footer {
     display: none !important;
 }
 
-/* =========================
+/* =====================================
    RESPONSIVE - TABLET
-========================= */
+===================================== */
 
 @media (max-width: 1150px) {
     .main-content {
@@ -1444,9 +1447,9 @@ footer {
     }
 }
 
-/* =========================
+/* =====================================
    RESPONSIVE - SMALL TABLET
-========================= */
+===================================== */
 
 @media (max-width: 760px) {
     .sidebar {
@@ -1522,9 +1525,9 @@ footer {
     }
 }
 
-/* =========================
+/* =====================================
    RESPONSIVE - MOBILE
-========================= */
+===================================== */
 
 @media (max-width: 500px) {
     .main-content {
@@ -1624,10 +1627,6 @@ footer {
         min-width: 100px;
     }
 
-    .chart-layout {
-        gap: 10px;
-    }
-
     .board-controls {
         width: 100%;
         flex-wrap: wrap;
@@ -1658,9 +1657,9 @@ footer {
     }
 }
 
-/* =========================
+/* =====================================
    RESPONSIVE - VERY SMALL
-========================= */
+===================================== */
 
 @media (max-width: 350px) {
     .main-content {
@@ -1715,9 +1714,9 @@ footer {
     }
 }
 
-/* =========================
+/* =====================================
    LARGE SCREEN
-========================= */
+===================================== */
 
 @media (min-width: 1600px) {
     .main-content {

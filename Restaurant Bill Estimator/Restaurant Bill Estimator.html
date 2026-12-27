@@ -5,6 +5,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Restaurant Bill Estimator</title>
+    <link rel="icon" href="images.jfif" type="image/x-icon">
     <link rel="stylesheet" href="Restaurant Bill Estimator.css">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&display=swap"
@@ -19,8 +20,8 @@
             <div class="brand">
                 <div class="brand-icon">R</div>
                 <div>
-                    <h2>RestroPro</h2>
-                    <span>Restaurant Manager</span>
+                    <h2>Restro</h2>
+                    <span>Restaurant Bill Manager</span>
                 </div>
             </div>
 
@@ -29,13 +30,6 @@
             <button class="nav-item" data-target="menuSection">☷ Menu Management</button>
             <button class="nav-item" data-target="billingSection">▤ Billing & Orders</button>
 
-            <div class="sidebar-bottom">
-                <div class="status-dot"></div>
-                <div>
-                    <strong>System Online</strong>
-                    <small>Local storage enabled</small>
-                </div>
-            </div>
         </aside>
 
         <main class="main">
@@ -47,7 +41,6 @@
                 </div>
                 <div class="top-right">
                     <div class="date" id="todayDate"></div>
-                    <div class="avatar">O</div>
                 </div>
             </header>
 
@@ -69,7 +62,6 @@
                             <span class="stat-icon purple">☷</span>
                         </div>
                         <h2 id="totalItems">0</h2>
-                        <small>Items added by you</small>
                     </div>
 
                     <div class="stat-card">
@@ -78,7 +70,6 @@
                             <span class="stat-icon green">✓</span>
                         </div>
                         <h2 id="availableItems">0</h2>
-                        <small>Currently available</small>
                     </div>
 
                     <div class="stat-card">
@@ -87,7 +78,6 @@
                             <span class="stat-icon orange">▤</span>
                         </div>
                         <h2 id="orderCount">0</h2>
-                        <small>Different products</small>
                     </div>
 
                     <div class="stat-card">
@@ -96,7 +86,6 @@
                             <span class="stat-icon blue">₹</span>
                         </div>
                         <h2 id="dashboardTotal">₹0</h2>
-                        <small>Live bill amount</small>
                     </div>
                 </div>
 
@@ -106,7 +95,6 @@
 
                 <div class="section-heading">
                     <div>
-                        <span class="eyebrow">YOUR RESTAURANT</span>
                         <h2>Menu Management</h2>
                         <p>Add and manage your restaurant's food items.</p>
                     </div>
@@ -140,27 +128,24 @@
                         <form id="menuForm">
 
                             <label for="itemName">Food Item Name</label>
-                            <input type="text" id="itemName" placeholder="e.g. Paneer Tikka" required maxlength="50">
+                            <input type="text" id="itemName" placeholder="Enter food item name" required maxlength="50">
 
                             <label for="itemCategory">Category</label>
-                            <input type="text" id="itemCategory" placeholder="e.g. Starter, Main Course" required
-                                maxlength="30">
-
+                            <select id="itemCategory" required>
+                                <option value="">Select category</option>
+                                <option value="Appetizer">Starters</option>
+                                <option value="Main Course">Main Course</option>
+                                <option value="Dessert">Dessert</option>
+                                <option value="Beverage">Drinks</option>
+                            </select>
                             <label for="itemPrice">Selling Price (₹)</label>
                             <input type="number" id="itemPrice" placeholder="Enter price" min="0.01" max="1000000"
                                 step="0.01" required>
-
-                            <label for="itemEmoji">Item Icon / Emoji</label>
-                            <input type="text" id="itemEmoji" placeholder="🍽️" maxlength="8">
 
                             <button type="submit" class="primary-btn full-btn" id="saveItemBtn">Save Menu Item</button>
                             <button type="button" class="cancel-btn hidden" id="cancelEdit">Cancel Editing</button>
                         </form>
 
-                        <div class="form-note">
-                            <span>ⓘ</span>
-                            Your menu is saved in this browser automatically.
-                        </div>
                     </aside>
 
                 </div>
@@ -196,7 +181,6 @@
                                 <select id="orderType">
                                     <option value="Dine In">Dine In</option>
                                     <option value="Takeaway">Takeaway</option>
-                                    <option value="Delivery">Delivery</option>
                                 </select>
                             </div>
                         </div>
@@ -215,7 +199,6 @@
 
                         <div class="panel-heading">
                             <h3>Bill Summary</h3>
-                            <span class="live-label"><span></span> LIVE</span>
                         </div>
 
                         <div class="bill-row">
@@ -288,18 +271,10 @@
                         <button class="primary-btn full-btn generate-btn" id="generateBill">Generate & Print
                             Bill</button>
 
-                        <p class="bill-footnote">Tax and charges are configurable. Verify applicable rates before using
-                            this for actual billing.</p>
-
                     </div>
 
                 </div>
             </section>
-
-            <footer>
-                <span>© 2026 RestroPro</span>
-                <span>Restaurant Management System</span>
-            </footer>
 
         </main>
     </div>

@@ -1,7 +1,6 @@
-
 const $ = (id) => document.getElementById(id);
 
-let menuItems = JSON.parse(localStorage.getItem("restropro_menu")) || [];
+let menuItems = JSON.parse(localStorage.getItem("restro_menu")) || [];
 let cart = [];
 let editingId = null;
 
@@ -12,7 +11,7 @@ const money = (amount) =>
     });
 
 function saveMenu() {
-    localStorage.setItem("restropro_menu", JSON.stringify(menuItems));
+    localStorage.setItem("restro_menu", JSON.stringify(menuItems));
 }
 
 function escapeHTML(value) {
@@ -27,7 +26,7 @@ function escapeHTML(value) {
 
 $("todayDate").textContent = new Date().toLocaleDateString("en-IN", {
     day: "numeric",
-    month: "short",
+    month: "long",
     year: "numeric"
 });
 
@@ -61,7 +60,6 @@ $("menuForm").addEventListener("submit", (event) => {
     const name = $("itemName").value.trim();
     const category = $("itemCategory").value.trim();
     const price = Number($("itemPrice").value);
-    const emoji = $("itemEmoji").value.trim() || "🍽️";
 
     if (!name || !category || !Number.isFinite(price) || price <= 0 || price > 1000000) {
         alert("Please enter valid item details and price.");
@@ -75,7 +73,6 @@ $("menuForm").addEventListener("submit", (event) => {
             item.name = name;
             item.category = category;
             item.price = price;
-            item.emoji = emoji;
         }
     } else {
         menuItems.push({
@@ -83,7 +80,6 @@ $("menuForm").addEventListener("submit", (event) => {
             name,
             category,
             price,
-            emoji,
             available: true
         });
     }
@@ -149,7 +145,6 @@ function renderMenu() {
     } else {
         grid.innerHTML = filteredItems.map(item => `
       <div class="menu-card">
-        <div class="food-icon">${escapeHTML(item.emoji)}</div>
         <h4>${escapeHTML(item.name)}</h4>
         <p class="category">${escapeHTML(item.category)}</p>
         <div class="menu-price">${money(item.price)}</div>
@@ -193,7 +188,6 @@ $("menuGrid").addEventListener("click", (event) => {
         $("itemName").value = item.name;
         $("itemCategory").value = item.category;
         $("itemPrice").value = item.price;
-        $("itemEmoji").value = item.emoji;
 
         $("formTitle").textContent = "Edit Menu Item";
         $("saveItemBtn").textContent = "Update Menu Item";

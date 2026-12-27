@@ -1,9 +1,6 @@
-
 "use strict";
 
-/* ======================================
-   PROJECTFLOW - PROJECT MANAGEMENT APP
-   ====================================== */
+/*PROJECTFLOW - PROJECT MANAGEMENT APP*/
 
 const $ = id => document.getElementById(id);
 

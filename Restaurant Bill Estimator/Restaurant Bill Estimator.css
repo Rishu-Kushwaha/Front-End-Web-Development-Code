@@ -74,13 +74,6 @@ button {
     color: #aaaac1;
 }
 
-.nav-label {
-    font-size: 10px;
-    letter-spacing: 1.4px;
-    color: #777991;
-    margin: 0 10px 15px;
-}
-
 .nav-item {
     border: 0;
     background: transparent;
@@ -645,13 +638,6 @@ select:focus {
     gap: 0 10px;
 }
 
-.full-config {
-    grid-column: 1 / -1;
-}
-
-.payment-label {
-    margin-top: 15px;
-}
 
 .outline-btn {
     background: white;
@@ -716,8 +702,6 @@ footer {
     .brand {
         padding: 0 5px 13px;
     }
-
-    .nav-label,
 
     .sidebar {
         flex-direction: row;

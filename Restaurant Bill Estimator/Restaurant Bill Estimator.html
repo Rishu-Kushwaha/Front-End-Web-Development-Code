@@ -25,7 +25,6 @@
                 </div>
             </div>
 
-            <div class="nav-label">WORKSPACE</div>
             <button class="nav-item active" data-target="dashboard">▦ Dashboard</button>
             <button class="nav-item" data-target="menuSection">☷ Menu Management</button>
             <button class="nav-item" data-target="billingSection">▤ Billing & Orders</button>
@@ -209,18 +208,8 @@
                         </div>
 
                         <div class="bill-row">
-                            <span>Service Charge</span>
-                            <strong id="serviceAmount">₹0.00</strong>
-                        </div>
-
-                        <div class="bill-row">
                             <span>GST</span>
                             <strong id="gstAmount">₹0.00</strong>
-                        </div>
-
-                        <div class="bill-row">
-                            <span>Delivery Charge</span>
-                            <strong id="deliveryAmount">₹0.00</strong>
                         </div>
 
                         <div class="bill-divider"></div>
@@ -248,20 +237,7 @@
                                 <label for="gstRate">GST (%)</label>
                                 <input type="number" id="gstRate" value="5" min="0" max="100" step="0.01">
                             </div>
-                            <div>
-                                <label for="serviceRate">Service (%)</label>
-                                <input type="number" id="serviceRate" value="0" min="0" max="100" step="0.01">
-                            </div>
-                            <div class="full-config">
-                                <label for="deliveryCharge">Delivery Charge (₹)</label>
-                                <input type="number" id="deliveryCharge" value="0" min="0" step="0.01">
-                            </div>
                         </div>
-
-                        <label class="payment-label" for="paymentMethod">Payment Method</label>
-                        <select id="paymentMethod">
-                            <option>Cash</option>
-                        </select>
 
                         <button class="primary-btn full-btn generate-btn" id="generateBill">Generate & Print
                             Bill</button>

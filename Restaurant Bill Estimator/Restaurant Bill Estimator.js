@@ -313,8 +313,6 @@ function calculateBill() {
     const discountValue = Math.max(0, Number($("discountValue").value) || 0);
     const discountType = $("discountType").value;
     const gstRate = Math.max(0, Number($("gstRate").value) || 0);
-    const serviceRate = Math.max(0, Number($("serviceRate").value) || 0);
-    const deliveryCharge = Math.max(0, Number($("deliveryCharge").value) || 0);
 
     const discount = Math.min(
         subtotal,
@@ -324,12 +322,8 @@ function calculateBill() {
     );
 
     const taxableAmount = Math.max(0, subtotal - discount);
-    const service = taxableAmount * serviceRate / 100;
     const gst = (taxableAmount + service) * gstRate / 100;
 
-    const delivery = $("orderType").value === "Delivery"
-        ? deliveryCharge
-        : 0;
 
     const total = taxableAmount + service + gst + delivery;
 
@@ -356,8 +350,6 @@ function calculateBill() {
     "discountValue",
     "discountType",
     "gstRate",
-    "serviceRate",
-    "deliveryCharge",
     "orderType"
 ].forEach(id => {
     $(id).addEventListener("input", calculateBill);
@@ -381,7 +373,6 @@ $("generateBill").addEventListener("click", () => {
     const totals = calculateBill();
     const customer = $("customerName").value.trim() || "Walk-in Customer";
     const orderType = $("orderType").value;
-    const payment = $("paymentMethod").value;
 
     const invoiceNumber = "RST-" + Date.now().toString().slice(-8);
     const date = new Date().toLocaleString("en-IN");

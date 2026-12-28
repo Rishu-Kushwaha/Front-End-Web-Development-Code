@@ -1008,7 +1008,7 @@ $("loadDemo").addEventListener("click", loadDemoData);
 /* RESET */
 
 $("resetData").addEventListener("click", () => {
-    if (!confirm("This will permanently clear all BizTrack records from this browser. Continue?")) return;
+    if (!confirm("This will permanently clear all records.")) return;
 
     data = emptyData();
     saveData();

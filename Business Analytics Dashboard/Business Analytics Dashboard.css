@@ -185,8 +185,7 @@ button {
 }
 
 .storage-status i,
-.live-status i,
-.footer i {
+.live-status i {
     display: inline-block;
     width: 7px;
     height: 7px;
@@ -952,22 +951,6 @@ tbody tr:hover {
     margin-top: 24px;
 }
 
-/* FOOTER AND TOAST */
-
-.footer {
-    display: flex;
-    justify-content: space-between;
-    gap: 10px;
-    color: #71849f;
-    font-size: 9px;
-    padding: 22px 2px 5px;
-}
-
-.footer i {
-    width: 5px;
-    height: 5px;
-}
-
 .toast {
     position: fixed;
     bottom: 25px;
@@ -1106,9 +1089,6 @@ tbody tr:hover {
         flex-basis: 100%;
     }
 
-    .footer {
-        flex-direction: column;
-    }
 }
 
 @media (max-width: 420px) {

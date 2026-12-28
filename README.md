@@ -43,6 +43,7 @@
 * **Password Tester**
 * **Photo Video Editor**
 * **Portfolio**
+* **Project Management Software**
 * **QR Code Tester and Generator**
 * **Registration Form**
 * **Reminder**

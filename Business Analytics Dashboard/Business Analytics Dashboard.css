@@ -195,10 +195,6 @@ button {
     margin-right: 5px;
 }
 
-.danger-link:hover {
-    color: var(--red);
-}
-
 .close-sidebar {
     display: none;
     margin-left: auto;
@@ -206,6 +202,10 @@ button {
     border: none;
     color: white;
     font-size: 25px;
+}
+
+.danger-link:hover {
+    color: var(--red);
 }
 
 /* MAIN AREA */
@@ -231,8 +231,7 @@ button {
 
 .topbar-left,
 .topbar-right,
-.profile,
-.profile-info {
+.profile {
     display: flex;
     align-items: center;
 }
@@ -284,6 +283,7 @@ button {
 }
 
 .profile-info {
+    display: flex;
     flex-direction: column;
     align-items: flex-start;
     gap: 4px;
@@ -726,6 +726,7 @@ tbody tr:hover {
     padding: 6px 9px;
     border-radius: 6px;
     font-size: 10px;
+    margin: 2px;
 }
 
 .action-btn:hover {

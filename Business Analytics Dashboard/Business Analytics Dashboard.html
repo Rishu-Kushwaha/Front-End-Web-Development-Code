@@ -6,6 +6,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="theme-color" content="#081326">
     <title>Business Analytics Dashboard</title>
+
     <link rel="stylesheet" href="Business Analytics Dashboard.css">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -28,37 +29,24 @@
             </div>
 
             <div class="menu-label">MAIN MENU</div>
+
             <nav class="navigation">
-                <button class="nav-link active" data-page="overview">
-                    <span>▦</span> Overview
-                </button>
-                <button class="nav-link" data-page="sales">
-                    <span>↗</span> Sales
-                </button>
-                <button class="nav-link" data-page="expenses">
-                    <span>↙</span> Expenses
-                </button>
-                <button class="nav-link" data-page="products">
-                    <span>▣</span> Products
-                </button>
-                <button class="nav-link" data-page="customers">
-                    <span>♙</span> Customers
-                </button>
-                <button class="nav-link" data-page="reports">
-                    <span>▤</span> Reports
-                </button>
+                <button class="nav-link active" data-page="overview"><span>▦</span> Overview</button>
+                <button class="nav-link" data-page="sales"><span>↗</span> Sales</button>
+                <button class="nav-link" data-page="expenses"><span>↙</span> Expenses</button>
+                <button class="nav-link" data-page="products"><span>▣</span> Products</button>
+                <button class="nav-link" data-page="customers"><span>♙</span> Customers</button>
+                <button class="nav-link" data-page="reports"><span>▤</span> Reports</button>
             </nav>
 
             <div class="sidebar-bottom">
                 <div class="storage-card">
                     <div class="storage-icon">◈</div>
-                    <strong>Your data is safe</strong>
-                    <p>Records are saved locally in this browser.</p>
+                    <strong>Your data is private</strong>
+                    <p>Your records are saved locally in this browser.</p>
                     <span class="storage-status"><i></i> Local storage active</span>
                 </div>
-                <button class="nav-link" id="loadDemo">
-                    <span>✦</span> Load demo data
-                </button>
+
                 <button class="nav-link danger-link" id="resetData">
                     <span>↻</span> Reset all data
                 </button>
@@ -92,11 +80,13 @@
 
                 <!-- OVERVIEW -->
                 <section class="page active" id="overview">
+
                     <div class="welcome-row">
                         <div>
-                            <h2>Welcome back, Admin 👋</h2>
-                            <p>Here's what's happening with your business today.</p>
+                            <h2>Welcome to BizTrack Pro 👋</h2>
+                            <p>Your business analytics at a glance.</p>
                         </div>
+
                         <div class="filter-wrap">
                             <label for="dateFilter">Date range</label>
                             <select id="dateFilter">
@@ -117,16 +107,18 @@
                                 <div class="stat-icon blue">₹</div>
                             </div>
                             <h2 id="totalRevenue">₹0</h2>
-                            <div class="stat-bottom"><span class="stat-note">Based on recorded sales</span></div>
+                            <div class="stat-bottom"><span class="stat-note">Recorded sales</span></div>
                         </div>
+
                         <div class="stat-card">
                             <div class="stat-top">
                                 <span>Total Expenses</span>
                                 <div class="stat-icon orange">↙</div>
                             </div>
                             <h2 id="totalExpenses">₹0</h2>
-                            <div class="stat-bottom"><span class="stat-note">Recorded business costs</span></div>
+                            <div class="stat-bottom"><span class="stat-note">Business costs</span></div>
                         </div>
+
                         <div class="stat-card">
                             <div class="stat-top">
                                 <span>Net Profit</span>
@@ -135,13 +127,14 @@
                             <h2 id="netProfit">₹0</h2>
                             <div class="stat-bottom"><span class="stat-note">Revenue − Expenses</span></div>
                         </div>
+
                         <div class="stat-card">
                             <div class="stat-top">
                                 <span>Total Orders</span>
                                 <div class="stat-icon purple">▤</div>
                             </div>
                             <h2 id="totalOrders">0</h2>
-                            <div class="stat-bottom"><span class="stat-note">Completed sales entries</span></div>
+                            <div class="stat-bottom"><span class="stat-note">Recorded sales entries</span></div>
                         </div>
                     </div>
 
@@ -166,20 +159,25 @@
                                     <p>Selected date range</p>
                                 </div>
                             </div>
+
                             <div class="summary-list">
                                 <div class="summary-item">
                                     <div class="summary-left"><i class="dot revenue-dot"></i> Revenue</div>
                                     <strong id="summaryRevenue">₹0</strong>
                                 </div>
+
                                 <div class="summary-item">
                                     <div class="summary-left"><i class="dot expense-dot"></i> Expenses</div>
                                     <strong id="summaryExpenses">₹0</strong>
                                 </div>
+
                                 <div class="summary-item">
                                     <div class="summary-left"><i class="dot profit-dot"></i> Net profit</div>
                                     <strong id="summaryProfit">₹0</strong>
                                 </div>
+
                                 <div class="summary-divider"></div>
+
                                 <div class="profit-box">
                                     <span>Profit margin</span>
                                     <strong id="profitMargin">0%</strong>
@@ -200,6 +198,7 @@
                                 </div>
                                 <button class="text-button" data-goto="sales">View all →</button>
                             </div>
+
                             <div class="table-wrap">
                                 <table>
                                     <thead>
@@ -222,6 +221,7 @@
                                     <p>Current business records</p>
                                 </div>
                             </div>
+
                             <div class="snapshot-list">
                                 <div><span>Products</span><strong id="snapshotProducts">0</strong></div>
                                 <div><span>Customers</span><strong id="snapshotCustomers">0</strong></div>
@@ -256,6 +256,7 @@
                             </div>
                             <input class="search-input" id="salesSearch" placeholder="Search sales...">
                         </div>
+
                         <div class="table-wrap">
                             <table>
                                 <thead>
@@ -298,6 +299,7 @@
                             </div>
                             <input class="search-input" id="expensesSearch" placeholder="Search expenses...">
                         </div>
+
                         <div class="table-wrap">
                             <table>
                                 <thead>
@@ -340,6 +342,7 @@
                             </div>
                             <input class="search-input" id="productsSearch" placeholder="Search products...">
                         </div>
+
                         <div class="table-wrap">
                             <table>
                                 <thead>
@@ -384,6 +387,7 @@
                             </div>
                             <input class="search-input" id="customersSearch" placeholder="Search customers...">
                         </div>
+
                         <div class="table-wrap">
                             <table>
                                 <thead>
@@ -449,6 +453,7 @@
                             </div>
                             <div class="chart-area"><canvas id="reportChart"></canvas></div>
                         </div>
+
                         <div class="panel export-panel">
                             <div class="panel-heading">
                                 <div>
@@ -456,6 +461,7 @@
                                     <p>Download your business records</p>
                                 </div>
                             </div>
+
                             <button class="export-option" data-export="sales"><span>↗</span>
                                 <div><strong>Sales Report</strong><small>Download sales as CSV</small></div><b>↓</b>
                             </button>
@@ -483,7 +489,7 @@
         </main>
     </div>
 
-    <!-- MODAL -->
+    <!-- ADD / EDIT MODAL -->
     <div class="modal-overlay" id="modalOverlay">
         <div class="modal">
             <div class="modal-header">
@@ -493,6 +499,7 @@
                 </div>
                 <button class="modal-close" id="modalClose">×</button>
             </div>
+
             <form id="recordForm">
                 <div id="formFields" class="form-fields"></div>
                 <div class="modal-actions">

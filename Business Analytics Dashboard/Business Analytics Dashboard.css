@@ -156,18 +156,6 @@ button {
     margin-bottom: 18px;
 }
 
-.storage-icon {
-    width: 30px;
-    height: 30px;
-    display: grid;
-    place-items: center;
-    background: #2d72dc30;
-    color: #71aaff;
-    border-radius: 9px;
-    margin-bottom: 12px;
-    font-size: 18px;
-}
-
 .storage-card strong {
     font-size: 12px;
 }
@@ -179,12 +167,6 @@ button {
     margin: 6px 0 11px;
 }
 
-.storage-status {
-    color: var(--green);
-    font-size: 10px;
-}
-
-.storage-status i,
 .live-status i {
     display: inline-block;
     width: 7px;

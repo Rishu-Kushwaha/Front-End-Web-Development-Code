@@ -276,24 +276,24 @@ function openModal(type, record = null) {
 
     if (type === "sale") {
         fields = [
-            fieldHTML({ name: "description", label: "Order / Description", placeholder: "e.g. Product order", value: record?.description || "", full: true }),
+            fieldHTML({ name: "description", label: "Order / Description", placeholder: "Enter product order", value: record?.description || "", full: true }),
             fieldHTML({
                 name: "customerId", label: "Customer", type: "select", required: false, value: record?.customerId || "", options: [
                     { value: "", label: "Walk-in customer" },
                     ...data.customers.map(c => ({ value: c.id, label: c.name }))
                 ]
             }),
-            fieldHTML({ name: "amount", label: "Sale amount (₹)", type: "number", placeholder: "0", value: record?.amount ?? "", min: "0.01", step: "0.01" }),
+            fieldHTML({ name: "amount", label: "Sale amount (₹)", type: "number", placeholder: "Enter sale amount", value: record?.amount ?? "", min: "0.01", step: "0.01" }),
             fieldHTML({ name: "date", label: "Sale date", type: "date", value: record?.date || today() }),
-            fieldHTML({ name: "payment", label: "Payment method", type: "select", value: record?.payment || "UPI", options: ["Cash", "UPI", "Card", "Bank Transfer", "Credit"].map(x => ({ value: x, label: x })) })
+            fieldHTML({ name: "payment", label: "Payment method", type: "select", value: record?.payment || "", options: ["Cash", "Card", "Bank Transfer", "Credit"].map(x => ({ value: x, label: x })) })
         ].join("");
     }
 
     if (type === "expense") {
         fields = [
-            fieldHTML({ name: "description", label: "Expense description", placeholder: "e.g. Shop rent", value: record?.description || "", full: true }),
+            fieldHTML({ name: "description", label: "Expense description", placeholder: "Enter expense description", value: record?.description || "", full: true }),
             fieldHTML({ name: "category", label: "Category", type: "select", value: record?.category || "Other", options: ["Rent", "Salary", "Utilities", "Inventory", "Marketing", "Transport", "Maintenance", "Other"].map(x => ({ value: x, label: x })) }),
-            fieldHTML({ name: "amount", label: "Amount (₹)", type: "number", placeholder: "0", value: record?.amount ?? "", min: "0.01", step: "0.01" }),
+            fieldHTML({ name: "amount", label: "Amount (₹)", type: "number", placeholder: "Enter amount", value: record?.amount ?? "", min: "0.01", step: "0.01" }),
             fieldHTML({ name: "date", label: "Expense date", type: "date", value: record?.date || today() })
         ].join("");
     }
@@ -301,10 +301,10 @@ function openModal(type, record = null) {
     if (type === "product") {
         fields = [
             fieldHTML({ name: "name", label: "Product name", placeholder: "Enter product name", value: record?.name || "", full: true }),
-            fieldHTML({ name: "sku", label: "SKU / Product code", placeholder: "e.g. PRD-001", value: record?.sku || "" }),
-            fieldHTML({ name: "price", label: "Selling price (₹)", type: "number", placeholder: "0", value: record?.price ?? "", min: "0", step: "0.01" }),
-            fieldHTML({ name: "stock", label: "Available stock", type: "number", placeholder: "0", value: record?.stock ?? "", min: "0", step: "1" }),
-            fieldHTML({ name: "category", label: "Category", placeholder: "e.g. Electronics", value: record?.category || "", full: true })
+            fieldHTML({ name: "sku", label: "SKU / Product code", placeholder: "Enter SKU / Product code", value: record?.sku || "" }),
+            fieldHTML({ name: "price", label: "Selling price (₹)", type: "number", placeholder: "Enter selling price", value: record?.price ?? "", min: "0", step: "0.01" }),
+            fieldHTML({ name: "stock", label: "Available stock", type: "number", placeholder: "Enter available stock", value: record?.stock ?? "", min: "0", step: "1" }),
+            fieldHTML({ name: "category", label: "Category", placeholder: "Enter category", value: record?.category || "", full: true })
         ].join("");
     }
 
@@ -312,7 +312,7 @@ function openModal(type, record = null) {
         fields = [
             fieldHTML({ name: "name", label: "Customer name", placeholder: "Full name", value: record?.name || "", full: true }),
             fieldHTML({ name: "phone", label: "Phone number", type: "tel", placeholder: "Mobile number", value: record?.phone || "", required: false }),
-            fieldHTML({ name: "email", label: "Email address", type: "email", placeholder: "name@example.com", value: record?.email || "", required: false }),
+            fieldHTML({ name: "email", label: "Email address", type: "email", placeholder: "Enter E-Mail address", value: record?.email || "", required: false }),
             fieldHTML({ name: "address", label: "Address", placeholder: "City / Address", value: record?.address || "", full: true, required: false })
         ].join("");
     }
@@ -921,7 +921,7 @@ $("dateFilter").addEventListener("change", event => {
 /* DEMO DATA */
 
 function loadDemoData() {
-    if (!confirm("Load sample data? Existing records will be replaced.")) return;
+    if (!confirm("Are you sure you want to load sample data? Existing records will be replaced.")) return;
 
     const customerNames = [
         ["Aarav Sharma", "9876543210", "aarav@example.com", "Lucknow"],
@@ -977,7 +977,7 @@ function loadDemoData() {
             customerId: customers[i % customers.length].id,
             amount: Math.floor(Math.random() * 7000) + 500,
             date: date.toISOString().slice(0, 10),
-            payment: ["UPI", "Cash", "Card", "Bank Transfer"][i % 4]
+            payment: ["Cash", "Card", "Bank Transfer"][i % 4]
         });
     }
 
@@ -1008,7 +1008,7 @@ $("loadDemo").addEventListener("click", loadDemoData);
 /* RESET */
 
 $("resetData").addEventListener("click", () => {
-    if (!confirm("This will permanently clear all records.")) return;
+    if (!confirm("Are you sure you want to reset all business data? This will permanently clear all records.")) return;
 
     data = emptyData();
     saveData();

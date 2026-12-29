@@ -169,15 +169,6 @@ button {
     margin: 6px 0 11px;
 }
 
-.live-status i {
-    display: inline-block;
-    width: 7px;
-    height: 7px;
-    background: var(--green);
-    border-radius: 50%;
-    margin-right: 5px;
-}
-
 .danger-link:hover {
     color: var(--red);
 }
@@ -241,15 +232,6 @@ button {
 
 .topbar-right {
     gap: 25px;
-}
-
-.live-status {
-    font-size: 11px;
-    color: var(--green);
-    background: #1cba8a13;
-    border: 1px solid #1cba8a35;
-    border-radius: 30px;
-    padding: 8px 12px;
 }
 
 .profile {
@@ -1010,8 +992,7 @@ tbody tr:hover {
         gap: 10px;
     }
 
-    .profile-info,
-    .live-status {
+    .profile-info {
         display: none;
     }
 

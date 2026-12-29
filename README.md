@@ -26,6 +26,7 @@
 ### 🛠️ Productivity & Everyday Utilities
 * **Age Calculator**
 * **BMI Calculator**
+* **Business Analytics Dashboard**
 * **Calender**
 * **Certificate Generator**
 * **Disturbance Creator**

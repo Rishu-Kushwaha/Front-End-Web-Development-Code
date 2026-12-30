@@ -1,0 +1,541 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gstgen</title>
+    <link rel="icon" type="image/jpeg" href="image.jpg">
+    <link rel="stylesheet" href="GST Invoice Generator.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+</head>
+
+<body>
+
+    <div class="app">
+
+        <aside class="sidebar" id="sidebar">
+            <div class="brand">
+                <div class="brand-icon">G</div>
+                <div>
+                    <h2>Gst<span>gen</span></h2>
+                    <small>INVOICE MANAGEMENT</small>
+                </div>
+            </div>
+
+            <div class="workspace">
+                <div class="workspace-icon">B</div>
+                <div>
+                    <strong>My Business</strong>
+                    <small>Business Workspace</small>
+                </div>
+                <span class="workspace-arrow">⌄</span>
+            </div>
+
+            <div class="nav-label">WORKSPACE</div>
+            <nav class="navigation">
+                <button class="nav-link active" data-page="dashboard">
+                    <span>▦</span> Dashboard
+                </button>
+                <button class="nav-link" data-page="invoices">
+                    <span>▤</span> All Invoices
+                </button>
+                <button class="nav-link" data-page="create">
+                    <span>＋</span> Create Invoice
+                </button>
+            </nav>
+
+            <div class="nav-label">MANAGEMENT</div>
+            <nav class="navigation">
+                <button class="nav-link" data-page="customers">
+                    <span>♙</span> Customers
+                </button>
+                <button class="nav-link" data-page="products">
+                    <span>▣</span> Products & Services
+                </button>
+                <button class="nav-link" data-page="settings">
+                    <span>⚙</span> Business Settings
+                </button>
+            </nav>
+
+            <div class="sidebar-bottom">
+                <div class="secure-box">
+                    <div class="secure-icon">✓</div>
+                    <div>
+                        <strong>Local Data Storage</strong>
+                        <small>Your data stays in this browser.</small>
+                    </div>
+                </div>
+                <div class="profile">
+                    <div class="profile-avatar">G</div>
+                    <div class="profile-info">
+                        <strong>Business Owner</strong>
+                        <small>Administrator</small>
+                    </div>
+                    <span>•••</span>
+                </div>
+            </div>
+        </aside>
+
+        <main class="main">
+            <header class="topbar">
+                <div class="topbar-left">
+                    <button class="menu-toggle" id="menuToggle">☰</button>
+                    <div>
+                        <div class="breadcrumb">Workspace / <span id="breadcrumb">Dashboard</span></div>
+                        <h2 id="pageTitle">Dashboard Overview</h2>
+                    </div>
+                </div>
+                <div class="topbar-right">
+                    <span class="today-date" id="todayDate"></span>
+                    <button class="primary-btn" data-goto="create">＋ New Invoice</button>
+                </div>
+            </header>
+
+            <div class="content">
+
+                <!-- DASHBOARD -->
+                <section class="page active" id="dashboard">
+                    <div class="welcome-row">
+                        <div>
+                            <h2>Business Overview</h2>
+                            <p>Monitor your billing activity and invoice performance.</p>
+                        </div>
+                        <button class="outline-btn" data-goto="invoices">View All Invoices →</button>
+                    </div>
+
+                    <div class="stats-grid">
+                        <div class="stat-card">
+                            <div class="stat-top">
+                                <span>Total Invoices</span>
+                                <div class="stat-icon purple">▤</div>
+                            </div>
+                            <h2 id="statInvoices">0</h2>
+                            <small>Invoices created</small>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-top">
+                                <span>Total Sales</span>
+                                <div class="stat-icon blue">₹</div>
+                            </div>
+                            <h2 id="statSales">₹0.00</h2>
+                            <small>Including GST</small>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-top">
+                                <span>GST Collected</span>
+                                <div class="stat-icon green">%</div>
+                            </div>
+                            <h2 id="statGST">₹0.00</h2>
+                            <small>Total GST amount</small>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-top">
+                                <span>Customers</span>
+                                <div class="stat-icon orange">♙</div>
+                            </div>
+                            <h2 id="statCustomers">0</h2>
+                            <small>Saved customers</small>
+                        </div>
+                    </div>
+
+                    <div class="dashboard-grid">
+                        <div class="panel">
+                            <div class="panel-heading">
+                                <div>
+                                    <h3>Recent Invoices</h3>
+                                    <p>Your latest billing records</p>
+                                </div>
+                                <button class="text-btn" data-goto="invoices">View All →</button>
+                            </div>
+                            <div class="table-wrap">
+                                <table>
+                                    <thead>
+                                        <tr>
+                                            <th>INVOICE</th>
+                                            <th>CUSTOMER</th>
+                                            <th>DATE</th>
+                                            <th>AMOUNT</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody id="recentInvoices"></tbody>
+                                </table>
+                            </div>
+                        </div>
+
+                        <div class="panel quick-panel">
+                            <div class="panel-heading">
+                                <div>
+                                    <h3>Quick Actions</h3>
+                                    <p>Manage your billing</p>
+                                </div>
+                            </div>
+                            <button class="quick-action" data-goto="create">
+                                <span class="quick-icon purple">＋</span>
+                                <span><strong>Create New Invoice</strong><small>Generate a GST invoice</small></span>
+                                <b>→</b>
+                            </button>
+                            <button class="quick-action" data-goto="customers">
+                                <span class="quick-icon blue">♙</span>
+                                <span><strong>Add Customer</strong><small>Manage customer details</small></span>
+                                <b>→</b>
+                            </button>
+                            <button class="quick-action" data-goto="products">
+                                <span class="quick-icon green">▣</span>
+                                <span><strong>Add Product</strong><small>Manage products and services</small></span>
+                                <b>→</b>
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="panel info-panel">
+                        <div class="info-icon">i</div>
+                        <div>
+                            <h3>Welcome to GST Pro</h3>
+                            <p>Start by adding your business details in Business Settings, then create your first
+                                invoice. Your information will be saved locally in this browser.</p>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- INVOICES -->
+                <section class="page" id="invoices">
+                    <div class="section-heading">
+                        <div>
+                            <h2>All Invoices</h2>
+                            <p>View, search, print and manage your invoices.</p>
+                        </div>
+                        <button class="primary-btn" data-goto="create">＋ Create Invoice</button>
+                    </div>
+
+                    <div class="panel">
+                        <div class="toolbar">
+                            <input type="search" id="invoiceSearch" placeholder="Search invoice or customer...">
+                            <select id="invoiceFilter">
+                                <option value="all">All Invoices</option>
+                                <option value="paid">Paid</option>
+                                <option value="unpaid">Unpaid</option>
+                            </select>
+                        </div>
+                        <div class="table-wrap">
+                            <table>
+                                <thead>
+                                    <tr>
+                                        <th>INVOICE NO.</th>
+                                        <th>CUSTOMER</th>
+                                        <th>DATE</th>
+                                        <th>GST</th>
+                                        <th>TOTAL</th>
+                                        <th>STATUS</th>
+                                        <th>ACTIONS</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="invoiceTable"></tbody>
+                            </table>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- CREATE INVOICE -->
+                <section class="page" id="create">
+                    <div class="section-heading">
+                        <div>
+                            <h2 id="invoiceFormHeading">Create New Invoice</h2>
+                            <p>Enter billing information and add your products or services.</p>
+                        </div>
+                        <button class="outline-btn" data-goto="invoices">← Back to Invoices</button>
+                    </div>
+
+                    <form id="invoiceForm">
+                        <input type="hidden" id="editingInvoiceId">
+
+                        <div class="form-layout">
+                            <div class="form-main">
+
+                                <div class="panel form-panel">
+                                    <div class="panel-heading">
+                                        <div>
+                                            <h3>Invoice Information</h3>
+                                            <p>Basic invoice details</p>
+                                        </div>
+                                    </div>
+                                    <div class="form-grid">
+                                        <label>Invoice Number
+                                            <input id="invoiceNumber" required>
+                                        </label>
+                                        <label>Invoice Date
+                                            <input type="date" id="invoiceDate" required>
+                                        </label>
+                                        <label>Payment Status
+                                            <select id="invoiceStatus">
+                                                <option value="unpaid">Unpaid</option>
+                                                <option value="paid">Paid</option>
+                                            </select>
+                                        </label>
+                                        <label>Place of Supply / State
+                                            <input id="placeOfSupply" placeholder="e.g. Uttar Pradesh" required>
+                                        </label>
+                                    </div>
+                                </div>
+
+                                <div class="panel form-panel">
+                                    <div class="panel-heading">
+                                        <div>
+                                            <h3>Customer Details</h3>
+                                            <p>Bill to information</p>
+                                        </div>
+                                        <button type="button" class="text-btn" data-goto="customers">Manage Customers
+                                            →</button>
+                                    </div>
+                                    <div class="form-grid">
+                                        <label>Customer Name
+                                            <input id="customerName" placeholder="Enter customer name" required>
+                                        </label>
+                                        <label>Customer GSTIN
+                                            <input id="customerGSTIN" placeholder="Optional">
+                                        </label>
+                                        <label>Customer State
+                                            <input id="customerState" placeholder="e.g. Uttar Pradesh" required>
+                                        </label>
+                                        <label>Customer Address
+                                            <input id="customerAddress" placeholder="Enter full address">
+                                        </label>
+                                    </div>
+                                </div>
+
+                                <div class="panel form-panel">
+                                    <div class="panel-heading">
+                                        <div>
+                                            <h3>Items & Services</h3>
+                                            <p>Add products with HSN/SAC and applicable GST rates.</p>
+                                        </div>
+                                        <button type="button" class="outline-btn small-btn" id="addItemBtn">＋ Add
+                                            Item</button>
+                                    </div>
+
+                                    <div class="table-wrap item-table-wrap">
+                                        <table class="item-table">
+                                            <thead>
+                                                <tr>
+                                                    <th>ITEM DESCRIPTION</th>
+                                                    <th>HSN/SAC</th>
+                                                    <th>QTY</th>
+                                                    <th>RATE (₹)</th>
+                                                    <th>GST %</th>
+                                                    <th>AMOUNT</th>
+                                                    <th></th>
+                                                </tr>
+                                            </thead>
+                                            <tbody id="itemRows"></tbody>
+                                        </table>
+                                    </div>
+                                </div>
+
+                                <div class="panel form-panel">
+                                    <div class="panel-heading">
+                                        <div>
+                                            <h3>Additional Information</h3>
+                                            <p>Optional notes for your customer</p>
+                                        </div>
+                                    </div>
+                                    <label>Notes
+                                        <textarea id="invoiceNotes" rows="3"
+                                            placeholder="Payment terms, delivery details, thank you message..."></textarea>
+                                    </label>
+                                </div>
+                            </div>
+
+                            <div class="form-side">
+                                <div class="panel summary-panel">
+                                    <h3>Invoice Summary</h3>
+
+                                    <div class="summary-line">
+                                        <span>Subtotal</span>
+                                        <strong id="subtotalDisplay">₹0.00</strong>
+                                    </div>
+                                    <div class="summary-line">
+                                        <span>CGST</span>
+                                        <strong id="cgstDisplay">₹0.00</strong>
+                                    </div>
+                                    <div class="summary-line">
+                                        <span>SGST</span>
+                                        <strong id="sgstDisplay">₹0.00</strong>
+                                    </div>
+                                    <div class="summary-line">
+                                        <span>IGST</span>
+                                        <strong id="igstDisplay">₹0.00</strong>
+                                    </div>
+                                    <div class="summary-line">
+                                        <span>Discount (₹)</span>
+                                        <input type="number" id="discount" min="0" value="0">
+                                    </div>
+                                    <div class="summary-line">
+                                        <span>Round Off</span>
+                                        <strong id="roundOffDisplay">₹0.00</strong>
+                                    </div>
+                                    <div class="grand-total">
+                                        <span>Grand Total</span>
+                                        <strong id="grandTotalDisplay">₹0.00</strong>
+                                    </div>
+
+                                    <button type="submit" class="primary-btn full-btn" id="saveInvoiceBtn">Save
+                                        Invoice</button>
+                                    <button type="button" class="outline-btn full-btn" id="previewInvoiceBtn">Preview &
+                                        Print</button>
+                                    <button type="button" class="text-btn full-btn" id="clearInvoiceBtn">Clear
+                                        Form</button>
+                                </div>
+                                <div class="tax-note">
+                                    <strong>GST calculation</strong>
+                                    <p>Same-state supply: CGST + SGST. Different-state supply: IGST. Verify place of
+                                        supply and applicable tax rate before issuing an invoice.</p>
+                                </div>
+                            </div>
+                        </div>
+                    </form>
+                </section>
+
+                <!-- CUSTOMERS -->
+                <section class="page" id="customers">
+                    <div class="section-heading">
+                        <div>
+                            <h2>Customers</h2>
+                            <p>Manage your customer records.</p>
+                        </div>
+                        <button class="primary-btn" id="addCustomerBtn">＋ Add Customer</button>
+                    </div>
+                    <div class="panel">
+                        <div class="toolbar">
+                            <input type="search" id="customerSearch" placeholder="Search customers...">
+                        </div>
+                        <div class="table-wrap">
+                            <table>
+                                <thead>
+                                    <tr>
+                                        <th>CUSTOMER NAME</th>
+                                        <th>GSTIN</th>
+                                        <th>STATE</th>
+                                        <th>ADDRESS</th>
+                                        <th>ACTIONS</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="customerTable"></tbody>
+                            </table>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- PRODUCTS -->
+                <section class="page" id="products">
+                    <div class="section-heading">
+                        <div>
+                            <h2>Products & Services</h2>
+                            <p>Maintain your product and service catalogue.</p>
+                        </div>
+                        <button class="primary-btn" id="addProductBtn">＋ Add Product</button>
+                    </div>
+                    <div class="panel">
+                        <div class="toolbar">
+                            <input type="search" id="productSearch" placeholder="Search products...">
+                        </div>
+                        <div class="table-wrap">
+                            <table>
+                                <thead>
+                                    <tr>
+                                        <th>PRODUCT / SERVICE</th>
+                                        <th>HSN/SAC</th>
+                                        <th>PRICE</th>
+                                        <th>GST RATE</th>
+                                        <th>ACTIONS</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="productTable"></tbody>
+                            </table>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- SETTINGS -->
+                <section class="page" id="settings">
+                    <div class="section-heading">
+                        <div>
+                            <h2>Business Settings</h2>
+                            <p>Set up your business information for invoices.</p>
+                        </div>
+                    </div>
+                    <div class="panel form-panel settings-panel">
+                        <h3>Business Profile</h3>
+                        <p class="muted">These details appear on your generated invoices.</p>
+                        <form id="businessForm">
+                            <div class="form-grid">
+                                <label>Business Name
+                                    <input id="businessName" placeholder="Your business name" required>
+                                </label>
+                                <label>GSTIN
+                                    <input id="businessGSTIN" placeholder="15-character GSTIN">
+                                </label>
+                                <label>Business State
+                                    <input id="businessState" placeholder="e.g. Uttar Pradesh" required>
+                                </label>
+                                <label>Phone Number
+                                    <input id="businessPhone" placeholder="Phone number">
+                                </label>
+                                <label class="full-span">Business Address
+                                    <textarea id="businessAddress" rows="3"
+                                        placeholder="Complete business address"></textarea>
+                                </label>
+                                <label>Email
+                                    <input type="email" id="businessEmail" placeholder="business@example.com">
+                                </label>
+                                <label>Invoice Prefix
+                                    <input id="invoicePrefix" placeholder="INV">
+                                </label>
+                            </div>
+                            <button class="primary-btn settings-save" type="submit">Save Business Details</button>
+                        </form>
+                    </div>
+
+                    <div class="panel danger-panel">
+                        <div>
+                            <h3>Reset Application Data</h3>
+                            <p>Delete all locally saved invoices, customers, products and business settings.</p>
+                        </div>
+                        <button class="danger-btn" id="resetDataBtn">Reset All Data</button>
+                    </div>
+                </section>
+
+            </div>
+        </main>
+    </div>
+
+    <div class="toast" id="toast"></div>
+
+    <!-- CUSTOMER / PRODUCT MODAL -->
+    <div class="modal-overlay" id="modalOverlay">
+        <div class="modal">
+            <div class="modal-header">
+                <div>
+                    <h3 id="modalTitle">Add Record</h3>
+                    <p id="modalSubtitle">Enter the details below.</p>
+                </div>
+                <button class="modal-close" id="modalClose">×</button>
+            </div>
+            <form id="modalForm">
+                <div id="modalFields" class="modal-fields"></div>
+                <div class="modal-actions">
+                    <button type="button" class="outline-btn" id="cancelModal">Cancel</button>
+                    <button type="submit" class="primary-btn">Save Record</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- PRINTABLE INVOICE -->
+    <div id="printArea"></div>
+
+    <script src="GST Invoice Generator.js"></script>
+</body>
+
+</html>

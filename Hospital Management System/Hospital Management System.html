@@ -1,0 +1,667 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#090e1a">
+    <title>MediCore</title>
+    <link rel="icon" type="image/jpg" href="image.jpg">
+    <link rel="stylesheet" href="Hospital Management System.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap"
+        rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="Hospital Management System.js" defer></script>
+</head>
+
+<body>
+
+    <div class="app">
+
+        <!-- SIDEBAR -->
+        <aside class="sidebar" id="sidebar">
+            <div class="brand">
+                <div class="brand-icon">✚</div>
+                <div>
+                    <h2>MediCore</h2>
+                    <span>HOSPITAL SYSTEM</span>
+                </div>
+                <button class="close-sidebar" id="closeSidebar">×</button>
+            </div>
+
+            <div class="hospital-switch">
+                <div class="hospital-avatar">MC</div>
+                <div class="hospital-info">
+                    <strong>MediCore Hospital</strong>
+                    <small>Administration</small>
+                </div>
+                <span>⌄</span>
+            </div>
+
+            <div class="nav-label">MAIN MENU</div>
+
+            <nav class="navigation">
+                <button class="nav-link active" data-page="dashboard">
+                    <span>▦</span> Dashboard
+                </button>
+                <button class="nav-link" data-page="patients">
+                    <span>♙</span> Patients <small id="patientNavCount">0</small>
+                </button>
+                <button class="nav-link" data-page="doctors">
+                    <span>⚕</span> Doctors
+                </button>
+                <button class="nav-link" data-page="appointments">
+                    <span>▣</span> Appointments
+                </button>
+                <button class="nav-link" data-page="departments">
+                    <span>⊞</span> Departments
+                </button>
+
+                <div class="nav-label">HOSPITAL OPERATIONS</div>
+
+                <button class="nav-link" data-page="admissions">
+                    <span>▤</span> Admissions
+                </button>
+                <button class="nav-link" data-page="staff">
+                    <span>♧</span> Staff
+                </button>
+                <button class="nav-link" data-page="billing">
+                    <span>＄</span> Billing
+                </button>
+                <button class="nav-link" data-page="pharmacy">
+                    <span>✚</span> Pharmacy
+                </button>
+                <button class="nav-link" data-page="laboratory">
+                    <span>⚗</span> Laboratory
+                </button>
+
+                <div class="nav-label">ANALYTICS & SYSTEM</div>
+
+                <button class="nav-link" data-page="reports">
+                    <span>▥</span> Reports
+                </button>
+                <button class="nav-link" data-page="settings">
+                    <span>⚙</span> Settings
+                </button>
+            </nav>
+
+            <div class="sidebar-bottom">
+                <div class="support-card">
+                    <div class="support-icon">✦</div>
+                    <strong>Need assistance?</strong>
+                    <p>Manage your hospital operations efficiently.</p>
+                    <button id="supportBtn">Contact Support →</button>
+                </div>
+
+                <div class="user-profile">
+                    <div class="user-avatar">AD</div>
+                    <div class="user-info">
+                        <strong>Administrator</strong>
+                        <small>System Admin</small>
+                    </div>
+                    <span>•••</span>
+                </div>
+            </div>
+        </aside>
+
+        <!-- MAIN CONTENT -->
+        <main class="main-content">
+
+            <header class="topbar">
+                <div class="topbar-left">
+                    <button class="menu-btn" id="menuBtn">☰</button>
+                    <div>
+                        <div class="breadcrumb">Hospital / <span id="breadcrumb">Dashboard</span></div>
+                        <h2 id="pageTitle">Dashboard Overview</h2>
+                    </div>
+                </div>
+
+                <div class="topbar-actions">
+                    <div class="live-date" id="currentDate">Loading date...</div>
+                    <button class="icon-btn" id="notificationBtn" title="Notifications">♧<i></i></button>
+                    <button class="icon-btn" id="fullscreenBtn" title="Fullscreen">⛶</button>
+                    <div class="top-avatar">AD</div>
+                </div>
+            </header>
+
+            <div class="page-container">
+
+                <!-- DASHBOARD -->
+                <section class="page active" id="dashboard">
+
+                    <div class="welcome-row">
+                        <div>
+                            <h2>Good day, Administrator 👋</h2>
+                            <p>Here's what's happening at your hospital today.</p>
+                        </div>
+                        <button class="primary-btn" data-action="add-appointment">＋ New Appointment</button>
+                    </div>
+
+                    <div class="stats-grid">
+
+                        <div class="stat-card">
+                            <div class="stat-top">
+                                <span>Total Patients</span>
+                                <div class="stat-icon purple">♙</div>
+                            </div>
+                            <h2 id="totalPatients">0</h2>
+                            <div class="stat-footer">Registered patients</div>
+                        </div>
+
+                        <div class="stat-card">
+                            <div class="stat-top">
+                                <span>Total Doctors</span>
+                                <div class="stat-icon blue">⚕</div>
+                            </div>
+                            <h2 id="totalDoctors">0</h2>
+                            <div class="stat-footer">Medical professionals</div>
+                        </div>
+
+                        <div class="stat-card">
+                            <div class="stat-top">
+                                <span>Appointments Today</span>
+                                <div class="stat-icon orange">▣</div>
+                            </div>
+                            <h2 id="todayAppointments">0</h2>
+                            <div class="stat-footer">Today's appointments</div>
+                        </div>
+
+                        <div class="stat-card">
+                            <div class="stat-top">
+                                <span>Total Revenue</span>
+                                <div class="stat-icon green">₹</div>
+                            </div>
+                            <h2 id="totalRevenue">₹0</h2>
+                            <div class="stat-footer">Recorded payments</div>
+                        </div>
+
+                    </div>
+
+                    <div class="dashboard-grid">
+
+                        <div class="panel">
+                            <div class="panel-header">
+                                <div>
+                                    <h3>Hospital Overview</h3>
+                                    <p>Monthly patient registration</p>
+                                </div>
+                                <select id="overviewFilter">
+                                    <option value="6">Last 6 months</option>
+                                    <option value="12">Last 12 months</option>
+                                </select>
+                            </div>
+                            <div class="chart-container">
+                                <canvas id="overviewChart"></canvas>
+                            </div>
+                        </div>
+
+                        <div class="panel">
+                            <div class="panel-header">
+                                <div>
+                                    <h3>Appointment Status</h3>
+                                    <p>Appointment distribution</p>
+                                </div>
+                            </div>
+                            <div class="chart-container doughnut-container">
+                                <canvas id="appointmentChart"></canvas>
+                            </div>
+                            <div class="chart-legend" id="appointmentLegend"></div>
+                        </div>
+
+                    </div>
+
+                    <div class="dashboard-grid bottom-grid">
+
+                        <div class="panel">
+                            <div class="panel-header">
+                                <div>
+                                    <h3>Recent Patients</h3>
+                                    <p>Recently registered patients</p>
+                                </div>
+                                <button class="text-btn" data-page-link="patients">View all →</button>
+                            </div>
+                            <div class="table-wrapper">
+                                <table>
+                                    <thead>
+                                        <tr>
+                                            <th>PATIENT</th>
+                                            <th>GENDER</th>
+                                            <th>PHONE</th>
+                                            <th>STATUS</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody id="recentPatients"></tbody>
+                                </table>
+                            </div>
+                        </div>
+
+                        <div class="panel">
+                            <div class="panel-header">
+                                <div>
+                                    <h3>Today's Appointments</h3>
+                                    <p>Upcoming scheduled visits</p>
+                                </div>
+                                <button class="text-btn" data-page-link="appointments">View all →</button>
+                            </div>
+                            <div id="todayAppointmentList" class="appointment-list"></div>
+                        </div>
+
+                    </div>
+
+                    <div class="panel quick-panel">
+                        <div class="panel-header">
+                            <div>
+                                <h3>Quick Actions</h3>
+                                <p>Frequently used hospital operations</p>
+                            </div>
+                        </div>
+                        <div class="quick-actions">
+                            <button data-action="add-patient"><span>♙</span>Add Patient</button>
+                            <button data-action="add-doctor"><span>⚕</span>Add Doctor</button>
+                            <button data-action="add-appointment"><span>▣</span>Book Appointment</button>
+                            <button data-action="add-bill"><span>₹</span>Create Bill</button>
+                            <button data-action="add-admission"><span>▤</span>New Admission</button>
+                        </div>
+                    </div>
+
+                </section>
+
+                <!-- PATIENTS -->
+                <section class="page" id="patients">
+                    <div class="section-heading">
+                        <div>
+                            <h2>Patient Management</h2>
+                            <p>Manage all registered patient records.</p>
+                        </div>
+                        <button class="primary-btn" data-action="add-patient">＋ Add Patient</button>
+                    </div>
+                    <div class="stats-mini" id="patientStats"></div>
+                    <div class="panel">
+                        <div class="toolbar">
+                            <input type="search" id="patientSearch" placeholder="Search name, ID or phone...">
+                            <select id="patientFilter">
+                                <option value="">All Status</option>
+                                <option>Active</option>
+                                <option>Discharged</option>
+                            </select>
+                            <button class="secondary-btn" id="exportPatients">↓ Export CSV</button>
+                        </div>
+                        <div class="table-wrapper">
+                            <table>
+                                <thead>
+                                    <tr>
+                                        <th>PATIENT ID</th>
+                                        <th>NAME</th>
+                                        <th>AGE / GENDER</th>
+                                        <th>PHONE</th>
+                                        <th>BLOOD GROUP</th>
+                                        <th>STATUS</th>
+                                        <th>ACTIONS</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="patientsTable"></tbody>
+                            </table>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- DOCTORS -->
+                <section class="page" id="doctors">
+                    <div class="section-heading">
+                        <div>
+                            <h2>Doctor Management</h2>
+                            <p>Manage doctors and medical professionals.</p>
+                        </div>
+                        <button class="primary-btn" data-action="add-doctor">＋ Add Doctor</button>
+                    </div>
+                    <div class="toolbar standalone">
+                        <input type="search" id="doctorSearch" placeholder="Search doctor or specialization...">
+                        <select id="doctorFilter">
+                            <option value="">All Departments</option>
+                        </select>
+                    </div>
+                    <div class="doctor-grid" id="doctorsGrid"></div>
+                </section>
+
+                <!-- APPOINTMENTS -->
+                <section class="page" id="appointments">
+                    <div class="section-heading">
+                        <div>
+                            <h2>Appointments</h2>
+                            <p>Schedule and manage patient appointments.</p>
+                        </div>
+                        <button class="primary-btn" data-action="add-appointment">＋ New Appointment</button>
+                    </div>
+                    <div class="stats-mini" id="appointmentStats"></div>
+                    <div class="panel">
+                        <div class="toolbar">
+                            <input type="search" id="appointmentSearch" placeholder="Search patient or doctor...">
+                            <input type="date" id="appointmentDateFilter">
+                            <select id="appointmentFilter">
+                                <option value="">All Status</option>
+                                <option>Scheduled</option>
+                                <option>Completed</option>
+                                <option>Cancelled</option>
+                            </select>
+                        </div>
+                        <div class="table-wrapper">
+                            <table>
+                                <thead>
+                                    <tr>
+                                        <th>APPOINTMENT ID</th>
+                                        <th>PATIENT</th>
+                                        <th>DOCTOR</th>
+                                        <th>DATE</th>
+                                        <th>TIME</th>
+                                        <th>STATUS</th>
+                                        <th>ACTIONS</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="appointmentsTable"></tbody>
+                            </table>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- DEPARTMENTS -->
+                <section class="page" id="departments">
+                    <div class="section-heading">
+                        <div>
+                            <h2>Departments</h2>
+                            <p>Hospital departments and specialties.</p>
+                        </div>
+                        <button class="primary-btn" data-action="add-department">＋ Add Department</button>
+                    </div>
+                    <div class="department-grid" id="departmentsGrid"></div>
+                </section>
+
+                <!-- ADMISSIONS -->
+                <section class="page" id="admissions">
+                    <div class="section-heading">
+                        <div>
+                            <h2>Patient Admissions</h2>
+                            <p>Manage inpatient admissions and discharges.</p>
+                        </div>
+                        <button class="primary-btn" data-action="add-admission">＋ New Admission</button>
+                    </div>
+                    <div class="panel">
+                        <div class="toolbar">
+                            <input type="search" id="admissionSearch" placeholder="Search patient...">
+                            <select id="admissionFilter">
+                                <option value="">All Admissions</option>
+                                <option>Admitted</option>
+                                <option>Discharged</option>
+                            </select>
+                        </div>
+                        <div class="table-wrapper">
+                            <table>
+                                <thead>
+                                    <tr>
+                                        <th>ADMISSION ID</th>
+                                        <th>PATIENT</th>
+                                        <th>ROOM</th>
+                                        <th>ADMISSION DATE</th>
+                                        <th>DISCHARGE DATE</th>
+                                        <th>STATUS</th>
+                                        <th>ACTIONS</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="admissionsTable"></tbody>
+                            </table>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- STAFF -->
+                <section class="page" id="staff">
+                    <div class="section-heading">
+                        <div>
+                            <h2>Staff Management</h2>
+                            <p>Manage hospital employees and their roles.</p>
+                        </div>
+                        <button class="primary-btn" data-action="add-staff">＋ Add Staff</button>
+                    </div>
+                    <div class="panel">
+                        <div class="toolbar">
+                            <input type="search" id="staffSearch" placeholder="Search employee...">
+                        </div>
+                        <div class="table-wrapper">
+                            <table>
+                                <thead>
+                                    <tr>
+                                        <th>EMPLOYEE ID</th>
+                                        <th>NAME</th>
+                                        <th>ROLE</th>
+                                        <th>DEPARTMENT</th>
+                                        <th>PHONE</th>
+                                        <th>STATUS</th>
+                                        <th>ACTIONS</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="staffTable"></tbody>
+                            </table>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- BILLING -->
+                <section class="page" id="billing">
+                    <div class="section-heading">
+                        <div>
+                            <h2>Billing & Payments</h2>
+                            <p>Manage patient invoices and payments.</p>
+                        </div>
+                        <button class="primary-btn" data-action="add-bill">＋ Create Invoice</button>
+                    </div>
+                    <div class="stats-mini" id="billingStats"></div>
+                    <div class="panel">
+                        <div class="toolbar">
+                            <input type="search" id="billSearch" placeholder="Search invoice or patient...">
+                            <select id="billFilter">
+                                <option value="">All Payments</option>
+                                <option>Paid</option>
+                                <option>Pending</option>
+                                <option>Partial</option>
+                            </select>
+                            <button class="secondary-btn" id="exportBills">↓ Export CSV</button>
+                        </div>
+                        <div class="table-wrapper">
+                            <table>
+                                <thead>
+                                    <tr>
+                                        <th>INVOICE ID</th>
+                                        <th>PATIENT</th>
+                                        <th>DATE</th>
+                                        <th>AMOUNT</th>
+                                        <th>PAID</th>
+                                        <th>BALANCE</th>
+                                        <th>STATUS</th>
+                                        <th>ACTIONS</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="billingTable"></tbody>
+                            </table>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- PHARMACY -->
+                <section class="page" id="pharmacy">
+                    <div class="section-heading">
+                        <div>
+                            <h2>Pharmacy Inventory</h2>
+                            <p>Track medicine stock and expiry dates.</p>
+                        </div>
+                        <button class="primary-btn" data-action="add-medicine">＋ Add Medicine</button>
+                    </div>
+                    <div class="stats-mini" id="pharmacyStats"></div>
+                    <div class="panel">
+                        <div class="toolbar">
+                            <input type="search" id="medicineSearch" placeholder="Search medicine...">
+                            <button class="secondary-btn" id="exportMedicines">↓ Export CSV</button>
+                        </div>
+                        <div class="table-wrapper">
+                            <table>
+                                <thead>
+                                    <tr>
+                                        <th>MEDICINE ID</th>
+                                        <th>MEDICINE</th>
+                                        <th>CATEGORY</th>
+                                        <th>STOCK</th>
+                                        <th>PRICE</th>
+                                        <th>EXPIRY</th>
+                                        <th>STATUS</th>
+                                        <th>ACTIONS</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="pharmacyTable"></tbody>
+                            </table>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- LABORATORY -->
+                <section class="page" id="laboratory">
+                    <div class="section-heading">
+                        <div>
+                            <h2>Laboratory</h2>
+                            <p>Manage laboratory test records.</p>
+                        </div>
+                        <button class="primary-btn" data-action="add-test">＋ Add Test</button>
+                    </div>
+                    <div class="panel">
+                        <div class="toolbar">
+                            <input type="search" id="testSearch" placeholder="Search test or patient...">
+                            <select id="testFilter">
+                                <option value="">All Tests</option>
+                                <option>Pending</option>
+                                <option>Completed</option>
+                            </select>
+                        </div>
+                        <div class="table-wrapper">
+                            <table>
+                                <thead>
+                                    <tr>
+                                        <th>TEST ID</th>
+                                        <th>PATIENT</th>
+                                        <th>TEST NAME</th>
+                                        <th>DATE</th>
+                                        <th>RESULT / NOTE</th>
+                                        <th>STATUS</th>
+                                        <th>ACTIONS</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="laboratoryTable"></tbody>
+                            </table>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- REPORTS -->
+                <section class="page" id="reports">
+                    <div class="section-heading">
+                        <div>
+                            <h2>Reports & Analytics</h2>
+                            <p>Hospital performance and financial overview.</p>
+                        </div>
+                        <button class="secondary-btn" id="printReport">⎙ Print Report</button>
+                    </div>
+                    <div class="stats-grid">
+                        <div class="stat-card"><span>Total Patients</span>
+                            <h2 id="reportPatients">0</h2>
+                        </div>
+                        <div class="stat-card"><span>Total Doctors</span>
+                            <h2 id="reportDoctors">0</h2>
+                        </div>
+                        <div class="stat-card"><span>Total Invoices</span>
+                            <h2 id="reportInvoices">0</h2>
+                        </div>
+                        <div class="stat-card"><span>Collected Revenue</span>
+                            <h2 id="reportRevenue">₹0</h2>
+                        </div>
+                    </div>
+                    <div class="panel report-panel">
+                        <h3>Hospital Summary</h3>
+                        <div id="reportSummary"></div>
+                    </div>
+                </section>
+
+                <!-- SETTINGS -->
+                <section class="page" id="settings">
+                    <div class="section-heading">
+                        <div>
+                            <h2>System Settings</h2>
+                            <p>Configure your hospital system.</p>
+                        </div>
+                    </div>
+                    <div class="settings-grid">
+                        <div class="panel settings-card">
+                            <h3>Hospital Profile</h3>
+                            <p>Update hospital information.</p>
+                            <form id="hospitalForm" class="form-layout">
+                                <label>Hospital Name<input id="hospitalName" required></label>
+                                <label>Phone Number<input id="hospitalPhone"></label>
+                                <label>Email Address<input id="hospitalEmail" type="email"></label>
+                                <label>Address<textarea id="hospitalAddress" rows="3"></textarea></label>
+                                <button class="primary-btn">Save Changes</button>
+                            </form>
+                        </div>
+                        <div class="panel settings-card">
+                            <h3>Data Management</h3>
+                            <p>Manage locally stored application data.</p>
+                            <div class="setting-action">
+                                <div><strong>Export Backup</strong><small>Download all application records.</small>
+                                </div>
+                                <button class="secondary-btn" id="backupBtn">Export JSON</button>
+                            </div>
+                            <div class="setting-action">
+                                <div><strong>Import Backup</strong><small>Restore a previously exported backup.</small>
+                                </div>
+                                <button class="secondary-btn" id="importBtn">Import JSON</button>
+                                <input type="file" id="importFile" accept=".json" hidden>
+                            </div>
+                            <div class="setting-action danger-setting">
+                                <div><strong>Reset Application Data</strong><small>Remove records and restore initial
+                                        demo data.</small></div>
+                                <button class="danger-btn" id="resetBtn">Reset Data</button>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+            </div>
+            <footer>© <span id="year"></span> MediCore Hospital Management System <span>Enterprise Edition</span>
+            </footer>
+        </main>
+    </div>
+
+    <!-- MODAL -->
+    <div class="modal-overlay" id="modalOverlay">
+        <div class="modal" id="modal">
+            <div class="modal-header">
+                <div>
+                    <h2 id="modalTitle">Add Record</h2>
+                    <p id="modalSubtitle">Enter the required information.</p>
+                </div>
+                <button class="modal-close" id="modalClose">×</button>
+            </div>
+            <form id="recordForm">
+                <div class="modal-body" id="modalBody"></div>
+                <div class="modal-footer">
+                    <button type="button" class="secondary-btn" id="cancelModal">Cancel</button>
+                    <button type="submit" class="primary-btn" id="saveRecord">Save Record</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <div class="toast-container" id="toastContainer"></div>
+
+    <div class="mobile-overlay" id="mobileOverlay"></div>
+
+</body>
+
+</html>

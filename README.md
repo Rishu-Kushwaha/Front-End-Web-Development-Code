@@ -35,7 +35,7 @@
 * **Electricity Bill Estimator**
 * **Expense Tracker**
 * **Games**
-* **Hacking Simulator**
+* **Hospital Management System**
 * **Image Brightness Adjuster**
 * **Modern and Advanced Stopwatch**
 * **Octopad**
@@ -43,7 +43,6 @@
 * **Password Generator**
 * **Password Tester**
 * **Photo Video Editor**
-* **Portfolio**
 * **Project Management Software**
 * **QR Code Tester and Generator**
 * **Registration Form**
@@ -51,11 +50,9 @@
 * **Restaurant Bill Estimator**
 * **Screen Recorder**
 * **Student Registration Form**
-* **Text to Emoji Emoji to Text**
 * **Text to Speech Converter**
 * **To Do List**
 * **Typing Speed Test**
-* **Website Speed Analyzer**
 
 <div align="center">
   <img src="https://user-images.githubusercontent.com/73097560/115834477-dbab4500-a447-11eb-908a-139a6edaec5c.gif" width="100%" />
